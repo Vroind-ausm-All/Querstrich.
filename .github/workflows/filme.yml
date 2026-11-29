@@ -1,0 +1,53 @@
+# Holt die Hintergrundfilme aus Higgsfield, macht sie webtauglich
+# (ohne Ton, H.264, nahtloser Loop per Überblendung, Standbild) und
+# legt sie unter assets/film/ ab. Läuft, sobald sich die Quellenliste ändert,
+# oder von Hand über „Run workflow“.
+name: Hintergrundfilme
+
+on:
+  push:
+    paths:
+      - assets/film/quellen.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  filme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ffmpeg installieren
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Filme laden und umwandeln
+        run: |
+          set -euo pipefail
+          mkdir -p roh
+          grep -v '^\s*#' assets/film/quellen.txt | while read -r name url; do
+            [ -z "${name:-}" ] && continue
+            curl -fsSL "$url" -o "roh/$name.mp4"
+            dauer=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "roh/$name.mp4")
+            # 1 s Überblendung vom Ende in den Anfang = nahtloser Loop
+            off=$(python3 -c "print(round(float('$dauer') - 2, 3))")
+            ffmpeg -y -v error -i "roh/$name.mp4" -filter_complex \
+              "[0:v]fps=24,scale=1280:-2,split[a][b];\
+               [b]trim=0:1,setpts=PTS-STARTPTS[anf];\
+               [a]trim=1,setpts=PTS-STARTPTS[rest];\
+               [rest][anf]xfade=transition=fade:duration=1:offset=${off},format=yuv420p[v]" \
+              -map "[v]" -an -c:v libx264 -preset slow -crf 27 -movflags +faststart \
+              "assets/film/$name.mp4"
+            ffmpeg -y -v error -ss 2 -i "assets/film/$name.mp4" -frames:v 1 -q:v 6 "assets/film/$name.jpg"
+            ls -la "assets/film/$name.mp4" "assets/film/$name.jpg"
+          done
+
+      - name: Ergebnis einchecken
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add assets/film/*.mp4 assets/film/*.jpg
+          git diff --cached --quiet && exit 0
+          git commit -m "Hintergrundfilme umgewandelt (automatisch)"
+          git push

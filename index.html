@@ -1344,6 +1344,24 @@ dialog.faq details p{padding:0 0 1.35rem;color:var(--tinte-2);font-size:var(--t-
 .rev.in{opacity:1;transform:none}
 [data-verzoegern]{transition-delay:calc(var(--v,0) * 90ms)}
 
+/* ═══ Hintergrundfilme ═══════════════════════════════════════════
+   Körnige, abstrakte Loops hinter den Bereichen. Hell: invertiert und
+   multipliziert, damit Schwarz zu Papier wird. Dunkel: aufgehellt, damit
+   Schwarz verschwindet. Ränder laufen weich aus. */
+.film{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  z-index:0;pointer-events:none;opacity:0;
+  transition:opacity 1.8s var(--ease-out);
+  filter:invert(1) hue-rotate(180deg) saturate(.8);mix-blend-mode:multiply;
+  -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);
+          mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);
+}
+.film.laeuft{opacity:.3}
+[data-thema="dunkel"] .film{filter:none;mix-blend-mode:screen}
+[data-thema="dunkel"] .film.laeuft{opacity:.5}
+.hero-fest > .film{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.abschluss > .film{position:absolute;z-index:0}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -1380,6 +1398,7 @@ dialog.faq details p{padding:0 0 1.35rem;color:var(--tinte-2);font-size:var(--t-
      bleibt sie als "hallo(at)querstrich.de" lesbar stehen. -->
 <script src="assets/mailschutz.js" defer></script>
 <script src="assets/licht.js" defer></script>
+<script src="assets/film.js" defer></script>
 <link rel="stylesheet" href="assets/consent.css">
 <script src="assets/consent.js" defer></script>
 <!-- Herkunft der Anfrage, ohne jede Speicherung im Geraet. -->
@@ -1492,6 +1511,7 @@ dialog.faq details p{padding:0 0 1.35rem;color:var(--tinte-2);font-size:var(--t-
   <!-- ═══════════ HERO ═══════════ -->
   <section class="hero" id="inhalt" aria-label="querstrich — quer denken, Strich ziehen, Punkt">
     <div class="hero-fest">
+      <video class="film" data-src="assets/film/01-querstrich.mp4" data-poster="assets/film/01-querstrich.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <div class="hero-schraeg" data-par="-14" aria-hidden="true"></div>
       <div class="hero-geist" data-par="26" aria-hidden="true">querstrich</div>
 
@@ -1534,6 +1554,7 @@ dialog.faq details p{padding:0 0 1.35rem;color:var(--tinte-2);font-size:var(--t-
 
   <!-- ═══════════ MANIFEST ═══════════ -->
   <section class="bereich">
+    <video class="film" data-src="assets/film/02-problem.mp4" data-poster="assets/film/02-problem.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <span class="geistwort geistwort--links" data-drift="-16" aria-hidden="true">problem</span>
     <div class="wrap ueber">
       <div class="kopfzeile rev">
@@ -1553,6 +1574,7 @@ dialog.faq details p{padding:0 0 1.35rem;color:var(--tinte-2);font-size:var(--t-
 
   <!-- ═══════════ ARBEITEN ═══════════ -->
   <section class="bereich" id="arbeiten">
+    <video class="film" data-src="assets/film/04-quer.mp4" data-poster="assets/film/04-quer.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <span class="geistwort geistwort--rechts" data-drift="15" aria-hidden="true">arbeiten</span>
     <div class="wrap ueber">
       <div class="kopfzeile rev">
@@ -1765,6 +1787,7 @@ dialog.faq details p{padding:0 0 1.35rem;color:var(--tinte-2);font-size:var(--t-
 
   <!-- ═══════════ FRAGEN-MODUL ═══════════ -->
   <section class="bereich getoent fragen" id="fragen">
+    <video class="film" data-src="assets/film/03-strich.mp4" data-poster="assets/film/03-strich.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <span class="geistwort geistwort--links" data-drift="-14" aria-hidden="true">fragen</span>
     <div class="wrap ueber">
       <div class="kopfzeile rev">
@@ -1811,6 +1834,7 @@ dialog.faq details p{padding:0 0 1.35rem;color:var(--tinte-2);font-size:var(--t-
 
   <!-- ═══════════ ABLAUF ═══════════ -->
   <section class="bereich" id="ablauf">
+    <video class="film" data-src="assets/film/05-ablauf.mp4" data-poster="assets/film/05-ablauf.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <div class="wrap ablauf-gitter ueber">
       <div class="ablauf-fest rev">
         <p class="label label--ic"><svg class="ic" aria-hidden="true"><use href="#ic-ablauf"/></svg>Ablauf</p>
@@ -1962,6 +1986,7 @@ dialog.faq details p{padding:0 0 1.35rem;color:var(--tinte-2);font-size:var(--t-
 
   <!-- ═══════════ PERSON ═══════════ -->
   <section class="bereich" id="person">
+    <video class="film" data-src="assets/film/06-handwerk.mp4" data-poster="assets/film/06-handwerk.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <div class="wrap person ueber">
       <div class="person-bild rev" data-drift="11">
         <div class="portrait">
@@ -1985,6 +2010,7 @@ dialog.faq details p{padding:0 0 1.35rem;color:var(--tinte-2);font-size:var(--t-
 
   <!-- ═══════════ ABSCHLUSS ═══════════ -->
   <section class="abschluss" id="kontakt">
+    <video class="film" data-src="assets/film/07-punkt.mp4" data-poster="assets/film/07-punkt.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <span class="geistwort" data-drift="13" aria-hidden="true">punkt.</span>
     <div class="wrap ueber">
       <p class="label label--ic label--nackt rev" style="justify-content:center"><svg class="ic" aria-hidden="true"><use href="#ic-kontakt"/></svg>Der erste Schritt</p>

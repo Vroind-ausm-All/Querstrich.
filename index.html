@@ -1345,22 +1345,41 @@ dialog.faq details p{padding:0 0 1.35rem;color:var(--tinte-2);font-size:var(--t-
 [data-verzoegern]{transition-delay:calc(var(--v,0) * 90ms)}
 
 /* ═══ Hintergrundfilme ═══════════════════════════════════════════
-   Körnige, abstrakte Loops hinter den Bereichen. Hell: invertiert und
-   multipliziert, damit Schwarz zu Papier wird. Dunkel: aufgehellt, damit
-   Schwarz verschwindet. Ränder laufen weich aus. */
+   Schwarzweiße Material-Loops hinter den Bereichen. Das Material ist
+   überall leise da und wird unter dem Mauszeiger klar; beim Hovern läuft
+   es schneller, kräftiger und weicht dem Zeiger leicht aus (film.js setzt
+   --mx, --my, --nah, --dx, --dy). Hell: invertiert und multipliziert,
+   damit Schwarz zu Papier wird. Dunkel: aufgehellt, damit Schwarz
+   verschwindet. Ränder laufen weich aus. */
+section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
 .film{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  z-index:0;pointer-events:none;opacity:0;
+  position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);
+  object-fit:cover;z-index:0;pointer-events:none;opacity:0;
+  transform:translate3d(var(--dx),var(--dy),0) scale(calc(1.02 + var(--nah) * .025));
   transition:opacity 1.8s var(--ease-out);
-  filter:invert(1) hue-rotate(180deg) saturate(.8);mix-blend-mode:multiply;
-  -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);
-          mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);
+  filter:grayscale(1) invert(1) contrast(calc(1 + var(--nah) * .25));
+  mix-blend-mode:multiply;
+  -webkit-mask-image:
+    radial-gradient(circle calc(14rem + var(--nah) * 12rem) at var(--mx) var(--my),#000,rgba(0,0,0,calc(.45 - var(--nah) * .15))),
+    linear-gradient(transparent,#000 16%,#000 84%,transparent);
+  -webkit-mask-composite:source-in;
+          mask-image:
+    radial-gradient(circle calc(14rem + var(--nah) * 12rem) at var(--mx) var(--my),#000,rgba(0,0,0,calc(.45 - var(--nah) * .15))),
+    linear-gradient(transparent,#000 16%,#000 84%,transparent);
+          mask-composite:intersect;
 }
-.film.laeuft{opacity:.3}
-[data-thema="dunkel"] .film{filter:none;mix-blend-mode:screen}
-[data-thema="dunkel"] .film.laeuft{opacity:.5}
-.hero-fest > .film{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.film.laeuft{opacity:calc(.26 + var(--nah) * .22)}
+[data-thema="dunkel"] .film{filter:grayscale(1) contrast(calc(1 + var(--nah) * .25));mix-blend-mode:screen}
+[data-thema="dunkel"] .film.laeuft{opacity:calc(.42 + var(--nah) * .3)}
+.hero-fest > .film{
+  -webkit-mask-image:radial-gradient(circle calc(16rem + var(--nah) * 14rem) at var(--mx) var(--my),#000,rgba(0,0,0,calc(.5 - var(--nah) * .15))),linear-gradient(#000 70%,transparent);
+          mask-image:radial-gradient(circle calc(16rem + var(--nah) * 14rem) at var(--mx) var(--my),#000,rgba(0,0,0,calc(.5 - var(--nah) * .15))),linear-gradient(#000 70%,transparent);
+}
 .abschluss > .film{position:absolute;z-index:0}
+/* Helles Material (Tinte auf Weiß): genau umgekehrt behandeln */
+.film--negativ{filter:grayscale(1) contrast(calc(1 + var(--nah) * .25))}
+[data-thema="dunkel"] .film--negativ{filter:grayscale(1) invert(1) contrast(calc(1 + var(--nah) * .25))}
+@media (prefers-reduced-motion:reduce){.film{transform:none}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -1511,7 +1530,7 @@ dialog.faq details p{padding:0 0 1.35rem;color:var(--tinte-2);font-size:var(--t-
   <!-- ═══════════ HERO ═══════════ -->
   <section class="hero" id="inhalt" aria-label="querstrich — quer denken, Strich ziehen, Punkt">
     <div class="hero-fest">
-      <video class="film" data-src="assets/film/01-querstrich.mp4" data-poster="assets/film/01-querstrich.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      <video class="film" data-src="assets/film/01-metall.mp4" data-poster="assets/film/01-metall.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <div class="hero-schraeg" data-par="-14" aria-hidden="true"></div>
       <div class="hero-geist" data-par="26" aria-hidden="true">querstrich</div>
 
@@ -1574,7 +1593,7 @@ dialog.faq details p{padding:0 0 1.35rem;color:var(--tinte-2);font-size:var(--t-
 
   <!-- ═══════════ ARBEITEN ═══════════ -->
   <section class="bereich" id="arbeiten">
-    <video class="film" data-src="assets/film/04-quer.mp4" data-poster="assets/film/04-quer.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+    <video class="film" data-src="assets/film/04-seide.mp4" data-poster="assets/film/04-seide.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <span class="geistwort geistwort--rechts" data-drift="15" aria-hidden="true">arbeiten</span>
     <div class="wrap ueber">
       <div class="kopfzeile rev">
@@ -1787,7 +1806,7 @@ dialog.faq details p{padding:0 0 1.35rem;color:var(--tinte-2);font-size:var(--t-
 
   <!-- ═══════════ FRAGEN-MODUL ═══════════ -->
   <section class="bereich getoent fragen" id="fragen">
-    <video class="film" data-src="assets/film/03-strich.mp4" data-poster="assets/film/03-strich.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+    <video class="film" data-src="assets/film/03-sand.mp4" data-poster="assets/film/03-sand.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <span class="geistwort geistwort--links" data-drift="-14" aria-hidden="true">fragen</span>
     <div class="wrap ueber">
       <div class="kopfzeile rev">
@@ -1834,7 +1853,7 @@ dialog.faq details p{padding:0 0 1.35rem;color:var(--tinte-2);font-size:var(--t-
 
   <!-- ═══════════ ABLAUF ═══════════ -->
   <section class="bereich" id="ablauf">
-    <video class="film" data-src="assets/film/05-ablauf.mp4" data-poster="assets/film/05-ablauf.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+    <video class="film" data-src="assets/film/05-papier.mp4" data-poster="assets/film/05-papier.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <div class="wrap ablauf-gitter ueber">
       <div class="ablauf-fest rev">
         <p class="label label--ic"><svg class="ic" aria-hidden="true"><use href="#ic-ablauf"/></svg>Ablauf</p>
@@ -1986,7 +2005,7 @@ dialog.faq details p{padding:0 0 1.35rem;color:var(--tinte-2);font-size:var(--t-
 
   <!-- ═══════════ PERSON ═══════════ -->
   <section class="bereich" id="person">
-    <video class="film" data-src="assets/film/06-handwerk.mp4" data-poster="assets/film/06-handwerk.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+    <video class="film film--negativ" data-src="assets/film/06-tinte.mp4" data-poster="assets/film/06-tinte.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <div class="wrap person ueber">
       <div class="person-bild rev" data-drift="11">
         <div class="portrait">
@@ -2010,7 +2029,7 @@ dialog.faq details p{padding:0 0 1.35rem;color:var(--tinte-2);font-size:var(--t-
 
   <!-- ═══════════ ABSCHLUSS ═══════════ -->
   <section class="abschluss" id="kontakt">
-    <video class="film" data-src="assets/film/07-punkt.mp4" data-poster="assets/film/07-punkt.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+    <video class="film" data-src="assets/film/07-rauch.mp4" data-poster="assets/film/07-rauch.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <span class="geistwort" data-drift="13" aria-hidden="true">punkt.</span>
     <div class="wrap ueber">
       <p class="label label--ic label--nackt rev" style="justify-content:center"><svg class="ic" aria-hidden="true"><use href="#ic-kontakt"/></svg>Der erste Schritt</p>

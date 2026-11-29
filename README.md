@@ -858,11 +858,20 @@ Kontrast, sobald hinter dem Text ein Verlauf, ein Bild oder mehrere Ebenen liege
 
 ## Hintergrundfilme
 
-Sieben körnige, abstrakte Loops (Higgsfield, Seedance 2.5) liegen hinter Hero, Problem,
-Arbeiten, Fragen, Ablauf, Person und Kontakt — zusammen rund 2 MB, alles vom eigenen
-Server. Sie laden erst kurz bevor ein Bereich ins Bild kommt und pausieren außerhalb.
-Bei *Bewegung reduzieren* erscheint ein Standbild, im Datensparmodus gar nichts.
+Sieben schwarzweiße Material-Loops (Higgsfield, Seedance 2.5) liegen hinter den Bereichen:
+flüssiges Metall (Hero), treibende Fragmente (Problem), Seide (Arbeiten), Sand (Fragen),
+Papier (Ablauf), Tinte (Person), Rauch (Kontakt). Zusammen rund 2 MB, alles vom eigenen
+Server. Die Materialfilme beginnen und enden auf demselben Standbild und laufen dadurch
+ohne Sprung endlos.
+
+**Hover:** Das Material ist leise sichtbar und wird unter dem Mauszeiger klar. Beim Hovern
+läuft es schneller, kräftiger und weicht dem Zeiger leicht aus; über Links, Knöpfen und
+Karten noch etwas mehr. Auf Touchgeräten bleibt es ruhig. Tempo und Stärke: oben in
+`assets/film.js` (`RUHE`, `WACH`), Deckkraft und Lichtkegel: `.film` in `index.html`.
+
+Sie laden erst kurz bevor ein Bereich ins Bild kommt und pausieren außerhalb. Bei
+*Bewegung reduzieren* erscheint ein Standbild, im Datensparmodus gar nichts.
 
 Einen Film austauschen: Link in `assets/film/quellen.txt` ersetzen und pushen.
-`.github/workflows/filme.yml` lädt ihn, entfernt den Ton, macht ihn zum nahtlosen Loop,
-erzeugt das Standbild und checkt beides ein. Deckkraft: `.film.laeuft` in `index.html`.
+`.github/workflows/filme.yml` lädt ihn, macht ihn schwarzweiß und tonlos, schneidet den
+Loop, erzeugt das Standbild und checkt beides ein.

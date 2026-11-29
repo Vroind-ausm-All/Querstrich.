@@ -26,17 +26,26 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p roh
-          grep -v '^\s*#' assets/film/quellen.txt | while read -r name url; do
+          grep -v '^\s*#' assets/film/quellen.txt | while read -r name url art; do
             [ -z "${name:-}" ] && continue
             curl -fsSL "$url" -o "roh/$name.mp4"
-            dauer=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "roh/$name.mp4")
-            # 1 s Überblendung vom Ende in den Anfang = nahtloser Loop
-            off=$(python3 -c "print(round(float('$dauer') - 2, 3))")
-            ffmpeg -nostdin -y -v error -i "roh/$name.mp4" -filter_complex \
-              "[0:v]fps=24,scale=1280:-2,split[a][b];\
-               [b]trim=0:1,setpts=PTS-STARTPTS[anf];\
-               [a]trim=1,setpts=PTS-STARTPTS[rest];\
-               [rest][anf]xfade=transition=fade:duration=1:offset=${off},format=yuv420p[v]" \
+            # Schwarzweiß, 24 fps, 1280 px, ohne Ton
+            basis="fps=24,scale=1280:-2,hue=s=0"
+            if [ "${art:-}" = "nahtlos" ]; then
+              # Anfangs- und Endbild sind identisch: nur das doppelte
+              # letzte Bild weglassen, damit der Loop nicht stockt.
+              n=$(ffprobe -v error -count_frames -select_streams v:0 \
+                  -show_entries stream=nb_read_frames -of csv=p=0 "roh/$name.mp4")
+              filter="[0:v]${basis},trim=end_frame=$((n - 1)),setpts=PTS-STARTPTS,format=yuv420p[v]"
+            else
+              # 1 s Überblendung vom Ende in den Anfang
+              dauer=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "roh/$name.mp4")
+              off=$(python3 -c "print(round(float('$dauer') - 2, 3))")
+              filter="[0:v]${basis},split[a][b];[b]trim=0:1,setpts=PTS-STARTPTS[anf];\
+                [a]trim=1,setpts=PTS-STARTPTS[rest];\
+                [rest][anf]xfade=transition=fade:duration=1:offset=${off},format=yuv420p[v]"
+            fi
+            ffmpeg -nostdin -y -v error -i "roh/$name.mp4" -filter_complex "$filter" \
               -map "[v]" -an -c:v libx264 -preset slow -crf 27 -movflags +faststart \
               "assets/film/$name.mp4"
             ffmpeg -nostdin -y -v error -ss 2 -i "assets/film/$name.mp4" -frames:v 1 -q:v 6 "assets/film/$name.jpg"
@@ -47,7 +56,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add assets/film/*.mp4 assets/film/*.jpg
+          git add -A assets/film
           git diff --cached --quiet && exit 0
           git commit -m "Hintergrundfilme umgewandelt (automatisch)"
           git push

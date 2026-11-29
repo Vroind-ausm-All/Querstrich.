@@ -1,4 +1,4 @@
-# Hintergrundfilme aus Higgsfield (Seedance 2.5, 720p, 8 s, ohne Ton)
+# Hintergrundfilme aus Higgsfield (Seedance 2.5, 720p, 8 s, ohne Ton) – Liste neu einlesen
 # name  quelle
 01-querstrich https://d8j0ntlcm91z4.cloudfront.net/user_3IsfxmPwkKq16UU8gWk24Qzb8IH/hf_20261129_233137_3a056064-0019-42b9-bebd-7b86a458f315.mp4
 02-problem    https://d8j0ntlcm91z4.cloudfront.net/user_3IsfxmPwkKq16UU8gWk24Qzb8IH/hf_20261129_233125_42fa47dd-6282-4b2c-b466-d7b2513e9b08.mp4

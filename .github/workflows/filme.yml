@@ -32,14 +32,14 @@ jobs:
             dauer=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "roh/$name.mp4")
             # 1 s Überblendung vom Ende in den Anfang = nahtloser Loop
             off=$(python3 -c "print(round(float('$dauer') - 2, 3))")
-            ffmpeg -y -v error -i "roh/$name.mp4" -filter_complex \
+            ffmpeg -nostdin -y -v error -i "roh/$name.mp4" -filter_complex \
               "[0:v]fps=24,scale=1280:-2,split[a][b];\
                [b]trim=0:1,setpts=PTS-STARTPTS[anf];\
                [a]trim=1,setpts=PTS-STARTPTS[rest];\
                [rest][anf]xfade=transition=fade:duration=1:offset=${off},format=yuv420p[v]" \
               -map "[v]" -an -c:v libx264 -preset slow -crf 27 -movflags +faststart \
               "assets/film/$name.mp4"
-            ffmpeg -y -v error -ss 2 -i "assets/film/$name.mp4" -frames:v 1 -q:v 6 "assets/film/$name.jpg"
+            ffmpeg -nostdin -y -v error -ss 2 -i "assets/film/$name.mp4" -frames:v 1 -q:v 6 "assets/film/$name.jpg"
             ls -la "assets/film/$name.mp4" "assets/film/$name.jpg"
           done
 

@@ -1,0 +1,9 @@
+# Hintergrundfilme aus Higgsfield (Seedance 2.5, 720p, 8 s, ohne Ton) – Liste neu einlesen
+# name  quelle
+01-querstrich https://d8j0ntlcm91z4.cloudfront.net/user_3IsfxmPwkKq16UU8gWk24Qzb8IH/hf_20261129_233137_3a056064-0019-42b9-bebd-7b86a458f315.mp4
+02-problem    https://d8j0ntlcm91z4.cloudfront.net/user_3IsfxmPwkKq16UU8gWk24Qzb8IH/hf_20261129_233125_42fa47dd-6282-4b2c-b466-d7b2513e9b08.mp4
+03-strich     https://d8j0ntlcm91z4.cloudfront.net/user_3IsfxmPwkKq16UU8gWk24Qzb8IH/hf_20261129_233137_a84eb929-2021-4641-b1df-78859cd5d696.mp4
+04-quer       https://d8j0ntlcm91z4.cloudfront.net/user_3IsfxmPwkKq16UU8gWk24Qzb8IH/hf_20261129_233124_bdc3697d-fbf8-4d44-877a-c57e3e35b37a.mp4
+05-ablauf     https://d8j0ntlcm91z4.cloudfront.net/user_3IsfxmPwkKq16UU8gWk24Qzb8IH/hf_20261129_233126_345dd501-637b-473b-949c-6fbdcaf62133.mp4
+06-handwerk   https://d8j0ntlcm91z4.cloudfront.net/user_3IsfxmPwkKq16UU8gWk24Qzb8IH/hf_20261129_233125_b629e4c5-e318-4ce9-90cf-8b8f5a6f1619.mp4
+07-punkt      https://d8j0ntlcm91z4.cloudfront.net/user_3IsfxmPwkKq16UU8gWk24Qzb8IH/hf_20261129_233138_3f1e3238-727b-4a6e-ac9b-e09474e8f80f.mp4

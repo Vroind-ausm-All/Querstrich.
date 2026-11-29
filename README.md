@@ -21,6 +21,8 @@ robots.txt          sitemap.xml
 assets/
   consent.js        Einwilligung, Consent Mode, Werkzeug-Lader
   licht.js          wandernder Lichtschein (Maus / Scrollen)
+  film.js           Hintergrundfilme: laden in Sichtweite, pausieren außerhalb
+  film/             7 abstrakte Loops (je ~0,2–0,5 MB) + Standbilder, quellen.txt
   mailschutz.js     E-Mail erst im Browser zusammensetzen
   consent.css       Einwilligungsbanner
   attribution.js    Herkunft der Anfrage, ohne Speicherung
@@ -853,3 +855,14 @@ Kontrast, sobald hinter dem Text ein Verlauf, ein Bild oder mehrere Ebenen liege
    Kennzahlen. Sobald echte Zahlen vorliegen, gehören sie an diese Stelle.
 8. **Preise prüfen.** Baukasten, Pakete und die 9.500-€-Schwelle sind aufeinander
    abgestimmt — wer eine Zahl ändert, sollte die anderen mitziehen.
+
+## Hintergrundfilme
+
+Sieben körnige, abstrakte Loops (Higgsfield, Seedance 2.5) liegen hinter Hero, Problem,
+Arbeiten, Fragen, Ablauf, Person und Kontakt — zusammen rund 2 MB, alles vom eigenen
+Server. Sie laden erst kurz bevor ein Bereich ins Bild kommt und pausieren außerhalb.
+Bei *Bewegung reduzieren* erscheint ein Standbild, im Datensparmodus gar nichts.
+
+Einen Film austauschen: Link in `assets/film/quellen.txt` ersetzen und pushen.
+`.github/workflows/filme.yml` lädt ihn, entfernt den Ton, macht ihn zum nahtlosen Loop,
+erzeugt das Standbild und checkt beides ein. Deckkraft: `.film.laeuft` in `index.html`.

@@ -47,7 +47,27 @@ if ($gestartet > 0 && (microtime(true) * 1000 - $gestartet) < $mindestdauer * 10
     zurueck($seite, 'ja');
 }
 
+// ─── Pflichtfelder ────────────────────────────────────────────────────
+$name      = feld('name', 120);
+$email     = feld('email', 160);
+$nachricht = feld('nachricht', 4000);
+$einwilligung = feld('einwilligung', 10) === 'ja';
+
+if ($name === '' || $nachricht === '' || !$einwilligung
+    || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    zurueck($seite, 'fehler');
+}
+
+// ─── Kopfzeilen-Einschleusung verhindern ──────────────────────────────
+// Zeilenumbrüche in Name oder Adresse könnten sonst eigene Header erzeugen.
+if (preg_match('/[\r\n]/', $name . $email)) {
+    zurueck($seite, 'fehler');
+}
+
 // ─── Ratenbegrenzung ──────────────────────────────────────────────────
+// Steht bewusst NACH der Pruefung der Pflichtfelder: Wer sich bei der
+// E-Mail-Adresse vertippt, soll sofort neu senden koennen und nicht eine
+// Minute gesperrt sein.
 // Ohne Bremse taugt das Skript als Spam-Schleuder gegen das eigene Postfach.
 // Gespeichert wird nur ein Zeitstempel je anonymisiertem Absender, keine IP.
 $ordner = sys_get_temp_dir() . '/qs-anfragen';
@@ -72,23 +92,6 @@ if (is_dir($ordner)) {
     @file_put_contents($spur, implode(',', $zeiten), LOCK_EX);
 }
 
-// ─── Pflichtfelder ────────────────────────────────────────────────────
-$name      = feld('name', 120);
-$email     = feld('email', 160);
-$nachricht = feld('nachricht', 4000);
-$einwilligung = feld('einwilligung', 10) === 'ja';
-
-if ($name === '' || $nachricht === '' || !$einwilligung
-    || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    zurueck($seite, 'fehler');
-}
-
-// ─── Kopfzeilen-Einschleusung verhindern ──────────────────────────────
-// Zeilenumbrüche in Name oder Adresse könnten sonst eigene Header erzeugen.
-if (preg_match('/[\r\n]/', $name . $email)) {
-    zurueck($seite, 'fehler');
-}
-
 $betrieb    = feld('betrieb', 120);
 $telefon    = feld('telefon', 40);
 $wunschzeit = feld('wunschzeit', 60);
@@ -97,7 +100,7 @@ $thema      = feld('thema', 60);
 // Herkunft der Anfrage (UTM-Parameter, Klick-IDs, verweisende Seite).
 // Kommt aus attribution.js, wird dort schon gefiltert — hier ein
 // zweites Mal, weil Eingaben aus dem Browser nie vertrauenswuerdig sind.
-$herkunft = preg_replace('/[^\w.\-|=:+% ]/u', '', feld('herkunft', 500));
+$herkunft = preg_replace('/[^\w.\-|=:+% \/#]/u', '', feld('herkunft', 500));
 
 // ─── Nachricht bauen ──────────────────────────────────────────────────
 $zeilen = [
@@ -126,7 +129,9 @@ $betreff = '[querstrich] Anfrage von ' . $name . ($thema ? ' — ' . $thema : ''
 
 $header = [
     'From: querstrich Website <' . $absender . '>',
-    'Reply-To: ' . $name . ' <' . $email . '>',
+    // Der Name wird kodiert. Umlaute und Kommas ("Müller, Söhne & Co.")
+    // ergeben sonst eine ungueltige Kopfzeile, und Antworten geht nicht.
+    'Reply-To: =?UTF-8?B?' . base64_encode($name) . '?= <' . $email . '>',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: 8bit',
     'X-Mailer: querstrich',

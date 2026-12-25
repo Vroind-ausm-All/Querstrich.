@@ -11,7 +11,9 @@ mit PHP legen, fertig.
 
 ```
 index.html          Startseite (Stil und Skript inline)
-arbeiten.html       Portfolioseite, noch zu füllen
+arbeiten.html       Drei Projekte, drei Gestaltungsentscheidungen
+website-check.html  Selbst-Check für Besucher, acht Prüfungen
+404.html            Seite für falsche Adressen
 datenschutz.html    Datenschutzerklärung
 impressum.html      Gerüst, noch auszufüllen
 kontakt.php         Empfänger des Formulars
@@ -28,7 +30,8 @@ assets/
   attribution.js    Herkunft der Anfrage, ohne Speicherung
   recht.css         Stil der Textseiten
   fonts/*.woff2     6 Dateien, 288 KB
-  og-image.png      Vorschaubild für geteilte Links
+  vorschau.png      Vorschaubild für geteilte Links (1200 × 630)
+  touch-icon.png    Symbol für den Startbildschirm am Handy
 ```
 
 ## Veröffentlichung
@@ -223,7 +226,7 @@ Properties dagegen schon.
 
 ## Suchmaschinen
 
-`canonical`, `robots`, Open Graph mit echtem `og-image.png` (1200 × 630, aus der Seite
+`canonical`, `robots`, Open Graph mit echtem `vorschau.png` (1200 × 630, aus der Seite
 selbst gerendert), Twitter-Card, `sitemap.xml`, `robots.txt`.
 
 Dazu **JSON-LD** — `ProfessionalService` mit Angebotskatalog (check / business /
@@ -244,6 +247,30 @@ individuell), `Person` und `WebSite`. Das schließt die Lücke zwischen Anspruch
 ---
 
 ---
+
+## Selbst-Check und Weg zur Anfrage
+
+**`website-check.html`** gibt Besuchern etwas in die Hand, bevor sie sich melden: acht
+Prüfungen ihrer eigenen Website, jede mit Anleitung zum Beheben. Am Ende steht eine
+Reihenfolge, zuerst das, was Anfragen kostet oder abhängig macht. Sind alle acht bestanden,
+sagt die Seite das und bietet nichts an. Die Antworten stehen nur hinter der Raute in der
+Adresszeile (`#a=jnw…`). So überstehen sie einen App-Wechsel am Handy, ohne dass etwas
+gespeichert oder übertragen wird.
+
+**Ein Weg, ein Formular.** Selbst-Check, Baukasten und Fragen übergeben ihre Auswahl über
+`inAnfrage()` an das Kontaktformular. Vorher öffneten sie das Mailprogramm. Wer seine Post
+im Browser liest, hat keins eingerichtet.
+
+**Schleier statt schwächerer Filme.** Texte, die direkt auf einem Hintergrundfilm stehen,
+tragen die Klasse `.schleier`, ein weich auslaufendes Stück Papier dahinter. axe-core kann
+Kontrast über Filmen nicht prüfen. Gemessen wurde an den gerenderten Pixeln, je Text in zwei
+Mauspositionen: vorher bis hinunter auf 2,3:1.
+
+**Beim Umzug auf die eigene Domain** gelten für `website-check.html` dieselben Stellen wie
+für `arbeiten.html`: `canonical`, `og:url`, `og:image`, `robots`.
+
+> Ältere Abschnitte dieser Datei beschreiben zum Teil Bausteine, die mit der Kürzung im
+> Dezember entfallen sind (Manifest, Leistungs-Kompetenzen, KI-Vergleich, Personenbereich).
 
 ## Geprüft, nicht behauptet
 
@@ -665,8 +692,11 @@ Drei Maßnahmen, die die Anschrift aus den Datenbanken halten, ohne die Pflicht 
    `PostalAddress`-Block ist für einen Aggregator geschenkt.
 3. **Absammler abgewiesen.** Die `.htaccess` weist bekannte Harvester und Datenbank-Crawler
    ab (EmailCollector, ExtractorPro, HTTrack, MJ12bot, AhrefsBot, SemrushBot, DataForSeoBot
-   …); die `robots.txt` sperrt zusätzlich die KI-Crawler (GPTBot, CCBot, ClaudeBot,
-   Google-Extended, PerplexityBot, Bytespider …). Suchmaschinen sind bewusst **nicht**
+   …); die `robots.txt` sperrt zusätzlich Crawler für Trainingsdaten (GPTBot, CCBot,
+   ClaudeBot, Google-Extended, Bytespider …). Antwortdienste mit Quellenangabe
+   (ChatGPT-Suche, Perplexity, Claude) dürfen die Seite lesen, nur Impressum und
+   Datenschutz nicht. Auf GitHub Pages wirkt die `robots.txt` nicht, weil sie dort in
+   einem Unterordner liegt. Suchmaschinen sind bewusst **nicht**
    dabei — die Seite soll gefunden werden.
 
 ### Der Preis, den Punkt 2 kostet
@@ -778,26 +808,10 @@ Wärme bleibt, das Wandern entfällt.
 
 ### Die Hintergrundschrift
 
-Zwei Eingriffe, einer davon aus einer Messung heraus:
-
-**Kontur 15 % durchsichtiger** — `--geist-linie` von `.05` auf `.0425` (hell) und von `.07`
-auf `.0595` (dunkel).
-
-**Konturgewicht an die Buchstabengröße gebunden.** Die Kontur stand überall fest auf 1 px.
-Weil die Geisterbuchstaben je nach Stelle zwischen 82 und 400 px groß sind, schwankte ihr
-Gewicht im Verhältnis zur Größe um das **Fünffache**:
-
-| | vorher | jetzt |
-| --- | --- | --- |
-| Hero, 1440 px (400 px Grad) | 2,50 ‰ | 3,50 ‰ |
-| Geisterwort, 1440 px (272 px) | 3,68 ‰ | 3,50 ‰ |
-| Hero, 390 px (179 px) | 5,57 ‰ | 3,50 ‰ |
-| Geisterwort, 390 px (82 px) | 12,21 ‰ | 7,33 ‰ |
-
-Dieselbe Gestaltung wirkte dadurch mal zart, mal plump — am Telefon war die Kontur relativ
-fast fünfmal schwerer als im Hero am Rechner. Jetzt `max(.6px, .0035em)`: proportional, mit
-einer Untergrenze, weil eine Kontur unter einem halben Pixel nur noch flimmert. Die letzte
-Zeile bleibt deshalb bewusst über dem Zielwert.
+Kontur 1 px, `--geist-linie` bei `.0425` (hell) und `.0595` (dunkel), also 15 %
+zurückhaltender als ursprünglich. Die Konturstärke hing zwischenzeitlich an der
+Buchstabengröße. Dadurch wurde die Schrift im Hero 25 % kräftiger statt zarter, gemessen an
+den gerenderten Pixeln. Seit Dezember steht sie wieder fest auf 1 px.
 
 ### Die abgeschnittene Unterlänge
 

@@ -30,7 +30,7 @@ var FELDER = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content',
 function saeubern(wert){
   // Nur was eine Kampagnenkennung sein kann. Alles andere fliegt raus,
   // damit ueber die Adresszeile nichts in die Mail geschleust wird.
-  return String(wert || '').replace(/[^\w.\-|:+% ]/g, '').slice(0, 120);
+  return String(wert || '').replace(/[^\w.\-|:+% \/#]/g, '').slice(0, 120);
 }
 
 function herkunft(){

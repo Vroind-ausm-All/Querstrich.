@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="de" data-thema="hell">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Website selbst prüfen: acht Tests für Betriebe | QUERSTRICH.</title>
+<meta name="description" content="Acht Prüfungen, mit denen Sie Ihre Website ohne Vorkenntnisse selbst testen. Mit Anleitung zum Beheben. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://vroind-ausm-all.github.io/Querstrich./website-check.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Website selbst prüfen: acht Tests für Betriebe | QUERSTRICH.">
+<meta property="og:description" content="Acht Prüfungen, mit denen Sie Ihre Website ohne Vorkenntnisse selbst testen. Mit Anleitung zum Beheben. Kostenlos, ohne Anmeldung.">
+<meta property="og:url" content="https://vroind-ausm-all.github.io/Querstrich./website-check.html">
+<meta property="og:image" content="https://vroind-ausm-all.github.io/Querstrich./assets/vorschau.png">
+<!-- Vorschau bis zum Umzug auf die eigene Domain. -->
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F5F3EE">
+<script>
+(function(){try{var t=localStorage.getItem('qs-thema');if(t==='hell'||t==='dunkel')document.documentElement.dataset.thema=t;}catch(e){}})();
+</script>
+<!-- Die Displayschrift traegt die Ueberschrift und damit das LCP-Element. Mit
+     font-display:optional hat der Browser nur ein kurzes Zeitfenster, sie zu
+     nutzen — ohne Preload verpasst er es auf langsamen Verbindungen und die
+     Seite bleibt bei der Ersatzschrift. Nur der Latin-Schnitt, latin-ext wird
+     auf dieser Seite nicht gebraucht. -->
+<link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3E.b%7Bfill:%23141416%7D.s%7Bfill:%23F7F5F0%7D@media(prefers-color-scheme:dark)%7B.b%7Bfill:%23F4F3EF%7D.s%7Bfill:%230B0B0D%7D%7D%3C/style%3E%3Cpath class='b' d='M32 4C17 4 6 15.4 6 30.2s11 26.2 26 26.2c3.9 0 7.6-.8 10.9-2.3l7.7 4.4c2.6 1.5 5.6-1.4 4.1-4l-4.1-7.1C55.1 42.6 58 36.8 58 30.2 58 15.4 47 4 32 4Z'/%3E%3Cg class='s' transform='skewX(-14)'%3E%3Crect x='28.5' y='16' width='8.6' height='30' rx='2.4'/%3E%3Crect x='42' y='16' width='8.6' height='30' rx='2.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/recht.css">
+<style>
+  [hidden]{display:none!important}
+  .vorspann{margin-bottom:0}
+  .pruefungen{list-style:none;padding:0;margin:clamp(2rem,6vh,3.5rem) 0 0}
+  .pruefung{border-top:1px solid var(--linie);padding:clamp(1.6rem,4vh,2.4rem) 0;margin:0;max-width:none;scroll-margin-top:5rem}
+  .pruefung fieldset{border:0;min-width:0}
+  .pruefung legend{display:flex;align-items:baseline;gap:.9rem;padding:0;margin-bottom:.6rem;
+    font-family:var(--display);font-weight:700;font-optical-sizing:auto;font-variation-settings:var(--wonk);
+    font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:var(--lh-eng);letter-spacing:var(--sp-eng);color:var(--tinte)}
+  .pruefung-nr{font-family:var(--mono);font-weight:400;font-size:var(--t-2xs);letter-spacing:var(--sp-versal);color:var(--akzent-text)}
+  .antworten{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+  .antworten label{position:relative;cursor:pointer}
+  .antworten input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+  .antworten span{display:block;padding:.7rem 1.25rem;border:1px solid var(--linie);background:var(--papier-2);
+    font-size:var(--t-m);font-weight:500;color:var(--tinte);transition:background .25s,border-color .25s,color .25s}
+  .antworten label:hover span{border-color:var(--tinte)}
+  .antworten input:checked+span{background:var(--tinte);border-color:var(--tinte);color:var(--papier)}
+  .antworten input:focus-visible+span{outline:2px solid var(--akzent);outline-offset:3px}
+  .abhilfe{margin-top:1.25rem;padding:1.1rem 1.3rem;background:var(--papier-2);box-shadow:inset 3px 0 0 var(--akzent)}
+  .abhilfe p{margin:0}
+  .abhilfe-kopf{display:flex;flex-wrap:wrap;gap:.2rem .8rem;margin-bottom:.4rem!important;font-weight:600;color:var(--tinte)}
+  .abhilfe-kopf span{font-weight:400;color:var(--tinte-3)}
+  .js .abhilfe{display:none}
+  .js .offen .abhilfe{display:block}
+  .js .geschafft .pruefung-nr::after{content:" ✓"}
+
+  .ergebnis{border:1px solid var(--linie);border-top:4px solid var(--akzent);background:var(--papier-2);padding:clamp(1.5rem,4vw,2.5rem);scroll-margin-top:5rem}
+  .ergebnis h2{margin-top:0;font-size:clamp(1.5rem,3.4vw,2.2rem)}
+  .ergebnis ol{padding-left:1.35rem;margin:1.25rem 0}
+  .ergebnis li{margin-bottom:.5rem;color:var(--tinte)}
+  .ergebnis li span{color:var(--tinte-3)}
+  .ergebnis li a{border-bottom:1px solid var(--akzent)}
+  .ergebnis-aktionen{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;margin-top:1.75rem}
+  .ergebnis-klein{font-size:var(--t-m);margin-top:1.5rem}
+  .knopf{display:inline-flex;align-items:center;gap:.75rem;padding:1rem 1.6rem;border:1px solid var(--akzent);background:var(--akzent);color:var(--auf-akzent);
+    font-family:var(--sans);font-weight:500;font-size:var(--t-2xs);letter-spacing:var(--sp-versal);text-transform:uppercase;transition:background .3s,color .3s,border-color .3s}
+  .knopf:hover{background:var(--tinte);border-color:var(--tinte);color:var(--papier)}
+  .textknopf{font-size:var(--t-m);color:var(--tinte);border-bottom:1px solid var(--akzent)}
+  .fortschritt{position:sticky;top:3.9rem;z-index:5;height:3px;background:var(--linie-s);margin-top:1.75rem}
+  .fortschritt i{display:block;height:100%;width:0;background:var(--akzent);transition:width .4s var(--ease)}
+  @media (max-width:34rem){.antworten label{flex:1 1 auto;text-align:center}.antworten span{padding-inline:.8rem}}
+
+  @page{margin:18mm 16mm}
+  @media print{
+    :root,[data-thema="dunkel"]{--papier:#fff;--papier-2:#fff;--tinte:#000;--tinte-2:#222;--tinte-3:#555;--akzent-text:#000}
+    .kopf,.fuss,.fortschritt,.antworten,.ergebnis-aktionen,.ergebnis-klein,.vorspann,.pruefung:not(.offen){display:none!important}
+    main{padding:0}.ergebnis{border:0;padding:0;margin-bottom:1rem}.wrap{display:flex;flex-direction:column;width:100%}
+    .ergebnis{order:1}.pruefungen{order:2;margin-top:0}.pruefung{break-inside:avoid;padding:1rem 0}h1{font-size:1.8rem}
+  }
+</style>
+
+<!-- Einwilligung. consent.js setzt die Consent-Mode-Vorgaben (alles
+     "denied") und entscheidet danach, was ueberhaupt laden darf.
+
+     ACHTUNG bei Aenderungen: defer ist hier nur deshalb unbedenklich,
+     weil consent.js die Google-Tags SELBST nachlaedt — die Vorgabe
+     steht damit zwangslaeufig vor ihnen im dataLayer. Wer spaeter ein
+     GTM- oder gtag-Snippet von Hand in den Kopf setzt, kehrt diese
+     Reihenfolge um: Google wertet den ersten Aufruf dann als fehlende
+     Einwilligung. In dem Fall gehoert dieses Script wieder blockierend
+     davor, oder besser: das Snippet bleibt weg und die Kennung kommt
+     in consent.js. -->
+<!-- Setzt die E-Mail-Adresse erst im Browser zusammen. Ohne JavaScript
+     bleibt sie als "hallo(at)querstrich.de" lesbar stehen. -->
+<script src="assets/mailschutz.js" defer></script>
+<link rel="stylesheet" href="assets/consent.css">
+<script src="assets/consent.js" defer></script>
+</head>
+<body>
+
+<a class="nur-sr" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <div class="wrap kopf-inner">
+    <a class="marke" href="index.html" aria-label="querstrich — zur Startseite">
+      querstrich<span class="marke-sq" aria-hidden="true"></span>
+    </a>
+    <a class="zurueck" href="index.html"><span aria-hidden="true">←</span> zurück<span class="nur-breit"> zur Startseite</span></a>
+    <button class="schalter" id="schalter" type="button" aria-pressed="false" aria-label="Auf dunkle Ansicht wechseln">
+      <span class="schalter-spur" aria-hidden="true"><span class="schalter-knopf"></span></span>
+    </button>
+  </div>
+</header>
+
+<main id="inhalt">
+  <div class="wrap">
+    <p class="label">Website-Check zum Selbermachen</p>
+    <h1>Prüfen Sie Ihre<br>Website selbst.</h1>
+    <p class="vorspann">Acht Prüfungen. Sie brauchen Ihr Handy und etwa eine Viertelstunde. Zu jeder Schwachstelle steht dabei, wie Sie sie beheben. Kostenlos, ohne Anmeldung, und Ihre Antworten bleiben auf Ihrem Gerät.</p>
+    <div class="fortschritt" id="fortschritt" role="progressbar" aria-label="Beantwortete Prüfungen" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i></i></div>
+
+    <ol class="pruefungen" id="pruefungen">
+      <li class="pruefung" id="ladezeit" data-k="ladezeit">
+        <fieldset>
+          <legend><span class="pruefung-nr" aria-hidden="true">01</span>Die ersten drei Sekunden</legend>
+          <p>Schalten Sie am Handy das WLAN aus und öffnen Sie Ihre Website. Zählen Sie langsam bis drei. Steht dann etwas Lesbares da?</p>
+          <div class="antworten">
+            <label><input type="radio" name="ladezeit" value="j"><span>Ja</span></label>
+            <label><input type="radio" name="ladezeit" value="n"><span>Nein</span></label>
+            <label><input type="radio" name="ladezeit" value="w"><span>Weiß ich nicht</span></label>
+          </div>
+          <div class="abhilfe"><p class="abhilfe-kopf">So beheben Sie es <span>selbst machbar</span></p><p>Meistens sind es die Fotos. Speichern Sie sie mit höchstens 1.600 Pixeln Breite als JPG oder WebP und laden Sie sie neu hoch. Danach zählen Sie noch einmal.</p></div>
+        </fieldset>
+      </li>
+      <li class="pruefung" id="blick" data-k="blick">
+        <fieldset>
+          <legend><span class="pruefung-nr" aria-hidden="true">02</span>Der fremde Blick</legend>
+          <p>Zeigen Sie die Startseite jemandem, der Ihren Betrieb nicht kennt. Nehmen Sie das Handy nach fünf Sekunden weg. Kann die Person sagen, was Sie anbieten und wo?</p>
+          <div class="antworten">
+            <label><input type="radio" name="blick" value="j"><span>Ja</span></label>
+            <label><input type="radio" name="blick" value="n"><span>Nein</span></label>
+            <label><input type="radio" name="blick" value="w"><span>Weiß ich nicht</span></label>
+          </div>
+          <div class="abhilfe"><p class="abhilfe-kopf">So beheben Sie es <span>selbst machbar</span></p><p>Schreiben Sie Leistung und Ort in die erste Zeile. „Dachdecker in Esslingen“ sagt mehr als „Herzlich willkommen“.</p></div>
+        </fieldset>
+      </li>
+      <li class="pruefung" id="anruf" data-k="anruf">
+        <fieldset>
+          <legend><span class="pruefung-nr" aria-hidden="true">03</span>Der Anruf</legend>
+          <p>Tippen Sie am Handy auf Ihre Telefonnummer. Öffnet sich die Telefon-App mit der fertigen Nummer?</p>
+          <div class="antworten">
+            <label><input type="radio" name="anruf" value="j"><span>Ja</span></label>
+            <label><input type="radio" name="anruf" value="n"><span>Nein</span></label>
+            <label><input type="radio" name="anruf" value="w"><span>Weiß ich nicht</span></label>
+          </div>
+          <div class="abhilfe"><p class="abhilfe-kopf">So beheben Sie es <span>selbst machbar</span></p><p>Die Nummer braucht einen Link, der mit <code>tel:</code> beginnt, zum Beispiel <code>tel:+49711123456</code>. In den meisten Systemen tragen Sie ihn dort ein, wo auch andere Links stehen.</p></div>
+        </fieldset>
+      </li>
+      <li class="pruefung" id="formular" data-k="formular">
+        <fieldset>
+          <legend><span class="pruefung-nr" aria-hidden="true">04</span>Die Probeanfrage</legend>
+          <p>Schicken Sie sich über Ihr eigenes Kontaktformular eine Nachricht. Liegt sie nach zehn Minuten im Posteingang und nicht im Spam?</p>
+          <div class="antworten">
+            <label><input type="radio" name="formular" value="j"><span>Ja</span></label>
+            <label><input type="radio" name="formular" value="n"><span>Nein</span></label>
+            <label><input type="radio" name="formular" value="w"><span>Weiß ich nicht</span></label>
+          </div>
+          <div class="abhilfe"><p class="abhilfe-kopf">So beheben Sie es <span>Zugang zur Technik nötig</span></p><p>Schreiben Sie zuerst Ihre E-Mail-Adresse sichtbar neben das Formular, damit bis zur Reparatur niemand ins Leere schreibt. Häufig verschickt das Formular unter einer fremden Absenderadresse. Sie muss zu Ihrer eigenen Domain gehören.</p></div>
+        </fieldset>
+      </li>
+      <li class="pruefung" id="suche" data-k="suche">
+        <fieldset>
+          <legend><span class="pruefung-nr" aria-hidden="true">05</span>Die Suche</legend>
+          <p>Öffnen Sie ein privates Browserfenster. Suchen Sie Ihre Leistung zusammen mit Ihrem Ort, ohne den Firmennamen. Finden Sie sich auf der ersten Seite oder in der Karte?</p>
+          <div class="antworten">
+            <label><input type="radio" name="suche" value="j"><span>Ja</span></label>
+            <label><input type="radio" name="suche" value="n"><span>Nein</span></label>
+            <label><input type="radio" name="suche" value="w"><span>Weiß ich nicht</span></label>
+          </div>
+          <div class="abhilfe"><p class="abhilfe-kopf">So beheben Sie es <span>selbst machbar</span></p><p>Legen Sie ein Google-Unternehmensprofil an oder füllen Sie Ihres vollständig aus. Das kostet nichts. Auf der Website bekommt jede wichtige Leistung eine eigene Seite mit Ort im Titel. Bis sich in der Suche etwas bewegt, vergehen Wochen.</p></div>
+        </fieldset>
+      </li>
+      <li class="pruefung" id="stand" data-k="stand">
+        <fieldset>
+          <legend><span class="pruefung-nr" aria-hidden="true">06</span>Der Stand</legend>
+          <p>Lesen Sie Öffnungszeiten, Preise, Ansprechpartner und den neuesten Eintrag. Stimmt alles?</p>
+          <div class="antworten">
+            <label><input type="radio" name="stand" value="j"><span>Ja</span></label>
+            <label><input type="radio" name="stand" value="n"><span>Nein</span></label>
+            <label><input type="radio" name="stand" value="w"><span>Weiß ich nicht</span></label>
+          </div>
+          <div class="abhilfe"><p class="abhilfe-kopf">So beheben Sie es <span>selbst machbar</span></p><p>Berichtigen Sie, was falsch ist. Löschen Sie, was niemand pflegt. Eine Seite ohne Neuigkeiten wirkt frischer als eine, deren letzte Neuigkeit drei Jahre alt ist.</p></div>
+        </fieldset>
+      </li>
+      <li class="pruefung" id="schritt" data-k="schritt">
+        <fieldset>
+          <legend><span class="pruefung-nr" aria-hidden="true">07</span>Der nächste Schritt</legend>
+          <p>Öffnen Sie drei beliebige Unterseiten. Steht auf jeder, was ein Besucher als Nächstes tun kann?</p>
+          <div class="antworten">
+            <label><input type="radio" name="schritt" value="j"><span>Ja</span></label>
+            <label><input type="radio" name="schritt" value="n"><span>Nein</span></label>
+            <label><input type="radio" name="schritt" value="w"><span>Weiß ich nicht</span></label>
+          </div>
+          <div class="abhilfe"><p class="abhilfe-kopf">So beheben Sie es <span>selbst machbar</span></p><p>Ein Satz und ein Knopf am Ende jeder Seite genügen. Nehmen Sie überall denselben: anrufen, Termin anfragen oder vorbeikommen.</p></div>
+        </fieldset>
+      </li>
+      <li class="pruefung" id="schluessel" data-k="schluessel">
+        <fieldset>
+          <legend><span class="pruefung-nr" aria-hidden="true">08</span>Der Schlüssel</legend>
+          <p>Wissen Sie, bei welchem Anbieter Ihre Domain liegt, und können Sie sich dort selbst anmelden?</p>
+          <div class="antworten">
+            <label><input type="radio" name="schluessel" value="j"><span>Ja</span></label>
+            <label><input type="radio" name="schluessel" value="n"><span>Nein</span></label>
+            <label><input type="radio" name="schluessel" value="w"><span>Weiß ich nicht</span></label>
+          </div>
+          <div class="abhilfe"><p class="abhilfe-kopf">So beheben Sie es <span>ein Telefonat</span></p><p>Fragen Sie, wer Ihre Website eingerichtet hat, nach Anbieter, Kundennummer und Passwort. Prüfen Sie, ob Sie als Inhaber eingetragen sind. Solange der Zugang fehlt, können Sie den Dienstleister nicht wechseln.</p></div>
+        </fieldset>
+      </li>
+    </ol>
+
+    <section class="ergebnis" id="ergebnis" aria-labelledby="ergebnisTitel" aria-live="polite" hidden>
+      <h2 id="ergebnisTitel"></h2>
+      <p id="ergebnisText"></p>
+      <ol id="ergebnisListe"></ol>
+      <div class="ergebnis-aktionen">
+        <a class="knopf" id="ergebnisKnopf" href="index.html#kontakt">Ergebnis mit mir besprechen <span aria-hidden="true">→</span></a>
+        <button class="textknopf" type="button" id="drucken">Liste drucken</button>
+        <button class="textknopf" type="button" id="neu">Von vorn beginnen</button>
+      </div>
+      <p class="ergebnis-klein">Das Gespräch dauert 30 Minuten und ist kostenlos. Wenn ich Ihre Website gründlich prüfen soll, gibt es dafür den <a class="link" href="index.html#website-check">Website-Check für 390 €</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss-inner">
+    <span>© <span id="jahr">2026</span> querstrich</span>
+    <nav aria-label="Rechtliches">
+      <a href="index.html">startseite</a>
+      <a href="impressum.html">impressum</a>
+      <a href="datenschutz.html">datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var schalter = document.getElementById('schalter');
+  function setzen(t, merken){
+    document.documentElement.dataset.thema = t;
+    var dunkel = t === 'dunkel';
+    schalter.setAttribute('aria-pressed', String(dunkel));
+    schalter.setAttribute('aria-label', dunkel ? 'Auf helle Ansicht wechseln' : 'Auf dunkle Ansicht wechseln');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content', dunkel ? '#0B0B0D' : '#F5F3EE');
+    if(merken){ try{ localStorage.setItem('qs-thema', t); }catch(e){} }
+  }
+  setzen(document.documentElement.dataset.thema === 'dunkel' ? 'dunkel' : 'hell', false);
+  schalter.addEventListener('click', function(){
+    setzen(document.documentElement.dataset.thema === 'dunkel' ? 'hell' : 'dunkel', true);
+  });
+  document.getElementById('jahr').textContent = new Date().getFullYear();
+})();
+</script>
+<script>
+/* Selbst-Check. Die Antworten stehen nur in der Adresszeile hinter der Raute
+   (#a=jnw-----). So übersteht der Stand einen Seitenwechsel am Handy, ohne
+   dass etwas gespeichert oder an einen Server übertragen wird. */
+(function(){
+  document.documentElement.classList.add('js');
+  var karten = [].slice.call(document.querySelectorAll('.pruefung'));
+  // Reihenfolge der Liste: zuerst, was Anfragen kostet oder Sie abhängig macht
+  var ZUERST = ['formular','schluessel','anruf','blick','ladezeit','schritt','stand','suche'];
+  var id = function(x){ return document.getElementById(x); };
+  var balken = id('fortschritt'), ergebnis = id('ergebnis'), war = false;
+
+  function titel(k){ return k.querySelector('legend').lastChild.textContent; }
+  function wert(k){ var f = k.querySelector('input:checked'); return f ? f.value : '-'; }
+
+  function rechnen(ausAdresse){
+    var offen = [], fertig = 0;
+    karten.forEach(function(k){
+      var w = wert(k);
+      if(w !== '-') fertig++;
+      k.classList.toggle('offen', w === 'n' || w === 'w');
+      k.classList.toggle('geschafft', w === 'j');
+      if(w === 'n' || w === 'w') offen.push(k);
+    });
+    balken.firstElementChild.style.width = (fertig / karten.length * 100) + '%';
+    balken.setAttribute('aria-valuenow', fertig);
+    var code = karten.map(wert).join('');
+    if(!ausAdresse) history.replaceState(null, '', fertig ? '#a=' + code : location.pathname + location.search);
+
+    var komplett = fertig === karten.length;
+    ergebnis.hidden = !komplett;
+    if(!komplett){ war = false; return; }
+
+    offen.sort(function(a,b){ return ZUERST.indexOf(a.dataset.k) - ZUERST.indexOf(b.dataset.k); });
+    var n = offen.length;
+    var allein = offen.filter(function(k){ return k.querySelector('.abhilfe-kopf span').textContent.indexOf('selbst') > -1; }).length;
+    id('ergebnisTitel').textContent = n === 0 ? 'Ihre Website macht ihre Arbeit.' : n === 1 ? 'Eine Stelle ist offen.' : n + ' Stellen sind offen.';
+    id('ergebnisText').textContent = n === 0
+      ? 'Alle acht Prüfungen bestanden. Dafür brauchen Sie mich gerade nicht. Wiederholen Sie den Test in einem halben Jahr.'
+      : allein === n ? 'Das können Sie ohne Hilfe beheben. Beginnen Sie oben.'
+      : 'In dieser Reihenfolge würde ich vorgehen.' + (allein ? ' ' + (allein === 1 ? 'Einen Punkt' : allein + ' Punkte') + ' davon können Sie selbst beheben.' : '');
+    var liste = id('ergebnisListe'); liste.innerHTML = ''; liste.hidden = !n;
+    offen.forEach(function(k){
+      var li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('span');
+      a.href = '#' + k.id; a.textContent = titel(k);
+      a.addEventListener('click', function(e){ e.preventDefault(); k.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
+      s.textContent = ' · ' + k.querySelector('.abhilfe-kopf span').textContent + (wert(k) === 'w' ? ', erst klären' : '');
+      li.appendChild(a); li.appendChild(s); liste.appendChild(li);
+    });
+    id('ergebnisKnopf').parentNode.firstElementChild.hidden = n === 0;
+    id('ergebnisKnopf').href = 'index.html#anfrage=' + encodeURIComponent(
+      'Mein Ergebnis aus dem Selbst-Check:\n' + offen.map(function(k){ return '– ' + titel(k) + ': ' + (wert(k) === 'w' ? 'weiß ich nicht' : 'nein'); }).join('\n') + '\n\nMeine Website: ');
+    if(!war && !ausAdresse) ergebnis.scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    war = true;
+  }
+
+  var m = /^#a=([jnw-]{8})$/.exec(location.hash);
+  if(m) karten.forEach(function(k,i){ var f = k.querySelector('input[value="' + m[1][i] + '"]'); if(f) f.checked = true; });
+  id('pruefungen').addEventListener('change', function(){ rechnen(false); });
+  id('drucken').addEventListener('click', function(){ window.print(); });
+  id('neu').addEventListener('click', function(){
+    karten.forEach(function(k){ var f = k.querySelector('input:checked'); if(f) f.checked = false; });
+    rechnen(false); scrollTo({top:0});
+  });
+  rechnen(true);
+})();
+</script>
+</body>
+</html>

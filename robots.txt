@@ -29,8 +29,15 @@ Disallow: /
 User-agent: Google-Extended
 Disallow: /
 
+# Antwortdienste mit Quellenangabe (ChatGPT-Suche, Perplexity, Claude).
+# Wer dort nach Webdesign in Stuttgart fragt, soll die Seite finden. Nur die
+# beiden Seiten mit der Anschrift bleiben gesperrt.
+User-agent: OAI-SearchBot
 User-agent: PerplexityBot
-Disallow: /
+User-agent: Claude-SearchBot
+Disallow: /impressum.html
+Disallow: /datenschutz.html
+Disallow: /kontakt.php
 
 User-agent: Bytespider
 Disallow: /

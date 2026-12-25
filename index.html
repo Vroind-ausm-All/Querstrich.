@@ -74,6 +74,7 @@
      Seite bleibt bei der Ersatzschrift. Nur der Latin-Schnitt, latin-ext wird
      auf dieser Seite nicht gebraucht. -->
 <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3E.b%7Bfill:%23141416%7D.s%7Bfill:%23F7F5F0%7D@media(prefers-color-scheme:dark)%7B.b%7Bfill:%23F4F3EF%7D.s%7Bfill:%230B0B0D%7D%7D%3C/style%3E%3Cpath class='b' d='M32 4C17 4 6 15.4 6 30.2s11 26.2 26 26.2c3.9 0 7.6-.8 10.9-2.3l7.7 4.4c2.6 1.5 5.6-1.4 4.1-4l-4.1-7.1C55.1 42.6 58 36.8 58 30.2 58 15.4 47 4 32 4Z'/%3E%3Cg class='s' transform='skewX(-14)'%3E%3Crect x='28.5' y='16' width='8.6' height='30' rx='2.4'/%3E%3Crect x='42' y='16' width='8.6' height='30' rx='2.4'/%3E%3C/g%3E%3C/svg%3E">
 
 <meta property="og:type" content="website">
@@ -82,14 +83,14 @@
 <meta property="og:title" content="Vasco Rieker – Mediengestalter in Stuttgart | QUERSTRICH.">
 <meta property="og:description" content="Vasco Rieker, Mediengestalter in Stuttgart. Webdesign und Markenauftritte für Betriebe. Drei Projekte ansehen, Preise vergleichen und ein Erstgespräch anfragen.">
 <meta property="og:url" content="https://vroind-ausm-all.github.io/Querstrich./">
-<meta property="og:image" content="https://vroind-ausm-all.github.io/Querstrich./assets/og-image.png">
+<meta property="og:image" content="https://vroind-ausm-all.github.io/Querstrich./assets/vorschau.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="querstrich — Querverbindung finden. Strich ziehen. Punkt.">
+<meta property="og:image:alt" content="Ihre Arbeit. Auf den Punkt. Mediengestalter in Stuttgart, querstrich.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vasco Rieker – Mediengestalter in Stuttgart | QUERSTRICH.">
 <meta name="twitter:description" content="Vasco Rieker, Mediengestalter in Stuttgart. Webdesign und Markenauftritte für Betriebe. Drei Projekte ansehen, Preise vergleichen und ein Erstgespräch anfragen.">
-<meta name="twitter:image" content="https://vroind-ausm-all.github.io/Querstrich./assets/og-image.png">
+<meta name="twitter:image" content="https://vroind-ausm-all.github.io/Querstrich./assets/vorschau.png">
 
 <!--
   ────────────────────────────────────────────────────────────
@@ -111,7 +112,7 @@
       "name": "querstrich",
       "description": "Vasco Rieker gestaltet als Mediengestalter in Stuttgart Markenauftritte und Websites für Betriebe.",
       "url": "https://vroind-ausm-all.github.io/Querstrich./",
-      "image": "https://vroind-ausm-all.github.io/Querstrich./assets/og-image.png",
+      "image": "https://vroind-ausm-all.github.io/Querstrich./assets/vorschau.png",
       "priceRange": "€€",
       "areaServed": [
         { "@type": "Country", "name": "Deutschland" },
@@ -256,14 +257,10 @@
    ═══════════════════════════════════════════════════════════ */
 :root{
   --geist-linie:rgba(17,17,19,.0425);   /* 15 % durchsichtiger als zuvor (.05) */
-  /* Die Kontur stand ueberall fest auf 1px. Weil die Buchstaben je nach
-     Stelle 82 bis 400 px gross sind, schwankte ihr Gewicht um das
-     Fuenffache: 2,5 ‰ der Buchstabengroesse im Hero am Rechner,
-     12,2 ‰ bei den kleinen Woertern am Telefon. Dieselbe Sache wirkte
-     dadurch mal zart, mal plump. Jetzt haengt sie an der Groesse —
-     mit einer Untergrenze, weil eine Kontur unter einem halben Pixel
-     nur noch flimmert. */
-  --geist-strich:max(.6px, .0035em);
+  /* Konturstaerke fest 1px. Sie an die Buchstabengroesse zu binden hatte
+     die Hero-Schrift auf 1,4px gebracht und damit 25 % kraeftiger statt
+     15 % zurueckhaltender gemacht (gemessen an den gerenderten Pixeln). */
+  --geist-strich:1px;
   /* helle Fassung (Standard) */
   --papier:#F5F3EE;
   --papier-2:#FFFFFF;
@@ -357,7 +354,7 @@
   --papier-3:#1B1B21;
   --tinte:#F4F3EF;
   --tinte-2:#A8A79E;
-  --tinte-3:#88877F;   /* 5,47:1 auf --papier, 4,54:1 auf dem waermsten Punkt des Grundes */
+  --tinte-3:#94938A;
   --linie:rgba(244,243,239,.15);
   --linie-s:rgba(244,243,239,.07);
   --akzent:#FF5A22;
@@ -394,7 +391,7 @@ button{background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--akzent);outline-offset:4px;border-radius:2px}
 
 .wrap{width:min(var(--wrap),100% - var(--gutter)*2);margin-inline:auto;position:relative}
-.wrap--schmal{width:min(52rem,100% - var(--gutter)*2)}
+
 section{position:relative;scroll-margin-top:5.5rem;overflow-x:clip}
 /* overflow-x:clip beschneidet die Geisterwörter, ohne position:sticky zu brechen —
    overflow:hidden würde hier den Hero und die Ablaufspalte lahmlegen. */
@@ -418,7 +415,7 @@ h3{font-family:var(--sans);font-weight:600;font-size:var(--t-l);line-height:var(
 p{max-width:64ch}
 .lead{font-size:clamp(1.0625rem,1.45vw,1.3125rem);line-height:var(--lh-text);color:var(--tinte-2);max-width:48ch}
 .klein{font-size:var(--t-m);line-height:var(--lh-text);color:var(--tinte-2)}
-.mini{font-family:var(--sans);font-weight:500;font-size:var(--t-3xs);letter-spacing:var(--sp-versal);text-transform:uppercase;color:var(--tinte-3)}
+
 /* Die Abschnittsmarke ist die einzige Stelle, an der die Monospace noch
    steht. Sie markiert damit genau eine Sache — den Einstieg in einen
    Abschnitt — statt wie zuvor die halbe Oberflaeche zu tragen. */
@@ -538,30 +535,18 @@ main,header,footer{position:relative;z-index:2}
 .geistwort--links{left:-6vw;translate:0 -46%}
 .ueber{position:relative;z-index:1}
 
-/* ═══════════════════════════════════════════════════════════
-   5 — VORHANG
-   ═══════════════════════════════════════════════════════════ */
-#vorhang{
-  position:fixed;inset:0;z-index:120;background:var(--papier);
-  display:grid;place-items:center;cursor:pointer;
-  transition:transform 1s var(--ease),opacity .5s ease;
+/* Schleier hinter Texten, die direkt auf einem Hintergrundfilm stehen.
+   Ohne ihn fiel der Kontrast je nach Filmbild und Mausposition bis auf
+   2,3:1. Ein weich auslaufendes Stueck Papier haelt die Zeilen lesbar,
+   der Film bleibt ringsum so kraeftig wie vorher. --flaeche ist der Grund
+   des jeweiligen Bereichs. */
+section{--flaeche:var(--papier)}
+.schleier{position:relative;isolation:isolate}
+.schleier::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  inset:-2rem -3rem;background:var(--flaeche);opacity:.84;filter:blur(34px);
 }
-#vorhang.raus{transform:translateY(-101%)}
-#vorhang.weg{display:none}
-.vorhang-inner{display:flex;flex-direction:column;align-items:center;gap:1.5rem}
-#vorhang .marke{font-size:clamp(2rem,6.5vw,4rem);opacity:0;animation:vAuf .7s var(--ease-out) .1s forwards}
-.vorhang-linie{width:min(46vw,22rem);height:2px;background:var(--linie);position:relative;overflow:hidden}
-.vorhang-linie i{position:absolute;inset:0;background:var(--akzent);transform:scaleX(0);transform-origin:left;animation:vLade 1.8s var(--ease) .25s forwards}
-.vorhang-claim{display:flex;flex-direction:column;align-items:center;gap:.15rem;text-align:center;max-width:none}
-.vorhang-claim span{
-  font-family:var(--sans);font-weight:500;font-size:var(--t-2xs);letter-spacing:var(--sp-versal);text-transform:uppercase;color:var(--tinte-3);
-  opacity:0;animation:vAuf .5s ease forwards;
-}
-.vorhang-claim span:nth-child(1){animation-delay:.75s}
-.vorhang-claim span:nth-child(2){animation-delay:.95s}
-.vorhang-claim span:nth-child(3){animation-delay:1.15s;color:var(--akzent-text)}
-@keyframes vAuf{to{opacity:1}}
-@keyframes vLade{0%{transform:scaleX(0)}70%{transform:scaleX(.72)}100%{transform:scaleX(1)}}
+@media (max-width:46rem){.schleier::after{inset:-1.5rem -1rem;filter:blur(20px)}}
 
 /* ═══════════════════════════════════════════════════════════
    6 — KOPF
@@ -620,7 +605,7 @@ main,header,footer{position:relative;z-index:2}
 
 @media (max-width:64rem){
   .burger{display:block}
-  .kopf .knopf--klein,.kopf .schalter-txt{display:none}
+  .kopf .schalter-txt{display:none}
   .nav-liste{
     position:fixed;inset:0;z-index:80;background:var(--papier);
     flex-direction:column;align-items:flex-start;justify-content:center;gap:0;
@@ -638,6 +623,21 @@ main,header,footer{position:relative;z-index:2}
   .nav-liste.auf a{opacity:1;transform:none;transition-delay:calc(.16s + var(--i) * .06s)}
   .nav-liste a::after{display:none}
   .nav-liste a:hover{color:var(--akzent-text)}
+  .kopf .schalter,.kopf .knopf--klein{position:relative;z-index:81}
+}
+/* Schmale Telefone: Dort steht die Anfrage in der Leiste. Der Umschalter
+   fuer hell und dunkel nimmt ihren Platz ein, sobald das Menue offen ist. */
+@media (max-width:30rem){
+  .kopf-inner{gap:.75rem}
+  .nav{gap:.75rem}
+  .kopf .knopf--klein{padding:.62rem .85rem}
+  .kopf .knopf--klein .pfeil,.kopf .schalter{display:none}
+  .nav:has(.nav-liste.auf) .schalter{display:inline-flex}
+  .nav:has(.nav-liste.auf) .knopf--klein{display:none}
+}
+@media (max-width:21.5rem){
+  .kopf .knopf--klein{display:none}
+  .kopf .schalter{display:inline-flex}
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -667,10 +667,10 @@ main,header,footer{position:relative;z-index:2}
 .tlink:hover .pfeil{transform:translate(.3rem,-.3rem)}
 
 /* ═══════════════════════════════════════════════════════════
-   8 — HERO: quer. strich. punkt.
+   8 — HERO
    ═══════════════════════════════════════════════════════════ */
-.hero{height:145vh;position:relative}
-.hero-fest{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--kopf-hoehe) + var(--kopf-luft) * 2) 0 2rem}
+.hero{position:relative}
+.hero-fest{position:relative;min-height:75svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(7.5rem,15vh,11rem) clamp(3rem,8vh,6rem)}
 .hero-geist{
   position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:0;
   font-family:var(--display);font-weight:900;text-transform:lowercase;
@@ -686,78 +686,19 @@ main,header,footer{position:relative;z-index:2}
 .hero .label{margin-bottom:clamp(1rem,3.5vh,2.2rem)}
 
 .satz{margin:0 0 clamp(1.2rem,3vh,2rem);display:flex;flex-direction:column;align-items:flex-start}
-/* Die Zeile bricht nicht mehr. Vorher trennte das Telefon mitten im
-   Wort — "Quer" stand allein, "verbindung finden." darunter, was wie
-   ein Trennfehler aussieht. Der Grad haengt jetzt an der Fensterbreite,
-   sodass die laengste Zeile ("Querverbindung finden.", 11,4 em) bei
-   jeder Breite hineinpasst: unten 1,5rem fuer 320px-Geraete, oben
-   6,9rem, weil 11,4 x 110px noch unter die 80rem des Satzspiegels
-   passt. Die Werte sind ausgemessen, nicht gegriffen. */
-.satz-zeile{
-  position:relative;display:block;cursor:default;white-space:nowrap;
+.plakat-zeile{
   font-family:var(--display);font-weight:700;font-optical-sizing:auto;font-variation-settings:var(--wonk);
-  font-size:clamp(1.5rem,7.5vw,6.9rem);line-height:var(--lh-display);letter-spacing:var(--sp-display);
-  transition:transform .5s var(--ease-out);
+  font-size:clamp(2.6rem,8.6vw,8rem);line-height:1;letter-spacing:-.028em;
 }
-.satz-zeile:hover{transform:translateX(.5rem)}
-.satz-teil{color:var(--akzent);position:relative;display:inline-block}
-.satz-verb{position:relative;display:inline-block}
-.satz-verb .v-aus{color:transparent;-webkit-text-stroke:1px var(--linie)}
-/* Der Beschnitt reicht bewusst UEBER den Kasten hinaus. Mit inset(0)
-   endete er genau an der Grundlinie des Kastens — die Unterlaenge des
-   "g" in "verbindung" ragt aber 14 px darunter und wurde abgeschnitten.
-   Sichtbar war dann nur die blasse Kontur der Ersatzebene darunter: ein
-   hohles g. Die negativen Werte weiten den Beschnitt nach oben und
-   unten, ohne die Textlage zu veraendern — inset:0 bleibt, nur die
-   Schnittkante wandert nach aussen. */
-.satz-verb .v-voll{position:absolute;inset:0;color:var(--tinte);clip-path:inset(-35% 0 -35% 0);-webkit-text-stroke:0}
-.los .satz-zeile:nth-child(1) .v-voll{animation:fuellen .85s var(--ease) .05s backwards}
-.los .satz-zeile:nth-child(2) .v-voll{animation:fuellen .85s var(--ease) .32s backwards}
-.los .satz-zeile:nth-child(3) .satz-teil{animation:wischen .7s var(--ease) .6s backwards}
-.los .satz-punkt{animation:punktRein .55s var(--ease-out) 1.2s backwards}
-@keyframes fuellen{from{clip-path:inset(100% 0 -35% 0)}to{clip-path:inset(-35% 0 -35% 0)}}
-@keyframes wischen{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes punktRein{from{transform:scale(0) rotate(90deg)}to{transform:none}}
-/* der Punkt ist das Quadrat aus der Wortmarke */
-.satz-punkt{
-  display:inline-block;width:.19em;height:.19em;background:var(--akzent);
-  vertical-align:baseline;margin-left:.07em;
-  transition:transform .5s var(--ease-out),border-radius .5s;
-}
-.satz-zeile:hover .satz-punkt{transform:rotate(45deg) scale(1.15)}
-
-/* Wörterbuch-Zeilen unter dem Satz */
-.glossar{
-  display:flex;flex-direction:column;gap:.95rem;max-width:46rem;
-  border-top:1px solid var(--linie);padding-top:1.2rem;
-}
-.glossar div{
-  display:flex;flex-direction:column;gap:.2rem;
-  transition:opacity .35s ease,transform .35s var(--ease-out);
-}
-.glossar dt{font-family:var(--sans);font-weight:500;font-size:var(--t-3xs);letter-spacing:var(--sp-versal);text-transform:uppercase;color:var(--akzent-text)}
-.glossar dd{font-size:var(--t-m);line-height:var(--lh-text);color:var(--tinte-2)}
-.satz-hover .glossar div{opacity:.3}
-.satz-hover .glossar div.an{opacity:1;transform:translateX(.3rem)}
-@media (max-width:46rem){.glossar{gap:.8rem}.glossar dd{font-size:var(--t-s)}}
-
-.hero-unten{display:flex;align-items:flex-end;justify-content:space-between;gap:1.75rem 2.5rem;flex-wrap:wrap;margin-top:clamp(1.75rem,4.5vh,3rem)}
+.plakat-punkt{color:var(--akzent-text)}
+.hero-text{max-width:39ch;font-size:clamp(1.05rem,2vw,1.4rem);line-height:1.45;margin:0 0 1.75rem}
 .hero-aktionen{display:flex;gap:.75rem;flex-wrap:wrap}
-.hero-zahlen{display:flex;gap:clamp(1.25rem,3.5vw,3rem)}
-.hero-zahlen b{display:block;font-family:var(--display);font-weight:700;font-optical-sizing:auto;font-variation-settings:var(--wonk);font-size:clamp(1.7rem,3.2vw,2.7rem);line-height:var(--lh-eins);letter-spacing:var(--sp-display)}
-.hero-zahlen span{font-family:var(--sans);font-weight:500;font-size:var(--t-3xs);letter-spacing:var(--sp-versal);text-transform:uppercase;color:var(--tinte-3);display:block;margin-top:.5rem;max-width:14ch;overflow-wrap:anywhere}
-.hero-hinweis{
-  position:absolute;left:50%;bottom:1.5rem;translate:-50% 0;z-index:3;display:flex;align-items:center;gap:.6rem;
-  font-family:var(--sans);font-weight:500;font-size:var(--t-3xs);letter-spacing:var(--sp-versal);text-transform:uppercase;color:var(--tinte-3);
-}
-.hero-hinweis i{display:block;width:1px;height:2.2rem;background:linear-gradient(var(--akzent),transparent);animation:tropf 1.8s var(--ease) infinite}
-@keyframes tropf{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-width:52rem){
-  .hero{height:140vh}
-  .hero-geist{font-size:46vw}
-  .hero-zahlen{width:100%;justify-content:space-between;gap:1rem}
-  .hero-hinweis{display:none}
-}
+.hero-check{margin-top:1.6rem;font-size:var(--t-m);color:var(--tinte-2);max-width:none}
+.hero-check a{color:var(--tinte);border-bottom:1px solid var(--akzent);padding-bottom:.1rem;transition:color .3s}
+.hero-check a:hover{color:var(--akzent-text)}
+
+
+@media (max-width:52rem){.hero-geist{font-size:46vw}}
 
 /* Glitch-Geister */
 .geist{position:absolute;inset:0;pointer-events:none;white-space:nowrap;z-index:3;-webkit-text-stroke:0}
@@ -769,29 +710,13 @@ main,header,footer{position:relative;z-index:2}
 /* ═══════════════════════════════════════════════════════════
    9 — ABSCHNITTSKOPF
    ═══════════════════════════════════════════════════════════ */
-.kopfzeile{margin-bottom:clamp(2.5rem,6vh,4.5rem);max-width:56rem}
+.kopfzeile{margin-bottom:clamp(2.5rem,6vh,4.5rem);width:fit-content;max-width:min(56rem,100%)}
 .kopfzeile .label{margin-bottom:1.4rem}
 .kopfzeile > p{color:var(--tinte-2);max-width:52ch;margin-top:1.5rem}
 
 /* ═══════════════════════════════════════════════════════════
-   10 — MANIFEST
-   ═══════════════════════════════════════════════════════════ */
-.manifest{font-family:var(--display);font-weight:600;font-optical-sizing:auto;font-variation-settings:var(--wonk);font-size:clamp(1.5rem,3.4vw,2.9rem);line-height:var(--lh-eng);letter-spacing:var(--sp-display);max-width:22ch}
-.manifest .w{display:inline-block;opacity:.18;transform:translateY(.2em);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
-.manifest.in .w{opacity:1;transform:none}
-.manifest .w.leucht{color:var(--akzent)}
-/* ═══════════════════════════════════════════════════════════
    11 — ARBEITEN (überlappende Ebenen)
    ═══════════════════════════════════════════════════════════ */
-.filter{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:clamp(2rem,4vh,3rem)}
-.filter button{
-  font-family:var(--sans);font-weight:500;font-size:var(--t-2xs);letter-spacing:var(--sp-versal);text-transform:uppercase;
-  padding:.6rem 1.05rem;border:1px solid var(--linie);color:var(--tinte-3);
-  transition:color .3s,border-color .3s,background .3s;
-}
-.filter button:hover{color:var(--tinte);border-color:var(--tinte)}
-.filter button[aria-pressed="true"]{background:var(--tinte);border-color:var(--tinte);color:var(--papier)}
-
 .faelle{display:flex;flex-direction:column;gap:clamp(3.5rem,10vh,8rem)}
 .fall{position:relative;display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
 .fall.aus{display:none}
@@ -830,19 +755,15 @@ main,header,footer{position:relative;z-index:2}
 .fall-titel{
   position:relative;display:inline-block;
   font-family:var(--display);font-weight:700;font-optical-sizing:auto;font-variation-settings:var(--wonk);text-transform:lowercase;
-  font-size:clamp(1.7rem,3.4vw,2.9rem);line-height:var(--lh-display);letter-spacing:var(--sp-display);margin-bottom:.35rem;
+  font-size:clamp(1.7rem,3.4vw,2.9rem);line-height:var(--lh-display);letter-spacing:var(--sp-display);margin-bottom:.9rem;
   transition:transform .5s var(--ease-out);
 }
 .fall-titel::after{content:"";position:absolute;left:-.02em;right:-.02em;bottom:.02em;height:.08em;background:var(--akz,var(--akzent));transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
 .fall:hover .fall-titel{transform:translateX(.35rem)}
 .fall:hover .fall-titel::after{transform:scaleX(1)}
-.fall-sub{font-family:var(--sans);font-weight:500;font-size:var(--t-s);letter-spacing:var(--sp-ui);color:var(--akz,var(--akzent));margin-bottom:1.1rem}
+
 .fall-txt p{color:var(--tinte-2);font-size:var(--t-m);max-width:46ch}
-.fall-ergebnis{
-  margin-top:1.3rem;padding-left:.9rem;border-left:3px solid var(--akz,var(--akzent));
-  font-family:var(--display);font-weight:600;font-optical-sizing:auto;font-variation-settings:var(--wonk);font-size:clamp(1rem,1.5vw,1.25rem);
-  line-height:var(--lh-eng);text-transform:uppercase;letter-spacing:var(--sp-versal-s);color:var(--tinte);
-}
+
 .fall-aktionen{display:flex;align-items:center;gap:1.35rem;flex-wrap:wrap;margin-top:1.5rem}
 
 .akte{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease),margin .6s var(--ease);margin-top:0}
@@ -851,8 +772,6 @@ main,header,footer{position:relative;z-index:2}
 .akte-gitter{display:grid;gap:1.1rem;border-top:1px solid var(--linie);padding-top:1.4rem}
 .akte-gitter dt{font-family:var(--sans);font-weight:500;font-size:var(--t-3xs);letter-spacing:var(--sp-versal);text-transform:uppercase;color:var(--akz,var(--akzent));margin-bottom:.35rem}
 .akte-gitter dd{color:var(--tinte-2);font-size:var(--t-s);line-height:var(--lh-text)}
-.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:1.1rem}
-.chips i{font-family:var(--sans);font-weight:500;font-size:var(--t-3xs);letter-spacing:var(--sp-versal);text-transform:uppercase;font-style:normal;color:var(--tinte-3);border:1px solid var(--linie-s);padding:.26rem .5rem}
 
 @media (max-width:64rem){
   .fall{grid-template-columns:1fr;gap:0}
@@ -928,69 +847,18 @@ main,header,footer{position:relative;z-index:2}
 .mk-33 .mk-scan{position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(240,239,232,.05) 0 1px,transparent 1px 4px);opacity:.5}
 
 /* ═══════════════════════════════════════════════════════════
-   12 — HANDWERK & BRÜCKE (Anschluss ans Portfolio)
-   ═══════════════════════════════════════════════════════════ */
-.handwerk{margin-top:clamp(3rem,7vh,5.5rem);border-top:1px solid var(--linie);padding-top:clamp(2rem,4vh,3rem)}
-.handwerk-kopf{margin-bottom:1.75rem;max-width:46rem}
-.handwerk-kopf .label{margin-bottom:1rem}
-.handwerk-kopf p{color:var(--tinte-2);margin-top:.9rem;max-width:54ch}
-
-.koennen{
-  list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));
-  gap:1px;background:var(--linie);border:1px solid var(--linie);
-}
-.koennen li{background:var(--papier);padding:1.15rem 1.2rem;transition:background .35s ease}
-.koennen li:hover{background:var(--papier-2)}
-.koennen b{
-  display:block;font-family:var(--sans);font-weight:500;font-size:var(--t-3xs);letter-spacing:var(--sp-versal);
-  text-transform:uppercase;color:var(--akzent-text);margin-bottom:.6rem;
-}
-.koennen span{display:block;font-size:var(--t-s);line-height:var(--lh-text);color:var(--tinte-2)}
-
-.bruecke{
-  position:relative;isolation:isolate;overflow:hidden;
-  display:grid;grid-template-columns:1fr auto;gap:clamp(1.25rem,3vw,2.5rem);align-items:center;
-  margin-top:clamp(1.5rem,3vh,2.25rem);padding:clamp(1.5rem,3vw,2.25rem);
-  border:1px solid var(--linie);background:var(--papier-2);
-  transition:border-color .4s ease,transform .5s var(--ease-out),box-shadow .5s ease;
-}
-.bruecke::before{
-  content:"";position:absolute;inset:0;z-index:-1;background:var(--akzent);
-  transform:translateY(101%);transition:transform .55s var(--ease);
-}
-.bruecke:hover{border-color:var(--akzent);transform:translateY(-4px);box-shadow:var(--schatten)}
-.bruecke:hover::before{transform:none}
-.bruecke-label{font-family:var(--sans);font-weight:500;font-size:var(--t-3xs);letter-spacing:var(--sp-versal);text-transform:uppercase;color:var(--akzent-text);display:block;margin-bottom:.6rem;transition:color .4s ease}
-.bruecke-titel{
-  display:block;font-family:var(--display);font-weight:700;font-optical-sizing:auto;font-variation-settings:var(--wonk);
-  font-size:clamp(1.6rem,3.4vw,2.7rem);line-height:var(--lh-display);letter-spacing:var(--sp-display);
-  transition:color .4s ease,transform .5s var(--ease-out);
-}
-.bruecke-txt{display:block;margin-top:.7rem;font-size:var(--t-m);line-height:var(--lh-text);color:var(--tinte-2);max-width:46ch;transition:color .4s ease}
-.bruecke-pfeil{
-  width:3.4rem;height:3.4rem;flex:none;display:grid;place-items:center;
-  border:1px solid var(--linie);font-size:1.1rem;
-  transition:background .4s ease,border-color .4s ease,color .4s ease,transform .5s var(--ease-out);
-}
-.bruecke:hover .bruecke-label,.bruecke:hover .bruecke-titel,.bruecke:hover .bruecke-txt{color:var(--auf-akzent)}
-.bruecke:hover .bruecke-titel{transform:translateX(.4rem)}
-.bruecke:hover .bruecke-pfeil{background:var(--auf-akzent);border-color:var(--auf-akzent);color:var(--akzent);transform:translateX(.35rem)}
-@media (max-width:46rem){
-  .bruecke{grid-template-columns:1fr;gap:1.5rem}
-  .bruecke-pfeil{justify-self:start}
-}
-
-/* ═══════════════════════════════════════════════════════════
-   13 — FRAGEN-MODUL (Warum nicht KI)
+   13 — FRAGEN-MODUL
    ═══════════════════════════════════════════════════════════ */
 /* Getönt statt umgedreht: in der hellen Ansicht ein warmer Grund,
    in der dunklen derselbe Ton auf dunklem Papier. */
 .getoent{
-  background:color-mix(in srgb,var(--akzent) 6%,var(--papier));
+  --flaeche:color-mix(in srgb,var(--akzent) 6%,var(--papier));
+  background:var(--flaeche);
   border-top:1px solid color-mix(in srgb,var(--akzent) 22%,transparent);
   border-bottom:1px solid color-mix(in srgb,var(--akzent) 22%,transparent);
 }
-[data-thema="dunkel"] .getoent{background:color-mix(in srgb,var(--akzent) 9%,var(--papier))}
+.getoent .label{color:var(--tinte-2)}
+[data-thema="dunkel"] .getoent{--flaeche:color-mix(in srgb,var(--akzent) 9%,var(--papier))}
 
 .branchen{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:clamp(1.75rem,3.5vh,2.5rem)}
 .branchen button{
@@ -1023,17 +891,10 @@ main,header,footer{position:relative;z-index:2}
 .qfrage-koerper{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
 .qfrage.auf .qfrage-koerper{grid-template-rows:1fr}
 .qfrage-koerper > div{overflow:hidden;min-height:0}
-.qpaar{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--linie);margin:0 0 1.35rem;border:1px solid var(--linie)}
-@media (max-width:52rem){.qpaar{grid-template-columns:1fr}}
+
 .qantwort{padding:1.1rem 1.2rem;background:var(--papier-2)}
-.qantwort b{display:block;font-family:var(--sans);font-weight:500;font-size:var(--t-3xs);letter-spacing:var(--sp-versal);text-transform:uppercase;margin-bottom:.6rem}
-.qantwort p{font-size:var(--t-m);line-height:var(--lh-text);max-width:44ch}
-.qantwort--ki{background:color-mix(in srgb,var(--tinte) 4%,var(--papier))}
-.qantwort--ki b{color:var(--tinte-3)}
-.qantwort--ki p{color:var(--tinte-3)}
+
 .qantwort--ich{background:var(--papier-2);box-shadow:inset 3px 0 0 var(--akzent)}
-.qantwort--ich b{color:var(--akzent-text)}
-.qantwort--ich p{color:var(--tinte)}
 
 .bilanz{
   position:sticky;top:clamp(6rem,14vh,8rem);
@@ -1047,31 +908,9 @@ main,header,footer{position:relative;z-index:2}
 .bilanz-balken{height:2px;background:var(--linie);position:relative;overflow:hidden;margin-bottom:1.25rem}
 .bilanz-balken i{position:absolute;inset:0;background:var(--akzent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
 .bilanz p{font-size:var(--t-m);line-height:var(--lh-text);color:var(--tinte-2);margin-bottom:1.25rem}
-.bilanz-person{display:flex;align-items:center;gap:.8rem;border-top:1px solid var(--linie);padding-top:1rem;margin-bottom:1.25rem}
-.bilanz-portrait{
-  width:2.9rem;height:2.9rem;flex:none;border:1px solid var(--linie);
-  display:grid;place-items:center;text-align:center;
-  background-image:repeating-linear-gradient(45deg,var(--linie-s) 0 1px,transparent 1px 8px);
-  font-family:var(--mono);font-size:var(--t-3xs);letter-spacing:var(--sp-versal);text-transform:uppercase;color:var(--tinte-3);
-}
-.bilanz-person span{font-family:var(--sans);font-weight:500;font-size:var(--t-3xs);letter-spacing:var(--sp-versal);text-transform:uppercase;color:var(--tinte-2);line-height:var(--lh-text)}
+
 .bilanz-aktionen{display:flex;flex-direction:column;gap:.7rem;align-items:flex-start}
 @media (max-width:64rem){.bilanz{position:static}}
-
-.mehrwert{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linie);
-  border:1px solid var(--linie);margin-top:clamp(2.5rem,5vh,4rem);
-}
-@media (max-width:64rem){.mehrwert{grid-template-columns:1fr 1fr}}
-@media (max-width:46rem){.mehrwert{grid-template-columns:1fr}}
-.mehrwert div{background:var(--papier);padding:clamp(1.25rem,2.2vw,1.75rem);transition:background .35s ease}
-.mehrwert div:hover{background:var(--papier-2)}
-.mehrwert h3{
-  font-family:var(--display);font-weight:700;font-optical-sizing:auto;font-variation-settings:var(--wonk);font-size:var(--t-l);line-height:var(--lh-eng);
-  letter-spacing:var(--sp-display);margin-bottom:.7rem;
-}
-.mehrwert h3 em{font-style:normal;color:var(--akzent-text);display:block;font-family:var(--sans);font-weight:500;font-size:var(--t-3xs);letter-spacing:var(--sp-versal);text-transform:uppercase;margin-bottom:.5rem}
-.mehrwert p{font-size:var(--t-s);line-height:var(--lh-text);color:var(--tinte-2)}
 
 /* ═══════════════════════════════════════════════════════════
    14 — ABLAUF
@@ -1156,56 +995,25 @@ main,header,footer{position:relative;z-index:2}
 .paket--top{background:var(--tinte);color:var(--papier)}
 .paket--top::before{transform:scaleX(1)}
 .paket--top:hover{background:var(--tinte)}
-.paket--top .paket-fuer,.paket--top li{color:color-mix(in srgb,var(--papier) 72%,transparent)}
-.paket-fahne{font-family:var(--sans);font-weight:500;font-size:var(--t-3xs);letter-spacing:var(--sp-versal);text-transform:uppercase;color:var(--akzent-text);margin-bottom:.8rem}
-.paket--top .paket-fahne{color:var(--akzent)}
+
 .paket-name{font-family:var(--display);font-weight:700;font-optical-sizing:auto;font-variation-settings:var(--wonk);text-transform:lowercase;font-size:1.75rem;line-height:var(--lh-eins);letter-spacing:var(--sp-eng)}
 .paket-preis{font-family:var(--display);font-weight:700;font-optical-sizing:auto;font-variation-settings:var(--wonk);font-size:2.5rem;line-height:var(--lh-eng);letter-spacing:var(--sp-display);margin:.7rem 0 .3rem}
-.paket-fuer{font-size:var(--t-m);color:var(--tinte-2);margin-bottom:1.5rem;min-height:3em}
-.paket ul{list-style:none;margin-bottom:2rem;display:flex;flex-direction:column;gap:.7rem}
-.paket li{display:grid;grid-template-columns:1rem 1fr;gap:.6rem;font-size:var(--t-m);line-height:var(--lh-text);color:var(--tinte-2)}
-.paket li b{color:var(--akzent);font-weight:700}
-.paket .knopf{margin-top:auto}
-.paket--top .knopf{border-color:var(--akzent);color:var(--akzent)}
-.paket--top .knopf::before{background:var(--akzent)}
-.paket--top .knopf:hover{color:var(--auf-akzent)}
-@media (max-width:64rem){.pakete{grid-template-columns:1fr}.paket-fuer{min-height:0}}
 
-/* ═══════════════════════════════════════════════════════════
-   16 — PERSON (überlappend)
-   ═══════════════════════════════════════════════════════════ */
-.person{display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
-.person-bild{grid-row:1;grid-column:1 / span 5;position:relative;z-index:1;will-change:transform}
-.portrait{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--linie);background:var(--papier-3)}
-.portrait-inner{
-  position:absolute;inset:-14%;display:grid;place-items:center;text-align:center;padding:2rem;
-  background-image:repeating-linear-gradient(45deg,var(--linie-s) 0 1px,transparent 1px 12px);
-  font-family:var(--sans);font-weight:500;font-size:var(--t-3xs);letter-spacing:var(--sp-versal);text-transform:uppercase;color:var(--tinte-3);
-  will-change:transform;
-}
-.portrait::after{content:"";position:absolute;right:1.1rem;top:1.1rem;width:1.6rem;height:1.6rem;background:var(--akzent)}
-.person-txt{
-  grid-row:1;grid-column:5 / span 8;position:relative;z-index:2;
-  background:var(--papier-2);border:1px solid var(--linie);box-shadow:var(--schatten);
-  padding:clamp(1.5rem,3vw,2.75rem);will-change:transform;
-}
-.person-zitat{font-family:var(--display);font-weight:600;font-optical-sizing:auto;font-variation-settings:var(--wonk);font-size:clamp(1.25rem,2.4vw,1.9rem);line-height:var(--lh-eng);letter-spacing:var(--sp-eng);margin-bottom:1.6rem}
-.person-txt p{color:var(--tinte-2);margin-bottom:1.05em;font-size:var(--t-m)}
-.person-liste{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.65rem 1.5rem;margin-top:1.6rem;border-top:1px solid var(--linie);padding-top:1.4rem}
-.person-liste li{display:grid;grid-template-columns:1rem 1fr;gap:.6rem;font-size:var(--t-s);color:var(--tinte-2)}
-.person-liste b{color:var(--akzent)}
-@media (max-width:64rem){
-  .person{grid-template-columns:1fr}
-  .person-bild{grid-row:1;grid-column:1;max-width:22rem}
-  .person-txt{grid-row:2;grid-column:1;margin:-3rem 0 0 1.5rem}
-  .person-liste{grid-template-columns:1fr}
-}
-@media (max-width:36rem){.person-txt{margin:-1.5rem 0 0 0}}
+.paket .knopf{margin-top:auto}
+.paket > p:not(.paket-preis){font-size:var(--t-m);color:var(--tinte-2);margin:.5rem 0 1.75rem}
+.paket--top > p:not(.paket-preis){color:color-mix(in srgb,var(--papier) 82%,transparent)}
+.paket--top .knopf{background:var(--akzent);border-color:var(--akzent);color:var(--auf-akzent)}
+.paket--top .knopf::before{background:var(--papier)}
+.paket--top .knopf:hover{color:var(--tinte);border-color:var(--papier)}
+.paket-name{overflow-wrap:anywhere}
+.im-text{color:var(--tinte);border-bottom:1px solid var(--akzent)}
+.im-text:hover{color:var(--akzent-text)}
+@media (max-width:64rem){.pakete{grid-template-columns:1fr}}
 
 /* ═══════════════════════════════════════════════════════════
    16b — KONTAKTFORMULAR
    ═══════════════════════════════════════════════════════════ */
-.kontakt-gitter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(2rem,5vw,4rem);align-items:start;text-align:left}
+.kontakt-gitter{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(2.5rem,6vw,5.5rem);align-items:start}
 @media (max-width:64rem){.kontakt-gitter{grid-template-columns:1fr}}
 
 .formular{border:1px solid var(--linie);background:var(--papier-2);padding:clamp(1.5rem,3vw,2.25rem);box-shadow:var(--schatten)}
@@ -1224,6 +1032,12 @@ main,header,footer{position:relative;z-index:2}
 .feld-gross input:focus,.feld-gross textarea:focus,.feld-gross select:focus{outline:0;border-bottom-color:var(--akzent)}
 .feld-gross input:focus-visible,.feld-gross textarea:focus-visible{outline:2px solid var(--akzent);outline-offset:3px}
 .feld-gross input::placeholder,.feld-gross textarea::placeholder{color:var(--tinte-3);opacity:.7}
+.feld-gross [aria-invalid="true"]{border-bottom-color:var(--akzent)}
+.rueckruf{margin:.25rem 0 1.25rem}
+.rueckruf>summary{cursor:pointer;font-size:var(--t-m);color:var(--tinte-2);padding:.35rem 0}
+.rueckruf>summary:hover{color:var(--akzent-text)}
+.rueckruf[open]>summary{margin-bottom:.9rem}
+.formular-hinweis button{display:block;margin-top:.6rem;border-bottom:1px solid var(--akzent);font-weight:600}
 .honig{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 .zustimmung{display:grid;grid-template-columns:1.1rem 1fr;gap:.75rem;align-items:start;margin:1.25rem 0;font-size:var(--t-xs);line-height:var(--lh-text);color:var(--tinte-2)}
@@ -1237,13 +1051,11 @@ main,header,footer{position:relative;z-index:2}
 .formular-fuss{font-size:var(--t-2xs);color:var(--tinte-3);margin-top:1rem;line-height:var(--lh-text)}
 .formular-hinweis{border:1px solid var(--akzent);background:color-mix(in srgb,var(--akzent) 8%,transparent);padding:.85rem 1rem;font-size:var(--t-s);margin-bottom:1.5rem}
 
-.kontakt-neben{display:flex;flex-direction:column;gap:1.5rem}
-.kontakt-karte{border:1px solid var(--linie);padding:1.35rem}
+.kontakt-karte{margin-top:2.25rem;border-top:1px solid var(--linie);padding-top:1.25rem}
 .kontakt-karte dt{font-family:var(--sans);font-weight:500;font-size:var(--t-3xs);letter-spacing:var(--sp-versal);text-transform:uppercase;color:var(--akzent-text);margin-bottom:.5rem}
 .kontakt-karte dd{font-size:var(--t-m);line-height:var(--lh-text);color:var(--tinte-2)}
 .kontakt-karte dd a{border-bottom:1px solid var(--linie)}
 .kontakt-karte dd a:hover{border-bottom-color:var(--akzent)}
-.kontakt-karte + .kontakt-karte{margin-top:0}
 
 /* ═══════════════════════════════════════════════════════════
    16c — SPEICHER-HINWEIS (Cookies)
@@ -1273,19 +1085,15 @@ main,header,footer{position:relative;z-index:2}
 /* ═══════════════════════════════════════════════════════════
    17 — ABSCHLUSS & FUSS
    ═══════════════════════════════════════════════════════════ */
-.abschluss{position:relative;overflow:hidden;text-align:center;padding:clamp(5rem,15vh,10rem) 0}
+.abschluss{position:relative;overflow:hidden;padding:clamp(4rem,10vh,7rem) 0 clamp(5rem,12vh,8rem)}
 .abschluss::before{
   content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;
   width:min(140vw,1200px);aspect-ratio:1;border-radius:50%;
   background:radial-gradient(closest-side,color-mix(in srgb,var(--akzent) 14%,transparent),transparent 70%);pointer-events:none;
 }
-.abschluss > *{position:relative;z-index:1}
-.abschluss p{margin-inline:auto}
-.abschluss .d1{margin:1.4rem 0}
-.kontaktzeile{display:flex;flex-direction:column;gap:.4rem;align-items:center;margin-top:2.25rem}
-.kontaktzeile a{font-family:var(--display);font-weight:600;font-optical-sizing:auto;font-variation-settings:var(--wonk);font-size:clamp(1.05rem,2.4vw,1.8rem);letter-spacing:var(--sp-eng);position:relative;padding-bottom:.15rem}
-.kontaktzeile a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--akzent);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
-.kontaktzeile a:hover::after{transform:scaleX(1)}
+.abschluss > .wrap{position:relative;z-index:1}
+.abschluss .d2{margin:1.4rem 0 1.5rem}
+@media (min-width:64.01rem){.kontakt-worum{position:sticky;top:clamp(6rem,15vh,9rem)}}
 
 .fuss{padding:3rem 0 3.5rem;border-top:1px solid var(--linie)}
 .fuss-oben{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;flex-wrap:wrap}
@@ -1342,7 +1150,24 @@ dialog.faq details p{padding:0 0 1.35rem;color:var(--tinte-2);font-size:var(--t-
    ═══════════════════════════════════════════════════════════ */
 .rev{opacity:0;transform:translateY(1.5rem);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
 .rev.in{opacity:1;transform:none}
-[data-verzoegern]{transition-delay:calc(var(--v,0) * 90ms)}
+
+/* Aufklapper im Seitenfluss, gleiche Bedienung wie im FAQ-Fenster */
+.portfolio-link{margin-top:clamp(2.5rem,6vh,4rem)}
+.vertiefung{border-block:1px solid var(--linie);margin-top:clamp(2rem,5vh,3rem)}
+.vertiefung>summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;
+  padding:1.25rem 0;font-weight:600;font-size:var(--t-l);line-height:var(--lh-ui);transition:color .3s;
+}
+.vertiefung>summary::-webkit-details-marker{display:none}
+.vertiefung>summary::after{
+  content:"";flex:none;width:1.1rem;height:1.1rem;transition:rotate .4s var(--ease);
+  background:linear-gradient(var(--akzent),var(--akzent)) center/100% 2px no-repeat,linear-gradient(var(--akzent),var(--akzent)) center/2px 100% no-repeat;
+}
+.vertiefung[open]>summary::after{rotate:45deg}
+.vertiefung>summary:hover{color:var(--akzent-text)}
+.vertiefung[open]{padding-bottom:clamp(1.75rem,4vh,2.75rem)}
+.vertiefung>.branchen,.vertiefung>.baukasten{margin-top:.75rem}
+[id]{scroll-margin-top:calc(var(--kopf-hoehe) + 2rem)}
 
 /* ═══ Hintergrundfilme ═══════════════════════════════════════════
    Schwarzweiße Material-Loops hinter den Bereichen. Das Material ist
@@ -1385,33 +1210,14 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .rev{opacity:1;transform:none}
-  .manifest .w{opacity:1;transform:none}
-  .satz-verb .v-voll{position:static;clip-path:none!important}
-  .satz-verb .v-aus{display:none}
-  .hero{height:auto}
-  .hero-fest{position:relative;height:auto;padding:9rem 0 5rem}
+  
+  
   .korn{animation:none}
   .geistwort,.hero-geist{display:none}
 }
-/* Der Einstieg steht sofort. Die Filme bleiben als Material hinter dem Satz. */
-.hero{height:auto}
-.hero-fest{position:relative;height:auto;min-height:75svh;padding-block:clamp(7.5rem,15vh,11rem) clamp(3rem,8vh,6rem)}
-.plakat-zeile{font:700 clamp(2.6rem,9vw,8.5rem)/.99 var(--display);letter-spacing:-.055em}
-.plakat-punkt{color:var(--akzent-text)}
-.hero-text{max-width:39ch;font-size:clamp(1.05rem,2vw,1.4rem);line-height:1.45;margin:0 0 1.5rem}
-.portfolio-link,.vertiefung{margin-top:2rem}
-.vertiefung{border-block:1px solid var(--linie)}
-.vertiefung>summary{cursor:pointer;padding:1rem 0;font-weight:650}
-.vertiefung[open]{padding-bottom:1.5rem}
-.paket-name{overflow-wrap:anywhere}
-[id]{scroll-margin-top:calc(var(--kopf-hoehe) + 2rem)}
 </style>
 <noscript><style>
-  #vorhang{display:none}
   .rev{opacity:1;transform:none}
-  .satz-verb .v-aus{display:none}
-  .satz-verb .v-voll{position:static;clip-path:none}
-  .manifest .w{opacity:1;transform:none}
 </style></noscript>
 
 <!-- Einwilligung. consent.js setzt die Consent-Mode-Vorgaben (alles
@@ -1517,7 +1323,7 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
         <a href="#preise" style="--i:3">preise</a>
         <a href="#kontakt" style="--i:4">kontakt</a>
       </div>
-      <button class="schalter" id="schalter" type="button" aria-pressed="false" aria-label="Auf dunkle Ansicht wechseln">
+      <button class="schalter" id="schalter" type="button" aria-pressed="false" aria-label="Ansicht hell, auf dunkel wechseln">
         <span class="schalter-spur" aria-hidden="true"><span class="schalter-knopf"></span></span>
         <span class="schalter-txt" id="schalterTxt" aria-hidden="true">hell</span>
       </button>
@@ -1548,6 +1354,7 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
           <a class="knopf knopf--voll" href="#kontakt">Erstgespräch anfragen <span aria-hidden="true">→</span></a>
           <a class="knopf" href="#arbeiten">Arbeiten ansehen</a>
         </div>
+        <p class="hero-check">Sie haben schon eine Website? <a href="website-check.html">Prüfen Sie sie selbst, in acht Schritten</a></p>
       </div>
     </div>
   </section>
@@ -1557,7 +1364,7 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
     <video class="film" data-src="assets/film/04-seide.mp4" data-poster="assets/film/04-seide.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <span class="geistwort geistwort--rechts" data-drift="15" aria-hidden="true">arbeiten</span>
     <div class="wrap ueber">
-      <div class="kopfzeile rev">
+      <div class="kopfzeile schleier rev">
         <div>
           <p class="label label--ic"><svg class="ic" aria-hidden="true"><use href="#ic-arbeiten"/></svg>Webdesign-Referenzen</p>
           <h2 class="d2">Drei Projekte,<br>drei Tonlagen.</h2>
@@ -1565,18 +1372,12 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
 
       </div>
 
-      <div class="filter rev" role="group" aria-label="Arbeiten filtern">
-        <button type="button" data-filter="alle" aria-pressed="true">alle</button>
-        <button type="button" data-filter="website" aria-pressed="false">website</button>
-        <button type="button" data-filter="shop" aria-pressed="false">shop &amp; buchung</button>
-        <button type="button" data-filter="event" aria-pressed="false">event</button>
-      </div>
 
       <div class="faelle" id="faelle">
 
         <!-- ── 01 Coaching with Maria ── -->
         <article class="fall rev" data-kat="website" style="--akz:#E4503C">
-          <div class="fall-vis" data-drift="9" data-akte-schalter role="button" tabindex="0" aria-expanded="false" aria-controls="akte-maria" aria-label="Fallakte Coaching with Maria öffnen">
+          <div class="fall-vis" data-akte-schalter data-drift="9" aria-hidden="true">
             <span class="fall-nr">01</span>
             <div class="fall-rahmen">
               <div class="fall-buehne">
@@ -1625,7 +1426,7 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
 
         <!-- ── 02 Sharemics ── -->
         <article class="fall rev" data-kat="website shop" style="--akz:#CD714E">
-          <div class="fall-vis" data-drift="9" data-akte-schalter role="button" tabindex="0" aria-expanded="false" aria-controls="akte-share" aria-label="Fallakte Sharemics öffnen">
+          <div class="fall-vis" data-akte-schalter data-drift="9" aria-hidden="true">
             <span class="fall-nr">02</span>
             <div class="fall-rahmen">
               <div class="fall-buehne">
@@ -1680,7 +1481,7 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
 
         <!-- ── 03 33ter Sonnenstrahl ── -->
         <article class="fall rev" data-kat="event website" style="--akz:#8E9122">
-          <div class="fall-vis" data-drift="9" data-akte-schalter role="button" tabindex="0" aria-expanded="false" aria-controls="akte-33" aria-label="Fallakte 33ter Sonnenstrahl öffnen">
+          <div class="fall-vis" data-akte-schalter data-drift="9" aria-hidden="true">
             <span class="fall-nr">03</span>
             <div class="fall-rahmen">
               <div class="fall-buehne">
@@ -1727,7 +1528,7 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
 
       </div>
 
-      <p class="portfolio-link"><a class="tlink" href="arbeiten.html">Die Entscheidungen hinter den Projekten <span aria-hidden="true">→</span></a></p>
+      <p class="portfolio-link schleier"><a class="tlink" href="arbeiten.html">Die Entscheidungen hinter den Projekten <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
@@ -1736,27 +1537,27 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
     <video class="film" data-src="assets/film/03-sand.mp4" data-poster="assets/film/03-sand.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <span class="geistwort geistwort--links" data-drift="-14" aria-hidden="true">fragen</span>
     <div class="wrap ueber">
-      <div class="kopfzeile rev">
+      <div class="kopfzeile schleier rev">
         <div>
           <p class="label" id="person">Vasco Rieker · Mediengestalter</p>
           <h2 class="d2">Ich höre hin.</h2>
         </div>
         <p>Im Betrieb höre ich, welche Frage am Telefon immer wieder kommt. Oft wird genau daraus die erste Zeile Ihrer Website. Ich schreibe, gestalte und entwickle sie selbst.</p>
       </div>
-      <details class="vertiefung">
+      <details class="vertiefung schleier">
         <summary>Welche Fragen stelle ich Ihrer Branche?</summary>
       <div class="branchen" role="group" aria-label="Branche wählen" id="branchen"></div>
 
       <div class="fragen-gitter">
-        <ol class="fragenliste" id="fragenListe" data-drift="4"></ol>
+        <ol class="fragenliste schleier" id="fragenListe" data-drift="4"></ol>
 
         <aside class="bilanz" data-drift="-4">
-          <p class="bilanz-kopf">Ihre Bilanz</p>
+          <p class="bilanz-kopf">Für unser Gespräch</p>
           <p class="bilanz-zahl"><b id="bilanzZahl">0</b><span id="bilanzVon">von 4 Fragen geöffnet</span></p>
           <span class="bilanz-balken" aria-hidden="true"><i id="bilanzBalken"></i></span>
           <p id="bilanzTxt">Wählen Sie eine Frage für unser Gespräch.</p>
           <div class="bilanz-aktionen">
-            <a class="knopf knopf--voll knopf--klein knopf--breit" id="bilanzMail" href="#kontakt">gespräch anfragen <span class="pfeil" aria-hidden="true">→</span></a>
+            <a class="knopf knopf--voll knopf--klein knopf--breit" id="bilanzMail" href="#kontakt">in die anfrage übernehmen <span class="pfeil" aria-hidden="true">→</span></a>
             <button class="tlink" type="button" id="bilanzReset">alle schließen</button>
           </div>
         </aside>
@@ -1770,13 +1571,13 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
   <section class="bereich" id="ablauf">
     <video class="film" data-src="assets/film/05-papier.mp4" data-poster="assets/film/05-papier.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <div class="wrap ablauf-gitter ueber">
-      <div class="ablauf-fest rev">
+      <div class="ablauf-fest schleier rev">
         <p class="label label--ic"><svg class="ic" aria-hidden="true"><use href="#ic-ablauf"/></svg>Ablauf</p>
         <h2 class="d2" style="margin:1.25rem 0 1.5rem">Vom Gespräch<br>zur Website.</h2>
         <p class="klein" style="max-width:34ch">Sechs Wochen, wenn Ihre Inhalte bis Woche zwei vorliegen.</p>
       </div>
 
-      <ol class="schritte" id="schritte">
+      <ol class="schritte schleier" id="schritte">
         <span class="schienen-fuell" id="schiene" aria-hidden="true"></span>
         <li class="schritt"><span class="schritt-nr">01</span><h3>Zuhören</h3><p>Wir klären Ziel, Umfang und Festpreis.</p><span class="schritt-dauer">Woche 1</span></li>
         <li class="schritt"><span class="schritt-nr">02</span><h3>Gestalten</h3><p>Sie sehen die Startseite zuerst. Ihr Feedback gibt die Richtung vor.</p><span class="schritt-dauer">Woche 2–3</span></li>
@@ -1789,7 +1590,7 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
   <section class="bereich" id="preise">
     <span class="geistwort geistwort--links" data-drift="-15" aria-hidden="true">preise</span>
     <div class="wrap ueber">
-      <div class="kopfzeile rev">
+      <div class="kopfzeile schleier rev">
         <div>
           <p class="label label--ic"><svg class="ic" aria-hidden="true"><use href="#ic-preise"/></svg>Preise</p>
           <h2 class="d2">Was kostet Ihre Website?</h2>
@@ -1800,7 +1601,7 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
       <div class="pakete rev">
         <div class="paket" id="website-check">
           <h3 class="paket-name">Website-Check</h3><p class="paket-preis">390 €</p>
-          <p>Ich prüfe Tempo, Bedienung und Auffindbarkeit. Sie bekommen die Auswertung schriftlich. Bei Beauftragung rechne ich den Check an.</p>
+          <p>Ich prüfe Tempo, Bedienung und Auffindbarkeit. Sie bekommen die Auswertung schriftlich. Bei Beauftragung rechne ich den Check an. <a class="im-text" href="website-check.html">Oder prüfen Sie erst selbst</a>.</p>
           <a class="knopf" href="#kontakt" data-themawahl="Website-Check (390 €)">Check anfragen</a>
         </div>
         <div class="paket paket--top" id="business-website">
@@ -1811,7 +1612,7 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
         <div class="paket" id="individuell">
           <h3 class="paket-name">Individuell</h3><p class="paket-preis">ab 9.500 €</p>
           <p>Shop, Buchung oder Schnittstelle. Sie testen einen klickbaren Prototyp, bevor ich die Lösung entwickle.</p>
-          <a class="knopf" href="#kontakt">Projekt besprechen</a>
+          <a class="knopf" href="#kontakt" data-themawahl="Shop oder Buchung">Projekt besprechen</a>
         </div>
       </div>
       <details class="vertiefung">
@@ -1881,7 +1682,7 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
           <span class="bk-zahl" id="bkZahl" aria-live="polite">4.900 €</span>
           <span class="bk-monat" id="bkMonat" hidden></span>
           <p class="bk-fuss">Einmalig, netto. Richtwert — verbindlich nach dem Erstgespräch.</p>
-          <a class="knopf knopf--voll knopf--breit" id="bkMail" href="#kontakt">angebot anfragen <span class="pfeil" aria-hidden="true">→</span></a>
+          <a class="knopf knopf--voll knopf--breit" id="bkMail" href="#kontakt">in die anfrage übernehmen <span class="pfeil" aria-hidden="true">→</span></a>
         </div>
       </div>
       </details>
@@ -1893,14 +1694,23 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
     <video class="film" data-src="assets/film/07-rauch.mp4" data-poster="assets/film/07-rauch.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <span class="geistwort" data-drift="13" aria-hidden="true">punkt.</span>
     <div class="wrap ueber">
-      <p class="label label--ic label--nackt rev" style="justify-content:center"><svg class="ic" aria-hidden="true"><use href="#ic-kontakt"/></svg>Erstgespräch anfragen</p>
-      <h2 class="d1 rev">Was macht Ihren<br>Betrieb aus?</h2>
-      <p class="lead rev">Mit Ihrer Geschichte beginnt mein Entwurf. Das erste Gespräch dauert 30 Minuten und ist kostenlos.</p>
+      <div class="kontakt-gitter">
+        <div class="kontakt-worum schleier rev">
+          <p class="label label--ic"><svg class="ic" aria-hidden="true"><use href="#ic-kontakt"/></svg>Erstgespräch anfragen</p>
+          <h2 class="d2">Was macht Ihren<br>Betrieb aus?</h2>
+          <p class="lead">Mit Ihrer Geschichte beginnt mein Entwurf. Das erste Gespräch dauert 30 Minuten und ist kostenlos.</p>
+          <dl class="kontakt-karte">
+            <dt>Lieber direkt</dt>
+            <dd>
+              <span class="mailto" data-b="hallo" data-h="querstrich.de" data-q="?subject=Erstgespr%C3%A4ch">hallo(at)querstrich.de</span><br>
+              <span class="klein">Montag bis Freitag, 8 bis 17 Uhr</span>
+            </dd>
+          </dl>
+        </div>
 
-      <div class="kontakt-gitter rev" style="margin-top:clamp(2.5rem,5vh,4rem)">
         <!-- Das Formular sendet an das eigene Skript auf dem eigenen Server.
              Kein Formulardienst, keine Drittübermittlung. -->
-        <form class="formular" id="kontaktFormular" action="kontakt.php" method="post" novalidate>
+        <form class="formular rev" id="kontaktFormular" action="kontakt.php" method="post" novalidate>
           <p class="formular-hinweis" id="formularHinweis" role="status" hidden></p>
 
           <div class="feldreihe">
@@ -1918,23 +1728,6 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
             <div class="feld-gross">
               <label for="k-mail">E-Mail <span class="pflicht" aria-hidden="true">*</span></label>
               <input type="email" id="k-mail" name="email" required autocomplete="email" maxlength="160">
-            </div>
-            <div class="feld-gross">
-              <label for="k-tel">Telefon <span class="feld-zusatz">für den Rückruf</span></label>
-              <input type="tel" id="k-tel" name="telefon" autocomplete="tel" maxlength="40">
-            </div>
-          </div>
-
-          <div class="feldreihe">
-            <div class="feld-gross">
-              <label for="k-wann">Wann passt Ihnen ein Gespräch?</label>
-              <select id="k-wann" name="wunschzeit">
-                <option value="">bitte wählen</option>
-                <option>Vormittags, 8 bis 12 Uhr</option>
-                <option>Mittags, 12 bis 14 Uhr</option>
-                <option>Nachmittags, 14 bis 17 Uhr</option>
-                <option>Rufen Sie an, wann es passt</option>
-              </select>
             </div>
             <div class="feld-gross">
               <label for="k-thema">Worum geht es?</label>
@@ -1955,6 +1748,26 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
             <textarea id="k-text" name="nachricht" required maxlength="4000" placeholder="Was soll die Seite können — und was funktioniert gerade nicht?"></textarea>
           </div>
 
+          <details class="rueckruf" id="rueckruf">
+            <summary>Ich möchte lieber zurückgerufen werden</summary>
+            <div class="feldreihe">
+              <div class="feld-gross">
+                <label for="k-tel">Telefon</label>
+                <input type="tel" id="k-tel" name="telefon" autocomplete="tel" maxlength="40">
+              </div>
+              <div class="feld-gross">
+                <label for="k-wann">Wann passt es Ihnen?</label>
+                <select id="k-wann" name="wunschzeit">
+                  <option value="">bitte wählen</option>
+                  <option>Vormittags, 8 bis 12 Uhr</option>
+                  <option>Mittags, 12 bis 14 Uhr</option>
+                  <option>Nachmittags, 14 bis 17 Uhr</option>
+                  <option>Rufen Sie an, wann es passt</option>
+                </select>
+              </div>
+            </div>
+          </details>
+
           <!-- Spamfalle: für Menschen unsichtbar, Bots füllen sie aus -->
           <div class="honig" aria-hidden="true">
             <label for="k-web">Bitte nicht ausfüllen</label>
@@ -1971,15 +1784,6 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
           <p class="formular-fuss">Ich antworte spätestens am nächsten Werktag.</p>
         </form>
 
-        <div class="kontakt-neben">
-          <dl class="kontakt-karte">
-            <dt>Lieber direkt</dt>
-            <dd>
-              <span class="mailto" data-b="hallo" data-h="querstrich.de" data-q="?subject=Erstgespr%C3%A4ch">hallo(at)querstrich.de</span><br>
-              <span class="klein">Montag bis Freitag, 8 bis 17 Uhr</span>
-            </dd>
-          </dl>
-        </div>
       </div>
     </div>
   </section>
@@ -1997,6 +1801,7 @@ section{--mx:50%;--my:50%;--nah:0;--dx:0px;--dy:0px}
         <p class="klein" style="margin-top:1rem;max-width:28ch">Querverbindung finden. Strich ziehen. Punkt. <br>Vasco Rieker <span aria-hidden="true">\</span> Stuttgart</p>
       </div>
       <nav class="fuss-nav" aria-label="Fußzeile">
+        <a href="website-check.html">website selbst prüfen</a>
         <a href="#arbeiten">arbeiten</a>
         <a href="#ablauf">ablauf</a>
         <a href="#preise">preise</a>
@@ -2057,6 +1862,23 @@ var QS_MAIL = 'hallo' + String.fromCharCode(64) + 'querstrich.de';
 
 "use strict";
 
+/* Auswahl aus Fragen, Baukasten und Selbst-Check landet im Formular. Vorher
+   oeffneten diese Knoepfe das Mailprogramm. Wer seine Post im Browser liest,
+   hat dort keins eingerichtet, und die Zusammenstellung war verloren. */
+var uebernommen = '';
+function inAnfrage(thema, text){
+  var f = document.getElementById('kontaktFormular');
+  var feld = f.elements.nachricht, eigen = feld.value.trim();
+  if(uebernommen && eigen.indexOf(uebernommen) > -1) eigen = eigen.replace(uebernommen, '').trim();
+  uebernommen = text.trim();
+  feld.value = eigen ? eigen + '\n\n' + uebernommen : uebernommen;
+  feld.style.minHeight = '13rem';
+  if(thema) f.elements.thema.value = thema;
+  formMelden('Ihre Auswahl steht in der Nachricht. Sie können den Text noch ändern.', false);
+  document.getElementById('kontakt').scrollIntoView({behavior: sanft ? 'auto' : 'smooth'});
+  f.elements.name.focus({preventScroll:true});
+}
+
 var sanft = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var klemme = function(v,a,b){ return v < a ? a : (v > b ? b : v); };
 var fort = function(v,s,e){ return klemme((v - s) / (e - s), 0, 1); };
@@ -2069,7 +1891,7 @@ function ansichtSetzen(t, merken){
   document.documentElement.dataset.thema = t;
   var dunkel = t === 'dunkel';
   schalter.setAttribute('aria-pressed', String(dunkel));
-  schalter.setAttribute('aria-label', dunkel ? 'Auf helle Ansicht wechseln' : 'Auf dunkle Ansicht wechseln');
+  schalter.setAttribute('aria-label', dunkel ? 'Ansicht dunkel, auf hell wechseln' : 'Ansicht hell, auf dunkel wechseln');
   schalterTxt.textContent = dunkel ? 'dunkel' : 'hell';
   var meta = document.querySelector('meta[name="theme-color"]');
   if(meta) meta.setAttribute('content', dunkel ? '#0B0B0D' : '#F5F3EE');
@@ -2127,46 +1949,6 @@ if('IntersectionObserver' in window){
   [].forEach.call(document.querySelectorAll('.rev'), function(el){ el.classList.add('in'); });
 }
 
-/* ═════════ MANIFEST — Wort für Wort ═════════ */
-[].forEach.call(document.querySelectorAll('[data-worte]'), function(el){
-  var teile = [];
-  [].forEach.call(el.childNodes, function(k){
-    var leucht = k.nodeType === 1 && k.classList.contains('leucht');
-    (k.textContent || '').split(/(\s+)/).forEach(function(w){
-      if(!w.trim()){ teile.push(document.createTextNode(w)); return; }
-      var s = document.createElement('span');
-      s.className = 'w' + (leucht ? ' leucht' : '');
-      s.textContent = w; teile.push(s);
-    });
-  });
-  el.innerHTML = '';
-  teile.forEach(function(t){ el.appendChild(t); });
-  [].forEach.call(el.querySelectorAll('.w'), function(w,i){ w.style.transitionDelay = (i*26)+'ms'; });
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es,o){
-      es.forEach(function(e){ if(e.isIntersecting){ el.classList.add('in'); o.disconnect(); } });
-    }, {threshold:0.3}).observe(el);
-  }else{ el.classList.add('in'); }
-});
-
-/* ═════════ ZAHLEN ═════════ */
-[].forEach.call(document.querySelectorAll('[data-zahl]'), function(el){
-  var ziel = parseFloat(el.dataset.zahl), suffix = el.dataset.suffix || '';
-  if(sanft || !('IntersectionObserver' in window)){ el.textContent = ziel + suffix; return; }
-  new IntersectionObserver(function(es,o){
-    es.forEach(function(e){
-      if(!e.isIntersecting) return;
-      o.disconnect();
-      var start = performance.now();
-      (function tick(t){
-        var p = klemme((t - start)/1100, 0, 1);
-        el.textContent = Math.round(ziel * (1 - Math.pow(1-p,3))) + suffix;
-        if(p < 1) requestAnimationFrame(tick);
-      })(start);
-    });
-  }, {threshold:0.6}).observe(el);
-});
-
 /* ═════════ GLITCH ═════════ */
 function glitch(el, text){
   if(sanft || !el || el.querySelector('.geist')) return;
@@ -2183,30 +1965,13 @@ function glitch(el, text){
   el.addEventListener('mouseenter', function(){ glitch(wort); });
 });
 /* ═════════ ARBEITEN ═════════ */
-var filterKnoepfe = [].slice.call(document.querySelectorAll('.filter button'));
 var faelle = [].slice.call(document.querySelectorAll('.fall'));
-filterKnoepfe.forEach(function(k){
-  k.addEventListener('click', function(){
-    var wahl = k.dataset.filter;
-    filterKnoepfe.forEach(function(x){ x.setAttribute('aria-pressed', String(x === k)); });
-    faelle.forEach(function(f){
-      var passt = wahl === 'alle' || (' ' + f.dataset.kat + ' ').indexOf(' ' + wahl + ' ') > -1;
-      f.classList.toggle('aus', !passt);
-      if(passt){ f.classList.remove('in'); requestAnimationFrame(function(){ f.classList.add('in'); }); }
-    });
-  });
-});
 function akteSchalten(fall){
   var offen = fall.classList.toggle('offen');
-  [].forEach.call(fall.querySelectorAll('[data-akte-schalter]'), function(s){ s.setAttribute('aria-expanded', String(offen)); });
+  [].forEach.call(fall.querySelectorAll('button[data-akte-schalter]'), function(s){ s.setAttribute('aria-expanded', String(offen)); });
 }
 [].forEach.call(document.querySelectorAll('[data-akte-schalter]'), function(s){
   s.addEventListener('click', function(){ akteSchalten(s.closest('.fall')); });
-  if(s.getAttribute('role') === 'button'){
-    s.addEventListener('keydown', function(e){
-      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); akteSchalten(s.closest('.fall')); }
-    });
-  }
 });
 /* Hintergrundglut nimmt die Projektfarbe an */
 var glut = document.getElementById('glut');
@@ -2332,18 +2097,15 @@ function bilanzAktualisieren(){
   bilanzZahl.textContent = anz;
   bilanzVon.textContent = 'von ' + gesamt + (anz === 1 ? ' Frage geöffnet' : ' Fragen geöffnet');
   bilanzBalken.style.transform = 'scaleX(' + (anz / gesamt) + ')';
-  bilanzTxt.textContent = anz ? 'Ihre Auswahl steht in der Gesprächsanfrage.' : 'Wählen Sie eine Frage für unser Gespräch.';
-
-  var betreff = anz ? 'Erstgespräch — ' + aktiveBranche.name : 'Erstgespräch';
-  var text = 'Guten Tag,\n\n';
-  if(anz){
-    text += 'auf querstrich.de haben mich diese Fragen getroffen:\n\n'
-          + geoeffnet.map(function(f,i){ return (i+1) + '. ' + f; }).join('\n')
-          + '\n\nBranche: ' + aktiveBranche.name + '\n\n';
-  }
-  text += 'Darüber würde ich gern eine halbe Stunde sprechen.\n\nMit freundlichen Grüßen\n';
-  bilanzMail.href = 'mailto:' + QS_MAIL + '?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(text);
+  bilanzTxt.textContent = anz ? 'Ihre Auswahl können Sie in die Anfrage übernehmen.' : 'Öffnen Sie die Fragen, über die wir sprechen sollen.';
 }
+
+bilanzMail.addEventListener('click', function(e){
+  if(!geoeffnet.length) return;          // nichts gewählt: der Link führt einfach zum Formular
+  e.preventDefault();
+  inAnfrage('', 'Branche: ' + aktiveBranche.name + '\nDarüber möchte ich sprechen:\n'
+    + geoeffnet.map(function(f){ return '– ' + f; }).join('\n'));
+});
 
 bilanzReset.addEventListener('click', function(){
   geoeffnet = [];
@@ -2364,6 +2126,7 @@ var bkWarnung = document.getElementById('bkWarnung');
 var bkExtraZahl = document.getElementById('bkExtraZahl');
 var bkMail = document.getElementById('bkMail');
 var SCHWELLE = 9500;
+var bkText = '';
 
 function bkRechnen(){
   var posten = [], summe = 0, monat = 0, monatBez = '';
@@ -2402,13 +2165,15 @@ function bkRechnen(){
   }
   bkWarnung.classList.toggle('da', summe >= SCHWELLE);
 
-  var text = 'Guten Tag,\n\nüber den Baukasten auf querstrich.de komme ich auf folgendes Projekt:\n\n'
-           + posten.map(function(p){ return '— ' + p.bez + ': ' + (p.wert === 0 ? 'inklusive' : eur(p.wert)); }).join('\n')
-           + '\n\nRichtwert einmalig: ' + eur(summe)
-           + (monat ? '\nBetreuung: ' + monatBez + ', ' + eur(monat) + ' im Monat' : '\nBetreuung: zunächst keine')
-           + '\n\nPasst das ungefähr? Ich hätte gern ein Erstgespräch.\n\nMit freundlichen Grüßen\n';
-  bkMail.href = 'mailto:' + QS_MAIL + '?subject=' + encodeURIComponent('Angebot — Richtwert ' + eur(summe)) + '&body=' + encodeURIComponent(text);
+  bkText = 'Mein Projekt aus dem Baukasten:\n'
+    + posten.map(function(p){ return '– ' + p.bez + ': ' + (p.wert === 0 ? 'inklusive' : eur(p.wert)); }).join('\n')
+    + '\nRichtwert einmalig: ' + eur(summe) + ' netto'
+    + '\nBetreuung: ' + (monat ? monatBez + ', ' + eur(monat) + ' im Monat' : 'zunächst keine');
 }
+bkMail.addEventListener('click', function(e){
+  e.preventDefault();
+  inAnfrage(bkForm.querySelector('input[data-bez="Shop oder Buchung"]').checked ? 'Shop oder Buchung' : 'Neue Website', bkText);
+});
 [].forEach.call(bkForm.querySelectorAll('input'), function(f){ f.addEventListener('change', bkRechnen); });
 bkRechnen();
 
@@ -2460,6 +2225,13 @@ speicherAuf.addEventListener('click', function(){
 });
 
 /* ═════════ KONTAKTFORMULAR ═════════ */
+function formMelden(text, fehler){
+  var hinweis = document.getElementById('formularHinweis');
+  hinweis.textContent = text;
+  hinweis.hidden = false;
+  hinweis.style.borderColor = fehler ? 'var(--akzent)' : 'var(--linie)';
+  return hinweis;
+}
 var kontaktFormular = document.getElementById('kontaktFormular');
 if(kontaktFormular){
   document.querySelectorAll('[data-themawahl]').forEach(function(link){
@@ -2470,23 +2242,24 @@ if(kontaktFormular){
   /* Zeitstempel: Bots senden in Sekundenbruchteilen ab, Menschen nicht. */
   document.getElementById('k-gestartet').value = String(Date.now());
 
-  var hinweis = document.getElementById('formularHinweis');
-  function melden(text, fehler){
-    hinweis.textContent = text;
-    hinweis.hidden = false;
-    hinweis.style.borderColor = fehler ? 'var(--akzent)' : 'var(--linie)';
-    hinweis.scrollIntoView({block:'nearest', behavior: sanft ? 'auto' : 'smooth'});
+  var melden = formMelden;
+  var bezeichnung = {name:'Ihr Name', email:'eine gültige E-Mail-Adresse', nachricht:'Ihre Nachricht', einwilligung:'das Häkchen zum Datenschutz'};
+  function fehlendeFelder(){
+    return ['name','email','nachricht','einwilligung'].filter(function(n){
+      var f = kontaktFormular.elements[n];
+      var fehlt = f.type === 'checkbox' ? !f.checked : (!f.value.trim() || !f.checkValidity());
+      f.setAttribute('aria-invalid', String(fehlt));
+      return fehlt;
+    });
   }
+  kontaktFormular.addEventListener('input', function(e){ if(e.target.checkValidity()) e.target.removeAttribute('aria-invalid'); });
   kontaktFormular.addEventListener('submit', function(e){
-    var fehlend = [].slice.call(kontaktFormular.querySelectorAll('[required]'))
-      .filter(function(f){ return f.type === 'checkbox' ? !f.checked : !f.value.trim(); });
-    var mail = document.getElementById('k-mail');
-    if(mail.value && mail.value.indexOf('@') < 1) fehlend.push(mail);
-    if(fehlend.length){
-      e.preventDefault();
-      melden('Bitte füllen Sie die Pflichtfelder aus und stimmen Sie der Verarbeitung zu.', true);
-      fehlend[0].focus();
-    }
+    var fehlend = fehlendeFelder();
+    if(!fehlend.length) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    melden('Es fehlt noch: ' + fehlend.map(function(n){ return bezeichnung[n]; }).join(', ') + '.', true);
+    kontaktFormular.elements[fehlend[0]].focus();
   });
 
   /* Ohne PHP im Rücken (GitHub Pages, lokale Datei) würde das Absenden ins Leere
@@ -2497,7 +2270,6 @@ if(kontaktFormular){
       e.preventDefault();
       var f = kontaktFormular;
       var hol = function(name){ var el = f.elements[name]; return el ? el.value.trim() : ''; };
-      if(!hol('name') || !hol('email') || !hol('nachricht') || !f.elements['einwilligung'].checked) return;
       var text = 'Guten Tag,\n\n'
         + 'Name:       ' + hol('name') + '\n'
         + 'Betrieb:    ' + (hol('betrieb') || '—') + '\n'
@@ -2508,8 +2280,24 @@ if(kontaktFormular){
       location.href = 'mailto:' + QS_MAIL
         + '?subject=' + encodeURIComponent('Anfrage über querstrich.de')
         + '&body=' + encodeURIComponent(text);
-      melden('Diese Vorschau hat keinen Server im Rücken — Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht.', false);
+      var h = melden('Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Es passiert nichts? Dann kopieren Sie den Text und senden ihn an ' + QS_MAIL + '.', false);
+      var k = document.createElement('button');
+      k.type = 'button'; k.textContent = 'Nachricht kopieren';
+      k.addEventListener('click', function(){
+        navigator.clipboard.writeText(text).then(function(){ k.textContent = 'Kopiert'; }, function(){ k.textContent = 'Kopieren wurde vom Browser blockiert'; });
+      });
+      h.appendChild(k);
+      h.scrollIntoView({block:'center', behavior: sanft ? 'auto' : 'smooth'});
     });
+  }
+
+  /* Ergebnis aus dem Selbst-Check. Es kommt hinter der Raute an; diesen Teil
+     der Adresse schickt der Browser an keinen Server. */
+  if(location.hash.indexOf('#anfrage=') === 0){
+    var mitgebracht = '';
+    try{ mitgebracht = decodeURIComponent(location.hash.slice(9)).slice(0, 2500); }catch(e){}
+    history.replaceState(null, '', location.pathname + location.search + '#kontakt');
+    if(mitgebracht) addEventListener('load', function(){ inAnfrage('Relaunch einer bestehenden Seite', mitgebracht); });
   }
 
   /* Rückmeldung nach dem Absenden, aus der Adresszeile gelesen */

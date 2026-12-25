@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de" data-thema="hell">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seite nicht gefunden | QUERSTRICH.</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3E.b%7Bfill:%23141416%7D.s%7Bfill:%23F7F5F0%7D@media(prefers-color-scheme:dark)%7B.b%7Bfill:%23F4F3EF%7D.s%7Bfill:%230B0B0D%7D%7D%3C/style%3E%3Cpath class='b' d='M32 4C17 4 6 15.4 6 30.2s11 26.2 26 26.2c3.9 0 7.6-.8 10.9-2.3l7.7 4.4c2.6 1.5 5.6-1.4 4.1-4l-4.1-7.1C55.1 42.6 58 36.8 58 30.2 58 15.4 47 4 32 4Z'/%3E%3Cg class='s' transform='skewX(-14)'%3E%3Crect x='28.5' y='16' width='8.6' height='30' rx='2.4'/%3E%3Crect x='42' y='16' width='8.6' height='30' rx='2.4'/%3E%3C/g%3E%3C/svg%3E">
+<script>
+/* Diese Seite erscheint unter beliebigen Adressen, relative Pfade liefen
+   ins Leere. Auf GitHub Pages liegt die Website im Ordner /Querstrich./,
+   auf der eigenen Domain ganz oben. */
+var WURZEL = location.pathname.indexOf('/Querstrich./') === 0 ? '/Querstrich./' : '/';
+try{var t=localStorage.getItem('qs-thema');if(t==='hell'||t==='dunkel')document.documentElement.dataset.thema=t;}catch(e){}
+var v=document.createElement('link');v.rel='preload';v.as='font';v.type='font/woff2';v.crossOrigin='';v.href=WURZEL+'assets/fonts/fraunces-latin.woff2';document.head.appendChild(v);
+var l=document.createElement('link');l.rel='stylesheet';l.href=WURZEL+'assets/recht.css';document.head.appendChild(l);
+</script>
+<style>main{min-height:70vh}main ul{list-style:none;padding:0;margin-top:2rem}main li{margin-bottom:.8rem}</style>
+</head>
+<body>
+<header class="kopf"><div class="wrap kopf-inner">
+  <a class="marke" data-ziel="" href="/" aria-label="querstrich, zur Startseite">querstrich<span class="marke-sq" aria-hidden="true"></span></a>
+</div></header>
+<main><div class="wrap">
+  <p class="label">Fehler 404</p>
+  <h1>Hier ist ein<br>Strich zu viel.</h1>
+  <p class="vorspann">Diese Seite gibt es nicht oder nicht mehr. Von hier kommen Sie weiter:</p>
+  <ul>
+    <li><a class="link" data-ziel="" href="/">Zur Startseite</a></li>
+    <li><a class="link" data-ziel="arbeiten.html" href="/arbeiten.html">Arbeiten ansehen</a></li>
+    <li><a class="link" data-ziel="website-check.html" href="/website-check.html">Website selbst prüfen</a></li>
+    <li><a class="link" data-ziel="index.html#kontakt" href="/index.html#kontakt">Kontakt aufnehmen</a></li>
+  </ul>
+</div></main>
+<script>[].forEach.call(document.querySelectorAll('[data-ziel]'),function(a){a.href=WURZEL+a.dataset.ziel;});</script>
+</body>
+</html>

@@ -115,6 +115,8 @@ main li::marker{color:var(--rot)}
 .fuss a{font-weight:600;text-decoration:none}
 .fuss a:hover{color:var(--petrol-text);text-decoration:underline;text-underline-offset:.3em}
 
+.ohne-masken :is(.strich,.punkt){-webkit-mask:none;mask:none}.ohne-masken .punkt{border-radius:50%}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important}}
 
 /* Rechtsseiten werden tatsächlich gedruckt: ohne Kopf, Umschalter und Fuß */

@@ -162,7 +162,13 @@ window.Druck = (function(){
     g.fillStyle = s.getPropertyValue('--tinte'); g.textBaseline = 'alphabetic'; var gr = 190; do{ gr -= 4; g.font = gr+'px "Special Gothic Expanded One"'; }while(g.measureText(name).width > W-2*r && gr > 40);
     g.fillText(name, r-gr*.04, 1735); g.font = '600 38px "Familjen Grotesk"'; g.fillText('Gesetzt aus einem Strich und einem Punkt.', r, 1890); g.textAlign = 'right'; g.fillText('querstrich', W-r, 1890); return c;
   }
-  function start(){ suchen(); abzuege = [].slice.call(document.querySelectorAll('[data-abzug]')); abzuege.forEach(Abzug); zeichen().catch(function(){}); lade(basis+'korn.webp').then(function(){ wurzel.classList.add('korn'); }, function(){}); }
+  function start(){ suchen(); abzuege = [].slice.call(document.querySelectorAll('[data-abzug]')); abzuege.forEach(Abzug); zeichen().catch(function(){}); lade(basis+'korn.webp').then(masken, function(){}); }
+  /* Browser verweigern Masken aus fremder Herkunft, auch beim Öffnen per Doppelklick
+     (file://). Der maskierte Text wäre dann unsichtbar. Deshalb erst prüfen. */
+  function masken(bild){
+    var g = document.createElement('canvas').getContext('2d'); g.drawImage(bild,0,0);
+    try{ g.getImageData(0,0,1,1); wurzel.classList.add('korn'); }catch(e){ wurzel.classList.add('ohne-masken'); }
+  }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   return {suchen:suchen, zeichen:zeichen, plakat:plakat, waende:waende};
 })();

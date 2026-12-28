@@ -451,6 +451,9 @@ h3{font-size:clamp(1.3rem,2vw,1.85rem);line-height:1.08;letter-spacing:-.025em}
 .faq-koerper details{border-top:1px solid var(--linie);padding:1rem 0}
 .faq-koerper p{padding:.6rem 0 0 1.35rem;color:var(--tinte-2)}
 
+/* Ohne Masken (Datei per Doppelklick geöffnet) bleiben einfache Formen stehen */
+.ohne-masken :is(.strich,.punkt),.ohne-masken .falten summary::before,.ohne-masken .vertiefung>summary::after{-webkit-mask:none;mask:none}.ohne-masken .punkt,.ohne-masken summary::before,.ohne-masken summary::after{border-radius:50%}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important}}
 </style>
 

@@ -11,7 +11,7 @@
   Header always set X-Frame-Options "DENY"
 
   # Schriften ein Jahr vorhalten, HTML nie
-  <FilesMatch "\.(woff2|png|jpg|mp4|svg)$">
+  <FilesMatch "\.(woff2|png|jpg|webp|mp4|svg)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   <FilesMatch "\.(html|php)$">

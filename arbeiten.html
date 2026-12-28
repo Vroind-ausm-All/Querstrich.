@@ -15,7 +15,7 @@
 <meta name="robots" content="noindex, follow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#F5F3EE">
+<meta name="theme-color" content="#f7f7f4">
 <script>
 (function(){try{var t=localStorage.getItem('qs-thema');if(t==='hell'||t==='dunkel')document.documentElement.dataset.thema=t;}catch(e){}})();
 </script>
@@ -24,30 +24,24 @@
      nutzen — ohne Preload verpasst er es auf langsamen Verbindungen und die
      Seite bleibt bei der Ersatzschrift. Nur der Latin-Schnitt, latin-ext wird
      auf dieser Seite nicht gebraucht. -->
-<link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/special-gothic-expanded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="assets/touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3E.b%7Bfill:%23141416%7D.s%7Bfill:%23F7F5F0%7D@media(prefers-color-scheme:dark)%7B.b%7Bfill:%23F4F3EF%7D.s%7Bfill:%230B0B0D%7D%7D%3C/style%3E%3Cpath class='b' d='M32 4C17 4 6 15.4 6 30.2s11 26.2 26 26.2c3.9 0 7.6-.8 10.9-2.3l7.7 4.4c2.6 1.5 5.6-1.4 4.1-4l-4.1-7.1C55.1 42.6 58 36.8 58 30.2 58 15.4 47 4 32 4Z'/%3E%3Cg class='s' transform='skewX(-14)'%3E%3Crect x='28.5' y='16' width='8.6' height='30' rx='2.4'/%3E%3Crect x='42' y='16' width='8.6' height='30' rx='2.4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/recht.css">
 <style>
-  .projekt{position:relative;border-top:1px solid var(--linie);padding:clamp(2rem,5vw,4rem) 0}
-  .projekt .label{margin-top:1.75rem}
-  .projekt h2{margin:.5rem 0 1rem}
-  .projekt p:not(.label){max-width:49ch}
-  .motiv{height:clamp(6rem,15vw,11rem);position:relative;display:grid;place-items:center;overflow:hidden}
-  .motiv-karten{background:#e8edf3;display:flex;justify-content:center;gap:3%}
-  .motiv-karten i{width:16%;height:52%;border:1px solid #8192a3;background:#fff}
-  .motiv-karten i:nth-child(2){border-top:5px solid #e4503c;transform:translateY(-8%)}
-  .motiv-ton{background:#f4dfc9}
-  .motiv-ton i{width:38%;height:43%;border-radius:8% 8% 45% 45% / 10% 10% 90% 90%;background:linear-gradient(155deg,#f0bd8e,#bc715a 65%,#794e40);border-top:4px solid #764e40}
-  .motiv-sonne{background:#171817}
-  .motiv-sonne i{position:absolute;width:25%;aspect-ratio:1;border-radius:50%;background:#bec145;bottom:-38%}
-  .motiv-sonne:after{content:"";position:absolute;inset:50% 0 0;background:#33342e;clip-path:polygon(0 60%,38% 30%,55% 75%,76% 21%,100% 57%,100% 100%,0 100%)}
-  .abschluss-aktion{margin-top:1rem}
-  .knopf{display:inline-flex;align-items:center;gap:.75rem;padding:.95rem 1.6rem;
-    border:1px solid var(--akzent);background:var(--akzent);color:var(--auf-akzent);
-    font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
-    transition:background .3s,color .3s}
-  .knopf:hover{background:transparent;color:var(--akzent-text)}
+  .projekt{padding-top:clamp(3rem,9vh,5.5rem)}
+  .projekt+.projekt{margin-top:clamp(2rem,6vh,4rem)}
+  .projekt .abzug{margin-inline:0}
+  .projekt h2{font-size:clamp(1.7rem,3.6vw,3.3rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 1.1rem}
+  .projekt .label{margin:1.6rem 0 .6rem}
+  .projekt p:not(.label){max-width:44ch;font-size:clamp(1.125rem,1.5vw,1.3rem);line-height:1.5}
+  .projekt .wand{aspect-ratio:6/1}
+  .abschluss-aktion{margin-top:clamp(3rem,9vh,5rem)}
+  @media(min-width:60rem){
+    .projekt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem clamp(2.5rem,5vw,5rem)}
+    .projekt .abzug{grid-column:1/3}
+    .projekt .wand{order:2;align-self:start;margin-top:.4rem}.projekt .label{margin-top:0}
+  }
 </style>
 
 <!-- Einwilligung. consent.js setzt die Consent-Mode-Vorgaben (alles
@@ -66,58 +60,75 @@
 <script src="assets/mailschutz.js" defer></script>
 <link rel="stylesheet" href="assets/consent.css">
 <script src="assets/consent.js" defer></script>
+<script src="assets/druck.js" defer></script>
 </head>
 <body>
 
 <a class="nur-sr" href="#inhalt">Zum Inhalt springen</a>
 
 <header class="kopf">
-  <div class="wrap kopf-inner">
-    <a class="marke" href="index.html" aria-label="querstrich — zur Startseite">
-      querstrich<span class="marke-sq" aria-hidden="true"></span>
-    </a>
-    <a class="zurueck" href="index.html"><span aria-hidden="true">←</span> zurück<span class="nur-breit"> zur Startseite</span></a>
+  <div class="kopf-inner">
+    <a class="marke" href="index.html" aria-label="querstrich, zur Startseite">querstrich<span class="punkt" aria-hidden="true"></span></a>
+    <a class="zurueck" href="index.html"><span class="nur-breit">Zurück zur </span>Startseite</a>
     <button class="schalter" id="schalter" type="button" aria-pressed="false" aria-label="Auf dunkle Ansicht wechseln">
-      <span class="schalter-spur" aria-hidden="true"><span class="schalter-knopf"></span></span>
+      <span class="strich" aria-hidden="true"></span><span class="punkt" aria-hidden="true"></span>
     </button>
   </div>
 </header>
 
 <main id="inhalt">
-  <div class="wrap">
-    <p class="label">Vasco Rieker · Arbeiten als Mediengestalter</p>
+  <div class="wrap wrap--breit">
+    <p class="label">Vasco Rieker, Arbeiten als Mediengestalter</p>
     <h1>Drei Projekte,<br>drei Tonlagen.</h1>
     <article class="projekt" id="maria">
-      <div class="motiv motiv-karten" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="label">Coaching with Maria · Coaching-Website</p>
-      <h2>„Das kenne ich.“</h2>
-      <p>Wer über einen Berufswechsel nachdenkt, kennt seine Lage oft besser als den Namen der Methode. Deshalb beginnt die Seite mit Situationskarten. Ein Tipp führt zum passenden Angebot und weiter zum Erstgespräch.</p>
-      <a href="https://www.coaching-withmaria.com/" rel="noopener noreferrer">Coaching-Website ansehen ↗</a>
+      <div class="abzug" data-abzug>
+        <img src="assets/bild/maria.webp" width="1400" height="962" decoding="async" alt="Startseite von Coaching with Maria, nachgezeichnet">
+        <img src="assets/bild/maria-druck.webp" width="1400" height="962" decoding="async" alt="">
+      </div>
+      <div class="wand" aria-hidden="true"><canvas data-wand="Maria" data-palette="maria" data-feld="6" data-feld-klein="6"></canvas></div>
+      <div>
+        <p class="label">Coaching with Maria, Coaching-Website</p>
+        <h2>„Das kenne ich.“</h2>
+        <p>Wer über einen Berufswechsel nachdenkt, kennt seine Lage oft besser als den Namen der Methode. Deshalb beginnt die Seite mit Situationskarten. Ein Tipp führt zum passenden Angebot und weiter zum Erstgespräch.</p>
+        <p><a href="https://www.coaching-withmaria.com/" rel="noopener noreferrer">Coaching-Website ansehen ↗</a></p>
+      </div>
     </article>
     <article class="projekt" id="sharemics">
-      <div class="motiv motiv-ton" aria-hidden="true"><i></i></div>
-      <p class="label">Sharemics · Shop und Kursbuchung</p>
-      <h2>Vom Ton zum Termin.</h2>
-      <p>Die Glasur einer Schale braucht Licht und Platz. Im Shop treten die Produktkarten zurück. Im Kurskalender rückt der Termin nach vorn. Wer selbst drehen möchte, wählt ein Datum und fragt einen Platz an.</p>
-      <a href="index.html#kontakt">Vorführung anfragen →</a>
+      <div class="abzug" data-abzug>
+        <img src="assets/bild/sharemics.webp" width="1400" height="962" loading="lazy" decoding="async" alt="Startseite von Sharemics, nachgezeichnet">
+        <img src="assets/bild/sharemics-druck.webp" width="1400" height="962" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="wand" aria-hidden="true"><canvas data-wand="Sharemics" data-palette="sharemics" data-feld="6" data-feld-klein="6"></canvas></div>
+      <div>
+        <p class="label">Sharemics, Shop und Kursbuchung</p>
+        <h2>Vom Ton zum Termin.</h2>
+        <p>Die Glasur einer Schale braucht Licht und Platz. Im Shop treten die Produktkarten zurück. Im Kurskalender rückt der Termin nach vorn. Wer selbst drehen möchte, wählt ein Datum und fragt einen Platz an.</p>
+        <p><a href="index.html#kontakt">Vorführung anfragen</a></p>
+      </div>
     </article>
     <article class="projekt" id="sonnenstrahl">
-      <div class="motiv motiv-sonne" aria-hidden="true"><i></i></div>
-      <p class="label">33ter Sonnenstrahl · Private Event-Website</p>
-      <h2>Eine Nacht zum Scrollen.</h2>
-      <p>Über einem dunklen Grat steigt beim Scrollen die Sonne auf. Das Line-up bekommt die Wucht eines Plakats. Für die Zusage wechselt der Rhythmus: drei ruhige Schritte, in denen Gäste auch ihre Übernachtung angeben können.</p>
+      <div class="abzug" data-abzug>
+        <img src="assets/bild/sonnenstrahl.webp" width="1400" height="962" loading="lazy" decoding="async" alt="Einladungsseite 33ter Sonnenstrahl, nachgezeichnet">
+        <img src="assets/bild/sonnenstrahl-druck.webp" width="1400" height="962" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="wand" aria-hidden="true"><canvas data-wand="Sonnenstrahl" data-palette="sonnenstrahl" data-feld="6" data-feld-klein="6"></canvas></div>
+      <div>
+        <p class="label">33ter Sonnenstrahl, private Event-Website</p>
+        <h2>Eine Nacht zum Scrollen.</h2>
+        <p>Über einem dunklen Grat steigt beim Scrollen die Sonne auf. Das Line-up bekommt die Wucht eines Plakats. Für die Zusage wechselt der Rhythmus: drei ruhige Schritte, in denen Gäste auch ihre Übernachtung angeben können.</p>
+      </div>
     </article>
-    <p class="abschluss-aktion"><a class="knopf" href="index.html#kontakt">Eigenes Projekt besprechen →</a></p>
+    <p class="abschluss-aktion"><a class="knopf" href="index.html#kontakt">Eigenes Projekt besprechen</a></p>
   </div>
 </main>
 
 <footer class="fuss">
-  <div class="wrap fuss-inner">
+  <div class="wrap wrap--breit fuss-inner">
     <span>© <span id="jahr">2026</span> querstrich</span>
     <nav aria-label="Rechtliches">
-      <a href="index.html">startseite</a>
-      <a href="impressum.html">impressum</a>
-      <a href="datenschutz.html">datenschutz</a>
+      <a href="index.html">Startseite</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
     </nav>
   </div>
 </footer>
@@ -131,7 +142,7 @@
     schalter.setAttribute('aria-pressed', String(dunkel));
     schalter.setAttribute('aria-label', dunkel ? 'Auf helle Ansicht wechseln' : 'Auf dunkle Ansicht wechseln');
     var meta = document.querySelector('meta[name="theme-color"]');
-    if(meta) meta.setAttribute('content', dunkel ? '#0B0B0D' : '#F5F3EE');
+    if(meta) meta.setAttribute('content', dunkel ? '#04181a' : '#f7f7f4');
     if(merken){ try{ localStorage.setItem('qs-thema', t); }catch(e){} }
   }
   setzen(document.documentElement.dataset.thema === 'dunkel' ? 'dunkel' : 'hell', false);

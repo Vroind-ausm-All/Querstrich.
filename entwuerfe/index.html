@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="de" data-stil="korrektur">
+<html lang="de" data-stil="mischung">
 <head>
 <meta charset="utf-8">
-<title>Vier Richtungen</title>
+<title>Werkbank querstrich</title>
 <meta name="claude:search" content="Werkbank zum Stilvergleich für die Website von querstrich. Vier ausgearbeitete Startseiten (Korrekturfahne, Baukasten, Tinte, Handdruck) in einer Vorschau, umschaltbar zwischen Rechner und Telefon. Eigener Strich und Punkt lassen sich zeichnen oder als Foto vom Papier laden und erscheinen sofort in allen vier Entwürfen.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <style>
 @font-face{font-family:'Familjen Grotesk';font-weight:400 700;font-display:swap;src:url(schrift/familjen-grotesk.woff2) format('woff2')}
 :root{color-scheme:light;--grund:#fff;--text:#17171b;--leise:#5c5c64;--zeichen:#d3202c;--feld:#f0f0f2;--auf:#fff}
+:root[data-stil=mischung]{--grund:#f7f7f4;--text:#00201c;--leise:#3b524e;--zeichen:#ff4a36;--feld:#e6ebe8;--auf:#fff}
 :root[data-stil=baukasten]{--grund:#ffd21c;--text:#121212;--leise:#4d3f00;--zeichen:#121212;--feld:#ffe46b;--auf:#ffd21c}
 :root[data-stil=tinte]{--grund:#16289a;--text:#fff;--leise:#ccd4ff;--zeichen:#16289a;--feld:#2a3cb0;--auf:#16289a}
 :root[data-stil=druck]{--grund:#f03a26;--text:#061413;--leise:#2a0a06;--zeichen:#00717a;--feld:#ff7361;--auf:#f03a26}
@@ -61,7 +62,7 @@ dd{margin:0}
 </head>
 <body>
 <main class="werk">
-  <div class="kopf"><h1>Vier Richtungen für querstrich</h1>
+  <div class="kopf"><h1>Werkbank für querstrich</h1>
     <div class="wahl" id="wahl" role="group" aria-label="Richtung wählen"></div></div>
 
   <section class="schau" id="schau" aria-label="Vorschau">
@@ -69,7 +70,7 @@ dd{margin:0}
     <div class="rahmen" id="rahmen"></div></section>
 
   <section class="blatt"><h2>Ihr Strich, Ihr Punkt</h2>
-    <p class="leise">Zeichnen Sie mit Finger, Stift oder Maus. Oder laden Sie ein Foto Ihrer Zeichnung auf Papier. Alle vier Entwürfe übernehmen Ihre Zeichen sofort.</p>
+    <p class="leise">Zeichnen Sie mit Finger, Stift oder Maus. Oder laden Sie ein Foto Ihrer Zeichnung auf Papier. Die Website und die vier ersten Entwürfe übernehmen Ihre Zeichen sofort.</p>
     <div class="reihe" id="werkzeug" role="group" aria-label="Werkzeug"></div>
     <div class="felder">
       <div><div class="pad" id="p-strich"><canvas width="1500" height="420" aria-label="Zeichenfeld für den Strich"></canvas><span>Strich, von links nach rechts</span></div>
@@ -89,6 +90,8 @@ dd{margin:0}
 <script>
 {
 const STILE = {
+  mischung:{name:'Handdruck + Baukasten', seite:'../index.html', idee:'Die Website. Jeder Buchstabe hat einen Druckstein aus Ihrem Strich und Ihrem Punkt. Ein Firmenname setzt daraus eine Wand.', farben:['#006d77','#ff4a36','#ffc21a','#00201c'],
+    d:[['Schrift','Special Gothic Expanded One, breit und modern, dazu Familjen Grotesk'],['Von Hand','Ein Strich und ein Punkt. Alle zwölf Steine, der Balken im Titel und der Schalter entstehen daraus.'],['Aufwand','Ein Nachmittag mit Linol, Walze oder Kartoffel'],['Mitmachen','Besucher tippen ihren Firmennamen ein und nehmen ihn als Plakat mit'],['Neu daran','Zweifarbdrucke werden beim Scrollen zur fertigen Website']]},
   korrektur:{name:'Korrekturfahne', idee:'Ihr Stift streicht alles, was auch bei jedem anderen stehen könnte. Übrig bleibt, was zählt.', farben:['#ffffff','#17171b','#d3202c','#1c4db8'],
     d:[['Schrift','Source Serif 4, wie im gesetzten Buch'],['Von Hand','Durchstreichungen, Kringel, Haken und Randnotizen in Ihrer Handschrift'],['Aufwand','Ein Nachmittag mit Rotstift und Papier'],['Mitmachen','Besucher fügen ihren eigenen Websitetext ein und sehen, was davon stehen bleibt'],['Risiko','Mit gesetzten Randnotizen wirkt es nach Verlag. Erst Ihre Handschrift macht es persönlich.']]},
   baukasten:{name:'Baukasten', idee:'Aus einem Strich und einem Punkt entsteht für jeden Betrieb ein eigenes Muster, gebaut aus den Buchstaben seines Namens.', farben:['#ffd21c','#121212','#1652f0','#ffffff'],
@@ -99,11 +102,20 @@ const STILE = {
     d:[['Schrift','Bowlby One wie Plakatlettern, dazu Radio Canada Big'],['Von Hand','Druckstöcke aus Linol oder Kartoffel, später eigene Buchstaben'],['Aufwand','Ein Wochenende mit Linol, Walze und Farbe'],['Mitmachen','Besucher ziehen per Knopf einen neuen Abzug'],['Risiko','Die auffälligste Richtung. Zu stillen Branchen passt sie weniger.']]}
 };
 const $ = i => document.getElementById(i), wurzel = document.documentElement, namen = Object.keys(STILE);
-let hand = {}, stil = 'korrektur', frame = null, geraet = null;
+let hand = {}, stil = 'mischung', frame = null, geraet = null;
 try{ hand = JSON.parse(localStorage.getItem('qs-hand')) || {}; }catch(e){}
 
 /* ── Vorschau ── */
-const schicken = () => { if(frame && frame.contentWindow) frame.contentWindow.postMessage({hand}, '*'); };
+const schicken = () => {
+  if(!frame || !frame.contentWindow) return;
+  /* Die echte Website hört auf keine Nachrichten von außen. Sie liegt auf demselben Server, also direkt. */
+  try{
+    const f = frame.contentWindow; if(f.Druck){ f.Druck.zeichen(hand.strich, hand.punkt);
+      const w = f.document.querySelector('.person .wand'); let b = w.querySelector('.portraet');
+      if(hand.foto){ if(!b){ b = f.document.createElement('img'); b.className = 'portraet'; b.alt = ''; w.append(b); } b.src = hand.foto; } else if(b) b.remove(); return; }
+  }catch(e){}
+  frame.contentWindow.postMessage({hand}, '*');
+};
 function passen(){
   if(!frame) return; const r = $('rahmen'), W = r.clientWidth, H = r.clientHeight, tel = geraet === 'telefon';
   const b = tel ? Math.min(W, 390) : Math.max(1280, W), s = tel ? 1 : W/b;
@@ -111,9 +123,9 @@ function passen(){
 }
 function geraetSetzen(g){ geraet = g; $('rechner').setAttribute('aria-pressed', g === 'rechner'); $('telefon').setAttribute('aria-pressed', g === 'telefon'); passen(); }
 function zeigen(n){
-  if(!STILE[n]) n = 'korrektur'; stil = n; wurzel.dataset.stil = n; const S = STILE[n];
+  if(!STILE[n]) n = 'mischung'; stil = n; wurzel.dataset.stil = n; const S = STILE[n];
   document.querySelectorAll('#wahl button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === n));
-  const neu = document.createElement('iframe'); neu.title = 'Entwurf ' + S.name; neu.src = n + '.html'; $('rahmen').replaceChildren(neu); frame = neu; passen();
+  const neu = document.createElement('iframe'); neu.title = 'Entwurf ' + S.name; neu.src = S.seite || n + '.html'; if(S.seite) neu.addEventListener('load', () => { if(hand.strich || hand.punkt || hand.foto) schicken(); }); $('rahmen').replaceChildren(neu); frame = neu; passen();
   $('steck').innerHTML = `<h2>${S.name}</h2><p>${S.idee}</p><div class="farben" aria-hidden="true">${S.farben.map(f => `<i style="background:${f}"></i>`).join('')}</div><dl>${S.d.map(([a,b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
   Object.values(pads).forEach(p => p.malen());
 }
@@ -215,7 +227,7 @@ $('f-foto').addEventListener('change', async e => { const f = e.target.files[0];
   catch(x){ melden('Dieses Bild kann der Browser nicht öffnen. JPG oder PNG funktioniert.'); } });
 
 for(const w of ['strich','punkt','foto']){ document.querySelector(`[data-weg=${w}]`).hidden = !hand[w]; if(hand[w] && pads[w]){ const i = new Image(); i.onload = () => pads[w].bild(i); i.src = hand[w]; } }
-geraetSetzen(innerWidth < 640 ? 'telefon' : 'rechner'); zeigen(location.hash.slice(1) || 'korrektur');
+geraetSetzen(innerWidth < 640 ? 'telefon' : 'rechner'); zeigen(location.hash.slice(1) || 'mischung');
 }
 </script>
 </body>

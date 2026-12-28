@@ -15,7 +15,7 @@
 <meta name="robots" content="noindex, follow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#F5F3EE">
+<meta name="theme-color" content="#f7f7f4">
 <script>
 (function(){try{var t=localStorage.getItem('qs-thema');if(t==='hell'||t==='dunkel')document.documentElement.dataset.thema=t;}catch(e){}})();
 </script>
@@ -24,7 +24,7 @@
      nutzen — ohne Preload verpasst er es auf langsamen Verbindungen und die
      Seite bleibt bei der Ersatzschrift. Nur der Latin-Schnitt, latin-ext wird
      auf dieser Seite nicht gebraucht. -->
-<link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/special-gothic-expanded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="assets/touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3E.b%7Bfill:%23141416%7D.s%7Bfill:%23F7F5F0%7D@media(prefers-color-scheme:dark)%7B.b%7Bfill:%23F4F3EF%7D.s%7Bfill:%230B0B0D%7D%7D%3C/style%3E%3Cpath class='b' d='M32 4C17 4 6 15.4 6 30.2s11 26.2 26 26.2c3.9 0 7.6-.8 10.9-2.3l7.7 4.4c2.6 1.5 5.6-1.4 4.1-4l-4.1-7.1C55.1 42.6 58 36.8 58 30.2 58 15.4 47 4 32 4Z'/%3E%3Cg class='s' transform='skewX(-14)'%3E%3Crect x='28.5' y='16' width='8.6' height='30' rx='2.4'/%3E%3Crect x='42' y='16' width='8.6' height='30' rx='2.4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/recht.css">
@@ -32,42 +32,38 @@
   [hidden]{display:none!important}
   .vorspann{margin-bottom:0}
   .pruefungen{list-style:none;padding:0;margin:clamp(2rem,6vh,3.5rem) 0 0}
-  .pruefung{border-top:1px solid var(--linie);padding:clamp(1.6rem,4vh,2.4rem) 0;margin:0;max-width:none;scroll-margin-top:5rem}
+  .pruefung{border-top:3px solid var(--tinte);padding:clamp(1.6rem,4vh,2.4rem) 0;margin:0;max-width:none;scroll-margin-top:5rem}
   .pruefung fieldset{border:0;min-width:0}
-  .pruefung legend{display:flex;align-items:baseline;gap:.9rem;padding:0;margin-bottom:.6rem;
-    font-family:var(--display);font-weight:700;font-optical-sizing:auto;font-variation-settings:var(--wonk);
-    font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:var(--lh-eng);letter-spacing:var(--sp-eng);color:var(--tinte)}
-  .pruefung-nr{font-family:var(--mono);font-weight:400;font-size:var(--t-2xs);letter-spacing:var(--sp-versal);color:var(--akzent-text)}
+  .pruefung legend{display:grid;grid-template-columns:3.4rem 1fr;gap:1.1rem;align-items:center;padding:0;margin-bottom:.8rem;
+    font-family:var(--breit);font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.1;letter-spacing:-.03em;color:var(--tinte)}
+  .pruefung legend canvas{aspect-ratio:1;height:auto}
   .antworten{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
   .antworten label{position:relative;cursor:pointer}
   .antworten input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-  .antworten span{display:block;padding:.7rem 1.25rem;border:1px solid var(--linie);background:var(--papier-2);
-    font-size:var(--t-m);font-weight:500;color:var(--tinte);transition:background .25s,border-color .25s,color .25s}
-  .antworten label:hover span{border-color:var(--tinte)}
-  .antworten input:checked+span{background:var(--tinte);border-color:var(--tinte);color:var(--papier)}
-  .antworten input:focus-visible+span{outline:2px solid var(--akzent);outline-offset:3px}
-  .abhilfe{margin-top:1.25rem;padding:1.1rem 1.3rem;background:var(--papier-2);box-shadow:inset 3px 0 0 var(--akzent)}
+  .antworten span{display:block;padding:.7rem 1.25rem;box-shadow:inset 0 0 0 2px var(--linie);background:var(--blatt);
+    font-weight:600;color:var(--tinte);transition:background .15s,box-shadow .15s,color .15s}
+  .antworten label:hover span{box-shadow:inset 0 0 0 2px var(--tinte)}
+  .antworten input:checked+span{background:var(--tinte);box-shadow:none;color:var(--papier)}
+  .antworten input:focus-visible+span{outline:3px solid var(--petrol-text);outline-offset:3px}
+  .abhilfe{margin-top:1.25rem;padding:1.1rem 1.3rem;background:var(--papier-2);box-shadow:inset 6px 0 0 var(--rot)}
   .abhilfe p{margin:0}
   .abhilfe-kopf{display:flex;flex-wrap:wrap;gap:.2rem .8rem;margin-bottom:.4rem!important;font-weight:600;color:var(--tinte)}
   .abhilfe-kopf span{font-weight:400;color:var(--tinte-3)}
   .js .abhilfe{display:none}
   .js .offen .abhilfe{display:block}
-  .js .geschafft .pruefung-nr::after{content:" ✓"}
 
-  .ergebnis{border:1px solid var(--linie);border-top:4px solid var(--akzent);background:var(--papier-2);padding:clamp(1.5rem,4vw,2.5rem);scroll-margin-top:5rem}
-  .ergebnis h2{margin-top:0;font-size:clamp(1.5rem,3.4vw,2.2rem)}
+  .ergebnis{background:var(--gelb);--tinte:#00201c;--tinte-2:#00201c;--tinte-3:#00201c;--papier:#fff;--petrol-text:#00201c;color:var(--tinte);padding:clamp(1.5rem,4vw,2.5rem);scroll-margin-top:5rem}
+  .ergebnis h2{margin-top:0;font-size:clamp(1.7rem,4vw,2.8rem);letter-spacing:-.035em}
   .ergebnis ol{padding-left:1.35rem;margin:1.25rem 0}
   .ergebnis li{margin-bottom:.5rem;color:var(--tinte)}
   .ergebnis li span{color:var(--tinte-3)}
-  .ergebnis li a{border-bottom:1px solid var(--akzent)}
+  .ergebnis li::marker{color:var(--tinte)}
+  .ergebnis li a{font-weight:600}
   .ergebnis-aktionen{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;margin-top:1.75rem}
-  .ergebnis-klein{font-size:var(--t-m);margin-top:1.5rem}
-  .knopf{display:inline-flex;align-items:center;gap:.75rem;padding:1rem 1.6rem;border:1px solid var(--akzent);background:var(--akzent);color:var(--auf-akzent);
-    font-family:var(--sans);font-weight:500;font-size:var(--t-2xs);letter-spacing:var(--sp-versal);text-transform:uppercase;transition:background .3s,color .3s,border-color .3s}
-  .knopf:hover{background:var(--tinte);border-color:var(--tinte);color:var(--papier)}
-  .textknopf{font-size:var(--t-m);color:var(--tinte);border-bottom:1px solid var(--akzent)}
-  .fortschritt{position:sticky;top:3.9rem;z-index:5;height:3px;background:var(--linie-s);margin-top:1.75rem}
-  .fortschritt i{display:block;height:100%;width:0;background:var(--akzent);transition:width .4s var(--ease)}
+  .ergebnis-klein{font-size:1rem;margin-top:1.5rem}
+  .textknopf{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
+  .fortschritt{position:sticky;top:5.1rem;z-index:5;height:6px;background:var(--linie);margin-top:1.75rem}
+  .fortschritt i{display:block;height:100%;width:0;background:var(--rot);transition:width .4s cubic-bezier(.3,.8,.3,1)}
   @media (max-width:34rem){.antworten label{flex:1 1 auto;text-align:center}.antworten span{padding-inline:.8rem}}
 
   @page{margin:18mm 16mm}
@@ -95,19 +91,18 @@
 <script src="assets/mailschutz.js" defer></script>
 <link rel="stylesheet" href="assets/consent.css">
 <script src="assets/consent.js" defer></script>
+<script src="assets/druck.js" defer></script>
 </head>
 <body>
 
 <a class="nur-sr" href="#inhalt">Zum Inhalt springen</a>
 
 <header class="kopf">
-  <div class="wrap kopf-inner">
-    <a class="marke" href="index.html" aria-label="querstrich — zur Startseite">
-      querstrich<span class="marke-sq" aria-hidden="true"></span>
-    </a>
-    <a class="zurueck" href="index.html"><span aria-hidden="true">←</span> zurück<span class="nur-breit"> zur Startseite</span></a>
+  <div class="kopf-inner">
+    <a class="marke" href="index.html" aria-label="querstrich, zur Startseite">querstrich<span class="punkt" aria-hidden="true"></span></a>
+    <a class="zurueck" href="index.html"><span class="nur-breit">Zurück zur </span>Startseite</a>
     <button class="schalter" id="schalter" type="button" aria-pressed="false" aria-label="Auf dunkle Ansicht wechseln">
-      <span class="schalter-spur" aria-hidden="true"><span class="schalter-knopf"></span></span>
+      <span class="strich" aria-hidden="true"></span><span class="punkt" aria-hidden="true"></span>
     </button>
   </div>
 </header>
@@ -122,7 +117,7 @@
     <ol class="pruefungen" id="pruefungen">
       <li class="pruefung" id="ladezeit" data-k="ladezeit">
         <fieldset>
-          <legend><span class="pruefung-nr" aria-hidden="true">01</span>Die ersten drei Sekunden</legend>
+          <legend><canvas data-stein="a" data-paar="0" data-blind aria-hidden="true"></canvas>Die ersten drei Sekunden</legend>
           <p>Schalten Sie am Handy das WLAN aus und öffnen Sie Ihre Website. Zählen Sie langsam bis drei. Steht dann etwas Lesbares da?</p>
           <div class="antworten">
             <label><input type="radio" name="ladezeit" value="j"><span>Ja</span></label>
@@ -134,7 +129,7 @@
       </li>
       <li class="pruefung" id="blick" data-k="blick">
         <fieldset>
-          <legend><span class="pruefung-nr" aria-hidden="true">02</span>Der fremde Blick</legend>
+          <legend><canvas data-stein="c" data-paar="1" data-blind aria-hidden="true"></canvas>Der fremde Blick</legend>
           <p>Zeigen Sie die Startseite jemandem, der Ihren Betrieb nicht kennt. Nehmen Sie das Handy nach fünf Sekunden weg. Kann die Person sagen, was Sie anbieten und wo?</p>
           <div class="antworten">
             <label><input type="radio" name="blick" value="j"><span>Ja</span></label>
@@ -146,7 +141,7 @@
       </li>
       <li class="pruefung" id="anruf" data-k="anruf">
         <fieldset>
-          <legend><span class="pruefung-nr" aria-hidden="true">03</span>Der Anruf</legend>
+          <legend><canvas data-stein="e" data-paar="2" data-blind aria-hidden="true"></canvas>Der Anruf</legend>
           <p>Tippen Sie am Handy auf Ihre Telefonnummer. Öffnet sich die Telefon-App mit der fertigen Nummer?</p>
           <div class="antworten">
             <label><input type="radio" name="anruf" value="j"><span>Ja</span></label>
@@ -158,7 +153,7 @@
       </li>
       <li class="pruefung" id="formular" data-k="formular">
         <fieldset>
-          <legend><span class="pruefung-nr" aria-hidden="true">04</span>Die Probeanfrage</legend>
+          <legend><canvas data-stein="q" data-paar="3" data-blind aria-hidden="true"></canvas>Die Probeanfrage</legend>
           <p>Schicken Sie sich über Ihr eigenes Kontaktformular eine Nachricht. Liegt sie nach zehn Minuten im Posteingang und nicht im Spam?</p>
           <div class="antworten">
             <label><input type="radio" name="formular" value="j"><span>Ja</span></label>
@@ -170,7 +165,7 @@
       </li>
       <li class="pruefung" id="suche" data-k="suche">
         <fieldset>
-          <legend><span class="pruefung-nr" aria-hidden="true">05</span>Die Suche</legend>
+          <legend><canvas data-stein="d" data-paar="4" data-blind aria-hidden="true"></canvas>Die Suche</legend>
           <p>Öffnen Sie ein privates Browserfenster. Suchen Sie Ihre Leistung zusammen mit Ihrem Ort, ohne den Firmennamen. Finden Sie sich auf der ersten Seite oder in der Karte?</p>
           <div class="antworten">
             <label><input type="radio" name="suche" value="j"><span>Ja</span></label>
@@ -182,7 +177,7 @@
       </li>
       <li class="pruefung" id="stand" data-k="stand">
         <fieldset>
-          <legend><span class="pruefung-nr" aria-hidden="true">06</span>Der Stand</legend>
+          <legend><canvas data-stein="g" data-paar="5" data-blind aria-hidden="true"></canvas>Der Stand</legend>
           <p>Lesen Sie Öffnungszeiten, Preise, Ansprechpartner und den neuesten Eintrag. Stimmt alles?</p>
           <div class="antworten">
             <label><input type="radio" name="stand" value="j"><span>Ja</span></label>
@@ -194,7 +189,7 @@
       </li>
       <li class="pruefung" id="schritt" data-k="schritt">
         <fieldset>
-          <legend><span class="pruefung-nr" aria-hidden="true">07</span>Der nächste Schritt</legend>
+          <legend><canvas data-stein="b" data-paar="0" data-blind aria-hidden="true"></canvas>Der nächste Schritt</legend>
           <p>Öffnen Sie drei beliebige Unterseiten. Steht auf jeder, was ein Besucher als Nächstes tun kann?</p>
           <div class="antworten">
             <label><input type="radio" name="schritt" value="j"><span>Ja</span></label>
@@ -206,7 +201,7 @@
       </li>
       <li class="pruefung" id="schluessel" data-k="schluessel">
         <fieldset>
-          <legend><span class="pruefung-nr" aria-hidden="true">08</span>Der Schlüssel</legend>
+          <legend><canvas data-stein="f" data-paar="1" data-blind aria-hidden="true"></canvas>Der Schlüssel</legend>
           <p>Wissen Sie, bei welchem Anbieter Ihre Domain liegt, und können Sie sich dort selbst anmelden?</p>
           <div class="antworten">
             <label><input type="radio" name="schluessel" value="j"><span>Ja</span></label>
@@ -223,7 +218,7 @@
       <p id="ergebnisText"></p>
       <ol id="ergebnisListe"></ol>
       <div class="ergebnis-aktionen">
-        <a class="knopf" id="ergebnisKnopf" href="index.html#kontakt">Ergebnis mit mir besprechen <span aria-hidden="true">→</span></a>
+        <a class="knopf" id="ergebnisKnopf" href="index.html#kontakt">Ergebnis mit mir besprechen</a>
         <button class="textknopf" type="button" id="drucken">Liste drucken</button>
         <button class="textknopf" type="button" id="neu">Von vorn beginnen</button>
       </div>
@@ -236,9 +231,9 @@
   <div class="wrap fuss-inner">
     <span>© <span id="jahr">2026</span> querstrich</span>
     <nav aria-label="Rechtliches">
-      <a href="index.html">startseite</a>
-      <a href="impressum.html">impressum</a>
-      <a href="datenschutz.html">datenschutz</a>
+      <a href="index.html">Startseite</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
     </nav>
   </div>
 </footer>
@@ -252,7 +247,7 @@
     schalter.setAttribute('aria-pressed', String(dunkel));
     schalter.setAttribute('aria-label', dunkel ? 'Auf helle Ansicht wechseln' : 'Auf dunkle Ansicht wechseln');
     var meta = document.querySelector('meta[name="theme-color"]');
-    if(meta) meta.setAttribute('content', dunkel ? '#0B0B0D' : '#F5F3EE');
+    if(meta) meta.setAttribute('content', dunkel ? '#04181a' : '#f7f7f4');
     if(merken){ try{ localStorage.setItem('qs-thema', t); }catch(e){} }
   }
   setzen(document.documentElement.dataset.thema === 'dunkel' ? 'dunkel' : 'hell', false);
@@ -285,6 +280,10 @@
       k.classList.toggle('offen', w === 'n' || w === 'w');
       k.classList.toggle('geschafft', w === 'j');
       if(w === 'n' || w === 'w') offen.push(k);
+      /* Jede Antwort druckt den Stein der Prüfung */
+      var c = k.querySelector('canvas'), leer = w === '-';
+      if(c.stein){ if(c.stein.blind !== leer) leer ? c.stein.loesen() : c.stein.stempeln(); }
+      else leer ? c.setAttribute('data-blind','') : c.removeAttribute('data-blind');
     });
     balken.firstElementChild.style.width = (fertig / karten.length * 100) + '%';
     balken.setAttribute('aria-valuenow', fertig);

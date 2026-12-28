@@ -13,14 +13,15 @@
    auf der eigenen Domain ganz oben. */
 var WURZEL = location.pathname.indexOf('/Querstrich./') === 0 ? '/Querstrich./' : '/';
 try{var t=localStorage.getItem('qs-thema');if(t==='hell'||t==='dunkel')document.documentElement.dataset.thema=t;}catch(e){}
-var v=document.createElement('link');v.rel='preload';v.as='font';v.type='font/woff2';v.crossOrigin='';v.href=WURZEL+'assets/fonts/fraunces-latin.woff2';document.head.appendChild(v);
+var v=document.createElement('link');v.rel='preload';v.as='font';v.type='font/woff2';v.crossOrigin='';v.href=WURZEL+'assets/fonts/special-gothic-expanded.woff2';document.head.appendChild(v);
 var l=document.createElement('link');l.rel='stylesheet';l.href=WURZEL+'assets/recht.css';document.head.appendChild(l);
+var d=document.createElement('script');d.src=WURZEL+'assets/druck.js';d.async=false;document.head.appendChild(d);
 </script>
-<style>main{min-height:70vh}main ul{list-style:none;padding:0;margin-top:2rem}main li{margin-bottom:.8rem}</style>
+<style>main{min-height:70vh}.wand{aspect-ratio:4/1;margin-top:3rem}main ul{list-style:none;padding:0;margin-top:2rem}main li{margin-bottom:.8rem}</style>
 </head>
 <body>
-<header class="kopf"><div class="wrap kopf-inner">
-  <a class="marke" data-ziel="" href="/" aria-label="querstrich, zur Startseite">querstrich<span class="marke-sq" aria-hidden="true"></span></a>
+<header class="kopf"><div class="kopf-inner">
+  <a class="marke" data-ziel="" href="/" aria-label="querstrich, zur Startseite">querstrich<span class="punkt" aria-hidden="true"></span></a>
 </div></header>
 <main><div class="wrap">
   <p class="label">Fehler 404</p>
@@ -32,6 +33,7 @@ var l=document.createElement('link');l.rel='stylesheet';l.href=WURZEL+'assets/re
     <li><a class="link" data-ziel="website-check.html" href="/website-check.html">Website selbst prüfen</a></li>
     <li><a class="link" data-ziel="index.html#kontakt" href="/index.html#kontakt">Kontakt aufnehmen</a></li>
   </ul>
+  <div class="wand" aria-hidden="true"><canvas data-wand="404 Strich zu viel" data-feld="8" data-feld-klein="8"></canvas></div>
 </div></main>
 <script>[].forEach.call(document.querySelectorAll('[data-ziel]'),function(a){a.href=WURZEL+a.dataset.ziel;});</script>
 </body>

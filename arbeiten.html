@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arbeiten von Mediengestalter Vasco Rieker | QUERSTRICH.</title>
-<meta name="description" content="Sechs Arbeiten von Vasco Rieker, Mediengestalter in Stuttgart: Websites, ein Wochenplaner und ein Kartenspiel, jeweils mit einem kurzen Film.">
+<meta name="description" content="Neun Arbeiten von Vasco Rieker, Mediengestalter in Stuttgart: Websites, Einladungen, ein Wochenplaner und ein Kartenspiel, jeweils mit einem kurzen Film.">
 <link rel="canonical" href="https://vroind-ausm-all.github.io/Querstrich./arbeiten.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Arbeiten von Mediengestalter Vasco Rieker | QUERSTRICH.">
-<meta property="og:description" content="Sechs Arbeiten von Vasco Rieker, Mediengestalter in Stuttgart: Websites, ein Wochenplaner und ein Kartenspiel, jeweils mit einem kurzen Film.">
+<meta property="og:description" content="Neun Arbeiten von Vasco Rieker, Mediengestalter in Stuttgart: Websites, Einladungen, ein Wochenplaner und ein Kartenspiel, jeweils mit einem kurzen Film.">
 <meta property="og:url" content="https://vroind-ausm-all.github.io/Querstrich./arbeiten.html">
 <meta property="og:image" content="https://vroind-ausm-all.github.io/Querstrich./assets/vorschau.png">
 <!-- Vorschau bis zum Umzug auf die eigene Domain. -->
@@ -29,20 +29,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3E.b%7Bfill:%23141416%7D.s%7Bfill:%23F7F5F0%7D@media(prefers-color-scheme:dark)%7B.b%7Bfill:%23F4F3EF%7D.s%7Bfill:%230B0B0D%7D%7D%3C/style%3E%3Cpath class='b' d='M32 4C17 4 6 15.4 6 30.2s11 26.2 26 26.2c3.9 0 7.6-.8 10.9-2.3l7.7 4.4c2.6 1.5 5.6-1.4 4.1-4l-4.1-7.1C55.1 42.6 58 36.8 58 30.2 58 15.4 47 4 32 4Z'/%3E%3Cg class='s' transform='skewX(-14)'%3E%3Crect x='28.5' y='16' width='8.6' height='30' rx='2.4'/%3E%3Crect x='42' y='16' width='8.6' height='30' rx='2.4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/recht.css">
 <style>
-  .projekt{padding-top:clamp(3rem,9vh,5.5rem);display:grid;gap:1.6rem}
-  .projekt h2{font-size:clamp(1.7rem,3.2vw,2.9rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 1.1rem}
-  .projekt .label{margin:0 0 .6rem}
-  .projekt p:not(.label){max-width:44ch;font-size:clamp(1.125rem,1.5vw,1.3rem);line-height:1.5}
-  .projekt-tartot .lauf{width:78%}
+  .kopftext{max-width:34ch;margin:0 0 clamp(2.4rem,7vh,4.5rem);font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.4}
+  .platten{--rand:max(calc((100vw - 84rem)/2),clamp(1.25rem,4.4vw,4rem))}
+  .platte p:not(.klein){margin:.9rem 0 0;max-width:38ch}
+  .abschluss-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem}
+  .abschluss-aktion button{padding:0;border:0;border-bottom:2px solid var(--rot);background:none;font:inherit;font-weight:700;color:inherit;cursor:pointer}
   .abschluss-aktion{margin-top:clamp(3rem,9vh,5rem)}
-  @media(min-width:60rem){
-    .projekt{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(2.2rem,4.5vw,4.5rem);align-items:center}
-    .projekt:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
-    .projekt:nth-of-type(even) .lauf{order:2}
-    .projekt-planer.projekt-planer{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
-    .projekt-tartot.projekt-tartot{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
-    .projekt-tartot .lauf{width:100%}
-  }
 </style>
 
 <!-- Einwilligung. consent.js setzt die Consent-Mode-Vorgaben (alles
@@ -80,87 +72,113 @@
 <main id="inhalt">
   <div class="wrap wrap--breit">
     <p class="label">Vasco Rieker, Arbeiten als Mediengestalter</p>
-    <h1>Das habe ich mir dabei gedacht.</h1>
-    <article class="projekt projekt-maria" id="maria">
-      <button type="button" class="lauf" data-film style="aspect-ratio:1136/710">
-        <img src="assets/bild/maria.webp" width="1136" height="710" fetchpriority="high" decoding="async" alt="">
-        <video src="assets/clip/maria.mp4" width="1136" height="710" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-        <img src="assets/bild/maria-druck.webp" width="1136" height="710" decoding="async" alt="">
-        <span class="nur-sr"><span>Film</span> Coaching with Maria: Aussagen werden angetippt, daneben erscheint jeweils die Antwort.</span>
-      </button>
-      <div>
-        <p class="label">Coaching with Maria, Coaching-Website</p>
-        <h2>„Das kenne ich.“</h2>
-        <p>Wer über einen Berufswechsel nachdenkt, kennt seine Lage oft besser als den Namen der Methode. Deshalb fragt die Seite zuerst: Kennst du das? Ein Tipp zeigt, woran Maria arbeiten würde, und führt weiter zum Erstgespräch.</p>
-        <p><a href="https://www.coaching-withmaria.com/" rel="noopener noreferrer">Coaching-Website ansehen ↗</a></p>
-      </div>
-    </article>
-    <article class="projekt projekt-planer" id="planer">
-      <button type="button" class="lauf" data-film style="aspect-ratio:960/960">
-        <img src="assets/bild/planer.webp" width="960" height="960" loading="lazy" decoding="async" alt="">
-        <video src="assets/clip/planer.mp4" width="960" height="960" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-        <img src="assets/bild/planer-druck.webp" width="960" height="960" loading="lazy" decoding="async" alt="">
-        <span class="nur-sr"><span>Film</span> WIR. Wochenplaner: Der Baustein „Date Night“ wird in die Wochenansicht gezogen.</span>
-      </button>
-      <div>
-        <p class="label">WIR. Wochenplaner, eigenes Projekt</p>
-        <h2>Was machen wir diese Woche?</h2>
-        <p>Der Planer ist für ein Tablet im Bilderrahmen gedacht. Eine Schrift, Schwarz auf Weiß, dazu eine einzige Farbe. Die gehört nur der gemeinsamen Zeit.</p>
-      </div>
-    </article>
-    <article class="projekt projekt-gashini" id="gashini">
-      <button type="button" class="lauf" data-film style="aspect-ratio:1120/700">
-        <img src="assets/bild/gashini.webp" width="1120" height="700" loading="lazy" decoding="async" alt="">
-        <video src="assets/clip/gashini.mp4" width="1120" height="700" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-        <img src="assets/bild/gashini-druck.webp" width="1120" height="700" loading="lazy" decoding="async" alt="">
-        <span class="nur-sr"><span>Film</span> Gashini: Eine Trockenbauwand baut sich in vier Schichten auf.</span>
-      </button>
-      <div>
-        <p class="label">Gashini, Firmenauftritt, in Arbeit</p>
-        <h2>Schicht für Schicht.</h2>
-        <p>Was in einer Wand steckt, sieht später niemand mehr. Auf der Seite baut sie sich deshalb beim Scrollen auf: Profile, Dämmung, Platten, Spachtel. Wer mag, dreht sie mit der Maus.</p>
-      </div>
-    </article>
-    <article class="projekt projekt-sonne" id="sonne">
-      <button type="button" class="lauf" data-film style="aspect-ratio:1280/800">
-        <img src="assets/bild/sonne.webp" width="1280" height="800" loading="lazy" decoding="async" alt="">
-        <video src="assets/clip/sonne.mp4" width="1280" height="800" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-        <img src="assets/bild/sonne-druck.webp" width="1280" height="800" loading="lazy" decoding="async" alt="">
-        <span class="nur-sr"><span>Film</span> 33ter Sonnenstrahl: Eine gelbe Sonne steigt hinter dem Schriftzug auf.</span>
-      </button>
-      <div>
-        <p class="label">33ter Sonnenstrahl, private Einladung</p>
-        <h2>Eine Nacht zum Scrollen.</h2>
-        <p>Über einem dunklen Grat steigt beim Scrollen die Sonne auf. Das Line-up bekommt die Wucht eines Plakats. Für die Zusage wechselt der Rhythmus: drei ruhige Schritte, in denen Gäste auch ihre Übernachtung angeben können.</p>
-      </div>
-    </article>
-    <article class="projekt projekt-tartot" id="tartot">
-      <button type="button" class="lauf" data-film style="aspect-ratio:540/960">
-        <img src="assets/bild/tartot.webp" width="540" height="960" loading="lazy" decoding="async" alt="">
-        <video src="assets/clip/tartot.mp4" width="540" height="960" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-        <img src="assets/bild/tartot-druck.webp" width="540" height="960" loading="lazy" decoding="async" alt="">
-        <span class="nur-sr"><span>Film</span> Tartot: Drei Karten werden gespielt, der Gegner schlägt zurück.</span>
-      </button>
-      <div>
-        <p class="label">Tartot, eigenes Spiel, in Entwicklung</p>
-        <h2>Die Zukunft trifft härter.</h2>
-        <p>In jedem Zug liegen bis zu drei Karten: Vergangenheit, Gegenwart, Zukunft. Die Zukunft wirkt am stärksten, aber erst, nachdem der Gegner dran war. Die Figuren sind mit einem Bildgenerator entstanden.</p>
-      </div>
-    </article>
-    <article class="projekt projekt-prisma" id="prisma">
-      <button type="button" class="lauf" data-film style="aspect-ratio:1010/630">
-        <img src="assets/bild/prisma.webp" width="1010" height="630" loading="lazy" decoding="async" alt="">
-        <video src="assets/clip/prisma.mp4" width="1010" height="630" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-        <img src="assets/bild/prisma-druck.webp" width="1010" height="630" loading="lazy" decoding="async" alt="">
-        <span class="nur-sr"><span>Film</span> Prisma: Dieselbe Seite wechselt mehrmals ihre Gestaltung.</span>
-      </button>
-      <div>
-        <p class="label">Prisma, eigene Studie</p>
-        <h2>Zwölfmal derselbe Text.</h2>
-        <p>Über Geschmack redet es sich schwer, solange man nichts sieht. Prisma zeigt eine Seite in zwölf Gestaltungen, der Inhalt bleibt gleich. So merkt man schnell, welche Richtung passt.</p>
-      </div>
-    </article>
-    <p class="abschluss-aktion"><a class="knopf" href="index.html#kontakt">Eigenes Projekt besprechen</a></p>
+    <h1>Neunmal auf<br>den Punkt.</h1>
+    <p class="kopftext">Ein Strich zieht sich durch alle Arbeiten. Was der Punkt macht, entscheidet das Projekt.</p>
+    <!--PLATTEN-->
+    <div class="platten">
+      <article class="platte">
+        <button type="button" class="platte-bild" data-platte aria-pressed="false">
+          <img src="assets/bild/maria-druck.webp" width="880" height="880" decoding="async" alt="">
+          <span class="faden" aria-hidden="true"></span>
+          <span class="rund" aria-hidden="true"><i></i><span class="fenster"><img src="assets/bild/maria.webp" width="880" height="880" decoding="async" alt=""><video src="assets/clip/maria.mp4" width="880" height="880" muted playsinline preload="none" tabindex="-1"></video></span></span>
+          <span class="nur-sr">Coaching with Maria groß zeigen. Zwei Aussagen werden angetippt, darunter klappt jeweils die Antwort auf.</span>
+        </button>
+        <h2>Der Punkt hakt ab. <span>Coaching with Maria</span></h2>
+        <p class="klein">Coaching-Website</p>
+        <p>Wer über einen Berufswechsel nachdenkt, kennt seine Lage oft besser als den Namen der Methode. Deshalb fragt die Seite zuerst: Kennst du das? Ein Tipp zeigt, woran Maria arbeiten würde.</p>
+        <p><a class="" href="https://www.coaching-withmaria.com/" target="_blank" rel="noopener noreferrer">Seite öffnen <span aria-hidden="true">↗</span></a></p>
+      </article>
+      <article class="platte">
+        <button type="button" class="platte-bild" data-platte aria-pressed="false">
+          <img src="assets/bild/wir-druck.webp" width="880" height="880" decoding="async" alt="">
+          <span class="faden" aria-hidden="true"></span>
+          <span class="rund" aria-hidden="true"><i></i><span class="fenster"><img src="assets/bild/wir.webp" width="880" height="880" decoding="async" alt=""><video src="assets/clip/wir.mp4" width="880" height="880" muted playsinline preload="none" tabindex="-1"></video></span></span>
+          <span class="nur-sr">WIR. Wochenplaner groß zeigen. Der Baustein „Date Night“ wird in den Freitagabend gezogen.</span>
+        </button>
+        <h2>Der Punkt plant den Freitag. <span>WIR. Wochenplaner</span></h2>
+        <p class="klein">Familienplaner fürs Tablet, eigenes Projekt</p>
+        <p>Gedacht für ein Tablet im Bilderrahmen. Eine Schrift, Schwarz auf Weiß, dazu eine einzige Farbe. Die gehört nur der gemeinsamen Zeit.</p>
+      </article>
+      <article class="platte">
+        <button type="button" class="platte-bild" data-platte aria-pressed="false">
+          <img src="assets/bild/gashini-druck.webp" width="880" height="880" decoding="async" alt="">
+          <span class="faden" aria-hidden="true"></span>
+          <span class="rund" aria-hidden="true"><i></i><span class="fenster"><img src="assets/bild/gashini.webp" width="880" height="880" decoding="async" alt=""><video src="assets/clip/gashini.mp4" width="880" height="880" muted playsinline preload="none" tabindex="-1"></video></span></span>
+          <span class="nur-sr">Gashini groß zeigen. Eine Trockenbauwand baut sich vom Ständer bis zur glatten Fläche auf.</span>
+        </button>
+        <h2>Der Punkt steckt dahinter. <span>Gashini</span></h2>
+        <p class="klein">Firmenauftritt, in Arbeit</p>
+        <p>Was in einer Wand steckt, sieht später niemand mehr. Auf der Seite baut sie sich deshalb beim Scrollen auf: Profile, Dämmung, Platten, Spachtel.</p>
+      </article>
+      <article class="platte">
+        <button type="button" class="platte-bild" data-platte aria-pressed="false">
+          <img src="assets/bild/sonne-druck.webp" width="880" height="880" loading="lazy" decoding="async" alt="">
+          <span class="faden" aria-hidden="true"></span>
+          <span class="rund" aria-hidden="true"><i></i><span class="fenster"><img src="assets/bild/sonne.webp" width="880" height="880" loading="lazy" decoding="async" alt=""><video src="assets/clip/sonne.mp4" width="880" height="880" muted playsinline preload="none" tabindex="-1"></video></span></span>
+          <span class="nur-sr">33ter Sonnenstrahl groß zeigen. Eine gelbe Sonne steigt über einem dunklen Weinberg auf.</span>
+        </button>
+        <h2>Der Punkt geht auf. <span>33ter Sonnenstrahl</span></h2>
+        <p class="klein">Einladung zum Geburtstag, privat</p>
+        <p>Beim Scrollen steigt die Sonne über den Weinberg. Das Line-up liest sich wie ein Konzertplakat. Zugesagt wird in drei ruhigen Schritten.</p>
+      </article>
+      <article class="platte">
+        <button type="button" class="platte-bild" data-platte aria-pressed="false">
+          <img src="assets/bild/tartot-druck.webp" width="880" height="880" loading="lazy" decoding="async" alt="">
+          <span class="faden" aria-hidden="true"></span>
+          <span class="rund" aria-hidden="true"><i></i><span class="fenster"><img src="assets/bild/tartot.webp" width="880" height="880" loading="lazy" decoding="async" alt=""><video src="assets/clip/tartot.mp4" width="880" height="880" muted playsinline preload="none" tabindex="-1"></video></span></span>
+          <span class="nur-sr">Tartot groß zeigen. Drei Karten treffen den Turm, dann greift der Turm an.</span>
+        </button>
+        <h2>Der Punkt schlägt zurück. <span>Tartot</span></h2>
+        <p class="klein">Kartenspiel fürs Handy, in Entwicklung</p>
+        <p>In jedem Zug liegen bis zu drei Karten: Vergangenheit, Gegenwart, Zukunft. Die Zukunft wirkt am stärksten, aber erst nach dem Gegner. Die Figuren sind mit einem Bildgenerator entstanden.</p>
+      </article>
+      <article class="platte">
+        <button type="button" class="platte-bild" data-platte aria-pressed="false">
+          <img src="assets/bild/prisma-druck.webp" width="880" height="880" loading="lazy" decoding="async" alt="">
+          <span class="faden" aria-hidden="true"></span>
+          <span class="rund" aria-hidden="true"><i></i><span class="fenster"><img src="assets/bild/prisma.webp" width="880" height="880" loading="lazy" decoding="async" alt=""><video src="assets/clip/prisma.mp4" width="880" height="880" muted playsinline preload="none" tabindex="-1"></video></span></span>
+          <span class="nur-sr">Prisma groß zeigen. Ein Regler fährt über eine Seite und wechselt dabei die Gestaltung.</span>
+        </button>
+        <h2>Der Punkt wechselt den Stil. <span>Prisma</span></h2>
+        <p class="klein">Eine Seite in zwölf Stilen, eigene Studie</p>
+        <p>Über Geschmack redet es sich schwer, solange man nichts sieht. Prisma zeigt eine Seite in zwölf Gestaltungen, der Inhalt bleibt gleich. So merkt man schnell, was passt.</p>
+      </article>
+      <article class="platte">
+        <button type="button" class="platte-bild" data-platte aria-pressed="false">
+          <img src="assets/bild/sharemics-druck.webp" width="880" height="880" loading="lazy" decoding="async" alt="">
+          <span class="faden" aria-hidden="true"></span>
+          <span class="rund" aria-hidden="true"><i></i><span class="fenster"><img src="assets/bild/sharemics.webp" width="880" height="880" loading="lazy" decoding="async" alt=""><video src="assets/clip/sharemics.mp4" width="880" height="880" muted playsinline preload="none" tabindex="-1"></video></span></span>
+          <span class="nur-sr">Sharemics groß zeigen. Becher, Schale und Vase ziehen nacheinander durchs Bild.</span>
+        </button>
+        <h2>Der Punkt kommt aus dem Ofen. <span>Sharemics</span></h2>
+        <p class="klein">Keramikshop mit Kursen</p>
+        <p>Becher, Schalen und Vasen sind gezeichnet. Shop und Kurskalender haben eigene Einstiege. Wer selbst drehen möchte, wählt einen Termin und fragt einen Platz an.</p>
+      </article>
+      <article class="platte">
+        <button type="button" class="platte-bild" data-platte aria-pressed="false">
+          <img src="assets/bild/einladung-druck.webp" width="880" height="880" loading="lazy" decoding="async" alt="">
+          <span class="faden" aria-hidden="true"></span>
+          <span class="rund" aria-hidden="true"><i></i><span class="fenster"><img src="assets/bild/einladung.webp" width="880" height="880" loading="lazy" decoding="async" alt=""><video src="assets/clip/einladung.mp4" width="880" height="880" muted playsinline preload="none" tabindex="-1"></video></span></span>
+          <span class="nur-sr">Hochzeitseinladung groß zeigen. Ein rotes Wachssiegel schmilzt, das Band löst sich vom Umschlag.</span>
+        </button>
+        <h2>Der Punkt schmilzt. <span>Hochzeitseinladung</span></h2>
+        <p class="klein">Einladung als Brief, privat</p>
+        <p>Die Einladung kommt als Brief. Beim Scrollen schmilzt das Siegel, das Band löst sich, die Klappe geht auf. Der Film stammt aus einem Videogenerator.</p>
+      </article>
+      <article class="platte">
+        <button type="button" class="platte-bild" data-platte aria-pressed="false">
+          <img src="assets/bild/handbuch-druck.webp" width="880" height="880" loading="lazy" decoding="async" alt="">
+          <span class="faden" aria-hidden="true"></span>
+          <span class="rund" aria-hidden="true"><i></i><span class="fenster"><img src="assets/bild/handbuch.webp" width="880" height="880" loading="lazy" decoding="async" alt=""><video src="assets/clip/handbuch.mp4" width="880" height="880" muted playsinline preload="none" tabindex="-1"></video></span></span>
+          <span class="nur-sr">KI baut. Du haftest. groß zeigen. Ein schwarzer Ring und ein roter Kreis schieben sich übereinander.</span>
+        </button>
+        <h2>Der Punkt warnt. <span>KI baut. Du haftest.</span></h2>
+        <p class="klein">Handbuch im Netz, eigenes Projekt</p>
+        <p>Achtzehn Fehler, die in Websites aus dem Generator immer wieder auftauchen. Jeder mit Gegenmittel und Schnelltest. Schwarz, Grau und ein einziges Rot.</p>
+      </article>
+    </div>
+    <!--/PLATTEN-->
+    <p class="abschluss-aktion"><a class="knopf" href="index.html#kontakt">Eigenes Projekt besprechen</a><button type="button" data-filme hidden>Filme anhalten</button></p>
   </div>
 </main>
 

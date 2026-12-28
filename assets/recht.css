@@ -102,17 +102,34 @@ main li::marker{color:var(--rot)}
 /* ── Druck: Wand und Lauf wie auf der Startseite ─────────────── */
 .wand{position:relative}
 .wand canvas{position:absolute;inset:0}
-/* Lauf: Zweifarbdruck vorn, dahinter der Film. Beim Scrollen gibt die Kante ihn frei. */
-.lauf{--auf:1;--lr:0px;position:relative;display:block;width:100%;padding:0;border:0;border-radius:0;overflow:hidden;background:#f7f7f4;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.lauf video,.lauf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.lauf video+img{clip-path:inset(0 0 0 calc(var(--auf)*100%))}
-.lauf.lupe video+img{clip-path:circle(var(--lr) at var(--lx) var(--ly))}
-.lauf::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--auf)*(100% + 8px) - 6px);width:4px;background:var(--gelb)}
-.lauf::before{content:"";position:absolute;z-index:1;right:12px;bottom:12px;width:40px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%2300201c'/%3E%3Cpath d='M15 14h5v16h-5zM24 14h5v16h-5z' fill='%23fff'/%3E%3C/svg%3E");transition:opacity .2s}
-.lauf.steht::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%2300201c'/%3E%3Cpath d='M17 13l14 9-14 9z' fill='%23fff'/%3E%3C/svg%3E")}
-.lauf{outline:1px solid color-mix(in srgb,var(--tinte) 16%,transparent)}
-.lauf:focus-visible{outline:4px solid var(--rot);outline-offset:4px}
-@media(hover:hover){.lauf:not(.steht,:hover,:focus-visible)::before{opacity:0}}
+/*PCSS*/
+/* Platten: Jede Arbeit ist ein Quadrat im selben Druck. Der rote Strich läuft durch alle,
+   der Punkt öffnet sich und zeigt das Projekt in Farbe und Bewegung. */
+.platten{--fuge:clamp(1rem,2.2vw,2.1rem);--seite:var(--rand);display:grid;gap:clamp(2.6rem,6vh,4.2rem) var(--fuge);list-style:none}
+.platte{display:grid;align-content:start}
+.platte-bild{--r:37;--zug:1;position:relative;display:block;width:100%;aspect-ratio:1;padding:0;border:0;border-radius:0;background:#f7f7f4;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.platte-bild img,.platte-bild video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.faden{position:absolute;z-index:1;top:50%;height:4.4%;translate:0 -50%;left:calc(-1*var(--seite));right:calc(-1*var(--seite));background:var(--rot);clip-path:inset(-20% calc((1 - var(--zug))*100%) -20% 0);
+  -webkit-mask:url(hand/strich.webp) 0 40%/38% 100% no-repeat,url(hand/strich.webp) 50% 60%/40% 94% no-repeat,url(hand/strich.webp) 100% 46%/38% 100% no-repeat;mask:url(hand/strich.webp) 0 40%/38% 100% no-repeat,url(hand/strich.webp) 50% 60%/40% 94% no-repeat,url(hand/strich.webp) 100% 46%/38% 100% no-repeat}
+.rund{position:absolute;z-index:2;inset:0;overflow:hidden}
+.rund i{position:absolute;inset:0;background:var(--rot);-webkit-mask:url(hand/punkt.webp) 50%/contain no-repeat;mask:url(hand/punkt.webp) 50%/contain no-repeat;scale:calc(max(4.6,var(--r) + 1.7)*.02*min(1,var(--zug)*3))}
+.fenster{position:absolute;inset:0;clip-path:circle(calc(var(--r)*1%) at 50% 50%)}
+.fenster video{opacity:0;transition:opacity .35s}.laeuft .fenster video{opacity:1;transition-duration:.05s}
+.platte-bild:focus-visible{outline:4px solid var(--rot);outline-offset:6px}
+.platte :is(h2,h3){margin:1.05rem 0 .35rem;font-size:clamp(1.3rem,1.72vw,1.7rem);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+.platte :is(h2,h3) span{display:block;margin-top:.55rem;font:700 1.125rem/1.3 var(--text);letter-spacing:0}
+.platte .klein{margin:0}
+@media(min-width:40rem){
+  .platten{--seite:calc(var(--fuge)/2 + 1px);grid-template-columns:repeat(2,minmax(0,1fr))}
+  .platte:nth-child(2n+1) .faden{left:calc(-1*var(--rand))}.platte:nth-child(2n) .faden{right:calc(-1*var(--rand))}
+}
+@media(min-width:60rem){
+  .platten{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .platte:nth-child(n) .faden{left:calc(-1*var(--seite));right:calc(-1*var(--seite))}
+  .platte:nth-child(3n+1) .faden{left:calc(-1*var(--rand))}.platte:nth-child(3n) .faden{right:calc(-1*var(--rand))}
+}
+.ohne-masken :is(.faden,.rund i){-webkit-mask:none;mask:none}.ohne-masken .rund i{border-radius:50%}
+/*/PCSS*/
 
 /* ── Fuß ──────────────────────────────────────────────────────── */
 .fuss{padding:0 0 2.2rem;font-size:1rem}

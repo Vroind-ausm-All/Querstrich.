@@ -6,7 +6,7 @@
    <canvas data-stein="A">                    ein einzelner Stein
    data-feld="7"                              Spalten der Wand auf breiten Flächen
    data-gang="a"                              nur der erste (a) oder zweite (b) Druckgang
-   <button data-film><video><img druck>       kurzer Clip hinter seinem Zweifarbdruck
+   <button data-platte>                       Druck einer Arbeit, im Punkt läuft der Film
    data-blind                                 blass vorgeprägt, bis stempeln() ihn druckt  */
 window.Druck = (function(){
   'use strict';
@@ -123,27 +123,50 @@ window.Druck = (function(){
   if(!ruhig && !ohneMaus) addEventListener('pointermove', function(e){ var t = titel(); if(!t || scrollY > innerHeight) return; t.style.setProperty('--mx', (e.clientX/innerWidth-.5).toFixed(3)); t.style.setProperty('--my', (e.clientY/innerHeight-.5).toFixed(3)); }, {passive:true});
   if(!ruhig) addEventListener('scroll', function(){ var t = titel(); if(t && scrollY < innerHeight*1.2) t.style.setProperty('--sy', Math.min(1, scrollY/innerHeight).toFixed(4)); }, {passive:true});
 
-  /* ── Film: Zweifarbdruck vor einem kurzen Clip. Beim Scrollen gibt die Kante den
-     Film frei, am Rechner holt eine Lupe den Druck zurück. Geladen und abgespielt
-     wird nur, was im Bild ist. Ein Klick hält an. ── */
-  var filme = [], filmDran = false, sparen = ruhig || !!(navigator.connection && navigator.connection.saveData);
-  function Film(k){
-    var v = k.querySelector('video'), wort = k.querySelector('.nur-sr span'), halt = sparen, da = false;
-    v.muted = true;
-    function stellen(){ k.classList.toggle('steht', halt); wort.textContent = halt ? 'Film abspielen:' : 'Film anhalten:';
-      if(da && !halt){ var p = v.play(); if(p) p.catch(function(e){ if(e.name === 'NotAllowedError'){ halt = true; stellen(); } }); } else v.pause(); }
-    k.takt = function(){ var r = k.getBoundingClientRect(); if(r.bottom < 0 || r.top > innerHeight) return;
-      k.auf = ruhig ? 1 : Math.max(0, Math.min(1, (innerHeight*.96 - r.top - Math.min(r.height, innerHeight)/2)/(innerHeight*.4))); k.style.setProperty('--auf', k.auf.toFixed(4)); };
-    k.addEventListener('click', function(){ halt = !halt; stellen(); });
-    k.addEventListener('pointermove', function(e){ if(e.pointerType !== 'mouse' || k.auf < 1) return k.classList.remove('lupe'); var r = k.getBoundingClientRect(); k.classList.add('lupe');
-      k.style.setProperty('--lx', (e.clientX-r.left)+'px'); k.style.setProperty('--ly', (e.clientY-r.top)+'px'); k.style.setProperty('--lr', Math.max(60, Math.min(120, r.width*.13))+'px'); });
-    k.addEventListener('pointerleave', function(){ k.classList.remove('lupe'); });
-    new IntersectionObserver(function(e){ da = e[e.length-1].isIntersecting; stellen(); }, {threshold:.2}).observe(k);
-    stellen(); k.takt();
+  /*PJS*/
+  /* ── Platten: Der rote Strich läuft beim Scrollen durch die Reihe. Kommt er an,
+     öffnet sich der Punkt und zeigt den Film. Es bewegt sich immer nur eine Platte,
+     danach ist die nächste dran. Maus, Tippen oder Eingabetaste öffnen sie ganz. ── */
+  var platten = [], plattenDran = false, aktiv = null, laufen = !(ruhig || (navigator.connection && navigator.connection.saveData)), pause;
+  function Platte(k){
+    var v = k.querySelector('video'), p = {k:k, v:v, r:0, weite:0, da:false, maus:false, fest:false, blinzeln:false}; v.muted = true;
+    p.offen = function(){ return p.maus || p.fest; };
+    p.start = function(){ clearTimeout(pause); if(aktiv && aktiv !== p) aktiv.ruhe(); aktiv = p; if(p.r > 24 && !p.offen() && !ruhig) p.blinzeln = true; else p.los(); takten(); };
+    p.ruhe = function(){ v.pause(); p.blinzeln = false; k.classList.remove('laeuft'); };
+    p.los = function(){ p.blinzeln = false; try{ v.currentTime = 0; }catch(e){} var w = v.play(); if(w) w.catch(function(e){ if(e.name === 'NotAllowedError') p.stumm = true; }); };
+    p.zeigen = function(){ k.setAttribute('aria-pressed', String(p.fest)); if(p.offen()) p.start(); else if(!laufen){ p.ruhe(); aktiv = null; } takten(); };
+    v.addEventListener('playing', function(){ k.classList.add('laeuft'); });
+    v.addEventListener('ended', function(){ clearTimeout(pause); if(!p.offen()) k.classList.remove('laeuft'); pause = setTimeout(function(){ if(p.offen()) p.start(); else { aktiv = null; weiter(p); } }, p.offen() ? 700 : 450); });
+    k.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse'){ p.maus = true; p.zeigen(); } });
+    k.addEventListener('pointerleave', function(e){ if(e.pointerType === 'mouse'){ p.maus = p.fest = false; p.zeigen(); } });
+    k.addEventListener('click', function(){ if(p.maus) return p.start(); p.fest = !p.fest; platten.forEach(function(q){ if(q !== p && q.fest){ q.fest = false; q.k.setAttribute('aria-pressed','false'); } }); p.zeigen(); });
+    new IntersectionObserver(function(e){ p.da = e[e.length-1].isIntersecting; if(!p.da){ p.fest = false; k.setAttribute('aria-pressed','false'); if(aktiv === p){ p.ruhe(); aktiv = null; weiter(p); } } takten(); }, {threshold:.45}).observe(k);
+    return p;
   }
-  function filmTakt(){ if(filmDran) return; filmDran = true; requestAnimationFrame(function(){ filmDran = false; filme.forEach(function(k){ k.takt(); }); }); }
-  addEventListener('scroll', filmTakt, {passive:true}); addEventListener('resize', filmTakt);
+  function weiter(nach){
+    if(!laufen || aktiv) return; var n = platten.length, i = nach ? platten.indexOf(nach) : -1, q;
+    for(var j=1; j<=n; j++){ q = platten[(i+j)%n]; if(q.da && q.weite > .15 && !q.stumm){ if(q === nach){ clearTimeout(pause); pause = setTimeout(function(){ if(!aktiv && q.da) q.start(); }, 1500); return; } return q.start(); } }
+  }
+  function takten(){ if(plattenDran || !platten.length) return; plattenDran = true; requestAnimationFrame(plattenBild); }
+  function plattenBild(){
+    plattenDran = false; var nochmal = false, H = innerHeight, W = wurzel.clientWidth;
+    var orte = platten.map(function(p){ return p.k.getBoundingClientRect(); });
+    platten.forEach(function(p,i){ var b = orte[i]; if(b.bottom < -80 || b.top > H+80) return;
+      var t = ruhig ? 1 : Math.max(0, Math.min(1, (H*1.02-(b.top+b.height/2))/(H*.46) - b.left/W*.42)), zug = Math.min(1, t/.5); p.weite = Math.max(0, (t-.3)/.7);
+      var ziel = p.offen() ? 73 : p.blinzeln ? 3 : 37*(1-Math.pow(1-p.weite,3)); p.r += (ziel-p.r)*(ruhig ? 1 : p.blinzeln ? .3 : .16); if(Math.abs(ziel-p.r) < .08) p.r = ziel; else nochmal = true;
+      if(p.blinzeln && p.r < 6) p.los();
+      p.k.style.setProperty('--r', p.r.toFixed(2)); p.k.style.setProperty('--zug', zug.toFixed(4)); });
+    if(nochmal) takten(); if(!aktiv && laufen) weiter();
+  }
+  function plattenStart(){
+    platten = [].map.call(document.querySelectorAll('[data-platte]'), Platte); if(!platten.length) return;
+    addEventListener('scroll', takten, {passive:true}); addEventListener('resize', takten); takten();
+    var s = document.querySelector('[data-filme]'); if(!s) return; s.hidden = false;
+    function stand(){ s.textContent = laufen ? 'Filme anhalten' : 'Filme abspielen'; }
+    s.addEventListener('click', function(){ laufen = !laufen; if(laufen) takten(); else { clearTimeout(pause); if(aktiv){ aktiv.ruhe(); aktiv = null; } takten(); } stand(); }); stand();
+  }
 
+  /*/PJS*/
   function alles(){ lager = {}; waende.forEach(function(w){ w.neu(false); }); steine.forEach(function(s){ s.male(); }); }
   new MutationObserver(alles).observe(wurzel, {attributes:true, attributeFilter:['data-thema']});
 
@@ -162,7 +185,7 @@ window.Druck = (function(){
     g.fillStyle = s.getPropertyValue('--tinte'); g.textBaseline = 'alphabetic'; var gr = 190; do{ gr -= 4; g.font = gr+'px "Special Gothic Expanded One"'; }while(g.measureText(name).width > W-2*r && gr > 40);
     g.fillText(name, r-gr*.04, 1735); g.font = '600 38px "Familjen Grotesk"'; g.fillText('Gesetzt aus einem Strich und einem Punkt.', r, 1890); g.textAlign = 'right'; g.fillText('querstrich', W-r, 1890); return c;
   }
-  function start(){ suchen(); filme = [].slice.call(document.querySelectorAll('[data-film]')); filme.forEach(Film); zeichen().catch(function(){}); lade(basis+'korn.webp').then(masken, function(){}); }
+  function start(){ suchen(); plattenStart(); zeichen().catch(function(){}); lade(basis+'korn.webp').then(masken, function(){}); }
   /* Browser verweigern Masken aus fremder Herkunft, auch beim Öffnen per Doppelklick
      (file://). Der maskierte Text wäre dann unsichtbar. Deshalb erst prüfen. */
   function masken(bild){

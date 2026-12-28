@@ -11,7 +11,7 @@ mit PHP legen, fertig.
 
 ```
 index.html          Startseite (Stil und Skript inline)
-arbeiten.html       Sechs Arbeiten mit kurzem Film und der Idee dahinter
+arbeiten.html       Neun Arbeiten in derselben Reihe, mit je zwei bis vier Sätzen
 website-check.html  Selbst-Check für Besucher, acht Prüfungen
 404.html            Seite für falsche Adressen
 datenschutz.html    Datenschutzerklärung
@@ -23,7 +23,7 @@ robots.txt          sitemap.xml
 assets/
   druck.js          Setzkasten: Wände, Steine, Plakat, Filme der Arbeiten
   hand/             strich.webp, punkt.webp, korn.webp: die handgemachten Zeichen
-  bild/             je Projekt die fertige Seite und ihr Zweifarbdruck (-druck.webp)
+  bild/             je Arbeit ein Standbild und sein Druck in Petrol (-druck.webp)
   recht.css         Stil aller Unterseiten
   fonts/            zwei Schriften mit Lizenztexten, 44 KB
   consent.js        Einwilligung, Consent Mode, Werkzeug-Lader
@@ -103,7 +103,7 @@ alles, was man liest und bedient.
 |---|---|
 | Einstieg | Firmenname eintippen: Die Wand setzt sich neu und lässt sich als Plakat speichern. Der Name steht danach auch im Feld „Betrieb". |
 | Wände | Die Maus druckt Steine neu. Am Telefon übernimmt das Scrollen, der zweite Druckgang verschiebt sich dabei leicht. |
-| Arbeiten | Beim Scrollen gibt der Zweifarbdruck den laufenden Film frei. Am Rechner holt eine Lupe den Druck zurück. |
+| Arbeiten | Der rote Strich läuft beim Scrollen durch die Reihe. Wo er ankommt, öffnet sich der Punkt und zeigt den Film. Maus, Tippen oder Eingabetaste öffnen die ganze Platte. |
 | Ablauf | Drei Druckgänge: erste Farbe, zweite Farbe, fertiger Abzug. |
 | Fragen, Rechner, Selbst-Check | Jede Auswahl druckt einen Stein. |
 
@@ -124,23 +124,22 @@ Mehr ist nicht nötig. Wände, Balken im Titel, Schalter und Plakat ziehen mit.
 **Porträt.** In `index.html` steht im Abschnitt „Ich höre hin." die Wand „Vasco Rieker". Der
 Kommentar darüber enthält die Zeile, mit der dort ein Foto erscheint.
 
-**Filme der Arbeiten.** Jede Arbeit besteht aus drei Dateien mit gleichem Seitenverhältnis:
-
-```
-assets/clip/<name>.mp4          H.264 ohne Ton, 4 bis 8 Sekunden, möglichst unter 500 KB
-assets/bild/<name>.webp         Standbild, solange der Film noch nicht geladen ist
-assets/bild/<name>-druck.webp   dasselbe Standbild als Zweifarbdruck
-```
-
-Die Filme sind Aufnahmen der echten Seiten und Programme. Geladen wird ein Film erst, wenn er
-ins Bild kommt. Ein Klick hält ihn an. Bei reduzierter Bewegung oder im Datensparmodus bleibt
-das Standbild stehen, bis jemand auf Abspielen tippt. 60 Bilder pro Sekunde, weil Chrome sonst
-das Scrollen an die Bildrate des Films anpasst. Ein Clip aus einer Bildschirmaufnahme:
+**Eine Arbeit ergänzen.** Alle Arbeiten folgen derselben Regel: ein Quadrat, ein Druck in Petrol,
+ein roter Strich auf halber Höhe, in der Mitte der Punkt mit dem echten Projekt. Deshalb gehört die
+wichtigste Bewegung einer Aufnahme in die Bildmitte. Drei bis fünf Sekunden reichen.
 
 ```bash
-ffmpeg -i aufnahme.mov -t 6 -vf "fps=60,scale=1120:-2" -an -c:v libx264 -crf 26 \
-  -preset slow -pix_fmt yuv420p -movflags +faststart assets/clip/name.mp4
+pip install numpy scipy pillow     # einmalig, dazu ffmpeg
+python3 werkzeug/platte.py aufnahme.mp4 name 2.5
 ```
+
+Die Zahl ist die Sekunde, aus der Standbild und Druck entstehen. Danach in `arbeiten.html` einen
+`<article class="platte">` kopieren, Dateinamen und Text ändern. Die Überschrift nennt immer, was der
+Punkt in diesem Projekt macht: „Der Punkt hakt ab.“
+
+Geladen wird ein Film erst, wenn er ins Bild kommt. Es läuft immer nur einer, danach ist der
+nächste dran. „Filme anhalten“ stoppt die Reihe. Bei reduzierter Bewegung oder im Datensparmodus
+läuft ein Film erst, wenn jemand die Platte öffnet.
 
 Vor der Veröffentlichung jedes Bild auf Namen, Adressen und Kundendaten prüfen.
 
@@ -159,7 +158,7 @@ individuell), `Person` und `WebSite`. Das schließt die Lücke zwischen Anspruch
 ## Bedienbarkeit
 
 - Sprungmarke zum Inhalt, sichtbarer Fokusrahmen auf allem Bedienbaren
-- Filme per Tastatur anhalten, Akkordeons, Fragen und Filter mit `aria-expanded` / `aria-pressed`,
+- Platten per Tastatur öffnen, Filme anhalten, Akkordeons, Fragen und Filter mit `aria-expanded` / `aria-pressed`,
   vollständig per Tastatur bedienbar
 - FAQ als echtes `<dialog>` — Escape schließt, Fokus wandert hinein
 - Dekoration durchgehend `aria-hidden`

@@ -283,41 +283,43 @@ h3{font-size:clamp(1.3rem,2vw,1.85rem);line-height:1.08;letter-spacing:-.025em}
 .bereich{position:relative;padding-block:var(--luft)}
 .kopfzeile{display:grid;gap:1rem;margin-bottom:clamp(2.5rem,7vh,4.5rem)}
 .kopfzeile p{max-width:44ch}
-/* Lauf: Zweifarbdruck vorn, dahinter der Film. Beim Scrollen gibt die Kante ihn frei. */
-.lauf{--auf:1;--lr:0px;position:relative;display:block;width:100%;padding:0;border:0;border-radius:0;overflow:hidden;background:#f7f7f4;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.lauf video,.lauf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.lauf video+img{clip-path:inset(0 0 0 calc(var(--auf)*100%))}
-.lauf.lupe video+img{clip-path:circle(var(--lr) at var(--lx) var(--ly))}
-.lauf::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--auf)*(100% + 8px) - 6px);width:4px;background:var(--gelb)}
-.lauf::before{content:"";position:absolute;z-index:1;right:12px;bottom:12px;width:40px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%2300201c'/%3E%3Cpath d='M15 14h5v16h-5zM24 14h5v16h-5z' fill='%23fff'/%3E%3C/svg%3E");transition:opacity .2s}
-.lauf.steht::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%2300201c'/%3E%3Cpath d='M17 13l14 9-14 9z' fill='%23fff'/%3E%3C/svg%3E")}
-.lauf{outline:1px solid color-mix(in srgb,var(--tinte) 16%,transparent)}
-.lauf:focus-visible{outline:4px solid var(--rot);outline-offset:4px}
-@media(hover:hover){.lauf:not(.steht,:hover,:focus-visible)::before{opacity:0}}
-.schau{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3.2rem,8vh,6rem) clamp(1.2rem,2.6vw,2.4rem);align-items:start}
-.stueck{grid-column:1/-1;display:grid;gap:1.1rem}
-.stueck:not(.stueck-planer,.stueck-tartot) .lauf{width:calc(100% + 2*var(--rand));margin-inline:calc(-1*var(--rand))}
-.stueck-tartot .lauf{width:78%}
-.stueck-txt{display:grid;gap:.4rem;justify-items:start}
-.stueck-txt h3{font-size:clamp(1.35rem,1.9vw,1.75rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:.2rem}
-.stueck-txt>p{max-width:40ch}
+/*PCSS*/
+/* Platten: Jede Arbeit ist ein Quadrat im selben Druck. Der rote Strich läuft durch alle,
+   der Punkt öffnet sich und zeigt das Projekt in Farbe und Bewegung. */
+.platten{--fuge:clamp(1rem,2.2vw,2.1rem);--seite:var(--rand);display:grid;gap:clamp(2.6rem,6vh,4.2rem) var(--fuge);list-style:none}
+.platte{display:grid;align-content:start}
+.platte-bild{--r:37;--zug:1;position:relative;display:block;width:100%;aspect-ratio:1;padding:0;border:0;border-radius:0;background:#f7f7f4;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.platte-bild img,.platte-bild video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.faden{position:absolute;z-index:1;top:50%;height:4.4%;translate:0 -50%;left:calc(-1*var(--seite));right:calc(-1*var(--seite));background:var(--rot);clip-path:inset(-20% calc((1 - var(--zug))*100%) -20% 0);
+  -webkit-mask:url(assets/hand/strich.webp) 0 40%/38% 100% no-repeat,url(assets/hand/strich.webp) 50% 60%/40% 94% no-repeat,url(assets/hand/strich.webp) 100% 46%/38% 100% no-repeat;mask:url(assets/hand/strich.webp) 0 40%/38% 100% no-repeat,url(assets/hand/strich.webp) 50% 60%/40% 94% no-repeat,url(assets/hand/strich.webp) 100% 46%/38% 100% no-repeat}
+.rund{position:absolute;z-index:2;inset:0;overflow:hidden}
+.rund i{position:absolute;inset:0;background:var(--rot);-webkit-mask:url(assets/hand/punkt.webp) 50%/contain no-repeat;mask:url(assets/hand/punkt.webp) 50%/contain no-repeat;scale:calc(max(4.6,var(--r) + 1.7)*.02*min(1,var(--zug)*3))}
+.fenster{position:absolute;inset:0;clip-path:circle(calc(var(--r)*1%) at 50% 50%)}
+.fenster video{opacity:0;transition:opacity .35s}.laeuft .fenster video{opacity:1;transition-duration:.05s}
+.platte-bild:focus-visible{outline:4px solid var(--rot);outline-offset:6px}
+.platte :is(h2,h3){margin:1.05rem 0 .35rem;font-size:clamp(1.3rem,1.72vw,1.7rem);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+.platte :is(h2,h3) span{display:block;margin-top:.55rem;font:700 1.125rem/1.3 var(--text);letter-spacing:0}
+.platte .klein{margin:0}
+@media(min-width:40rem){
+  .platten{--seite:calc(var(--fuge)/2 + 1px);grid-template-columns:repeat(2,minmax(0,1fr))}
+  .platte:nth-child(2n+1) .faden{left:calc(-1*var(--rand))}.platte:nth-child(2n) .faden{right:calc(-1*var(--rand))}
+}
+@media(min-width:60rem){
+  .platten{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .platte:nth-child(n) .faden{left:calc(-1*var(--seite));right:calc(-1*var(--seite))}
+  .platte:nth-child(3n+1) .faden{left:calc(-1*var(--rand))}.platte:nth-child(3n) .faden{right:calc(-1*var(--rand))}
+}
+.ohne-masken :is(.faden,.rund i){-webkit-mask:none;mask:none}.ohne-masken .rund i{border-radius:50%}
+.platten-kopf{margin-bottom:clamp(2rem,5vh,3.4rem)}
+@media(min-width:60rem){.platten-kopf{grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:clamp(1rem,2.2vw,2.1rem);align-items:end}.platten-kopf .vor{grid-column:1/3}}
+.weiter{display:flex;flex-wrap:wrap;gap:.8rem 2.4rem}
+.weiter button{border-top:0;border-left:0;border-right:0;background:none;font:inherit;font-weight:700;color:inherit;cursor:pointer}
+/*/PCSS*/
 .falten summary{display:flex;align-items:baseline;gap:.6em;cursor:pointer;list-style:none;font-weight:700}
 .falten summary::-webkit-details-marker{display:none}
 .falten summary::before{content:"";flex:none;width:.62em;height:.62em;background:var(--rot);-webkit-mask:url(assets/hand/punkt.webp) 50%/contain no-repeat;mask:url(assets/hand/punkt.webp) 50%/contain no-repeat;transition:scale .25s}
 .falten[open]>summary::before{scale:1.6}
 .falten summary:hover{color:var(--petrol-text)}
-.stueck-sonne .lauf{max-height:86vh}
-@media(min-width:44rem){
-  .stueck.stueck-gashini .lauf,.stueck.stueck-prisma .lauf{width:calc(100% + var(--rand));margin-inline:0 calc(-1*var(--rand))}
-  .stueck-planer{grid-column:1/6}
-  .stueck-gashini{grid-column:6/-1;margin-top:clamp(3rem,9vw,8rem)}
-  .stueck-tartot{grid-column:1/5}.stueck-tartot .lauf{width:100%}
-  .stueck-prisma{grid-column:5/-1;align-self:center}
-}
-@media(min-width:60rem){
-  .stueck-maria{grid-template-columns:minmax(0,1fr) minmax(0,2.9fr);column-gap:clamp(1.8rem,3.4vw,3.4rem);align-items:end}
-  .stueck.stueck-maria .lauf{order:2;width:calc(100% + var(--rand));margin-inline:0 calc(-1*var(--rand))}
-}
 .weiter{margin-top:clamp(3.5rem,9vh,6rem)}
 
 /* ── Person und Fragen ── */
@@ -540,94 +542,77 @@ h3{font-size:clamp(1.3rem,2vw,1.85rem);line-height:1.08;letter-spacing:-.025em}
   <!-- ═══════════ ARBEITEN ═══════════ -->
   <section class="bereich" id="arbeiten" aria-labelledby="arbeitenTitel">
     <div class="w">
-      <div class="kopfzeile">
+      <div class="kopfzeile platten-kopf">
         <p class="vor">Arbeiten</p>
-        <h2 id="arbeitenTitel">Das habe ich gebaut.</h2>
+        <h2 id="arbeitenTitel">Sechsmal auf<br>den Punkt.</h2>
+        <p>Ein Strich zieht sich durch alle Arbeiten. Was der Punkt macht, entscheidet das Projekt.</p>
       </div>
 
-      <div class="schau">
-      <article class="stueck stueck-maria">
-        <button type="button" class="lauf" data-film style="aspect-ratio:1136/710">
-          <img src="assets/bild/maria.webp" width="1136" height="710" loading="lazy" decoding="async" alt="">
-          <video src="assets/clip/maria.mp4" width="1136" height="710" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-          <img src="assets/bild/maria-druck.webp" width="1136" height="710" loading="lazy" decoding="async" alt="">
-          <span class="nur-sr"><span>Film</span> Coaching with Maria: Aussagen werden angetippt, daneben erscheint jeweils die Antwort.</span>
-        </button>
-        <div class="stueck-txt">
-          <h3>Coaching with Maria</h3>
-          <p>Antippen, was auf einen zutrifft. Daneben steht, woran Maria mit Ihnen arbeiten würde.</p>
+      <!--PLATTEN-->
+      <div class="platten">
+        <article class="platte">
+          <button type="button" class="platte-bild" data-platte aria-pressed="false">
+            <img src="assets/bild/maria-druck.webp" width="880" height="880" loading="lazy" decoding="async" alt="">
+            <span class="faden" aria-hidden="true"></span>
+            <span class="rund" aria-hidden="true"><i></i><span class="fenster"><img src="assets/bild/maria.webp" width="880" height="880" loading="lazy" decoding="async" alt=""><video src="assets/clip/maria.mp4" width="880" height="880" muted playsinline preload="none" tabindex="-1"></video></span></span>
+            <span class="nur-sr">Coaching with Maria groß zeigen. Zwei Aussagen werden angetippt, darunter klappt jeweils die Antwort auf.</span>
+          </button>
+          <h3>Der Punkt hakt ab. <span>Coaching with Maria</span></h3>
           <p class="klein">Coaching-Website</p>
-          <a class="tlink" href="https://www.coaching-withmaria.com/" target="_blank" rel="noopener noreferrer">Seite öffnen <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="stueck stueck-planer">
-        <button type="button" class="lauf" data-film style="aspect-ratio:960/960">
-          <img src="assets/bild/planer.webp" width="960" height="960" loading="lazy" decoding="async" alt="">
-          <video src="assets/clip/planer.mp4" width="960" height="960" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-          <img src="assets/bild/planer-druck.webp" width="960" height="960" loading="lazy" decoding="async" alt="">
-          <span class="nur-sr"><span>Film</span> WIR. Wochenplaner: Der Baustein „Date Night“ wird in die Wochenansicht gezogen.</span>
-        </button>
-        <div class="stueck-txt">
-          <h3>WIR. Wochenplaner</h3>
-          <p>Ein Familienplaner für das Tablet im Bilderrahmen. Termine zieht man mit dem Finger in die Woche.</p>
-          <p class="klein">Eigenes Projekt</p>
-        </div>
-      </article>
-      <article class="stueck stueck-gashini">
-        <button type="button" class="lauf" data-film style="aspect-ratio:1120/700">
-          <img src="assets/bild/gashini.webp" width="1120" height="700" loading="lazy" decoding="async" alt="">
-          <video src="assets/clip/gashini.mp4" width="1120" height="700" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-          <img src="assets/bild/gashini-druck.webp" width="1120" height="700" loading="lazy" decoding="async" alt="">
-          <span class="nur-sr"><span>Film</span> Gashini: Eine Trockenbauwand baut sich in vier Schichten auf.</span>
-        </button>
-        <div class="stueck-txt">
-          <h3>Gashini</h3>
-          <p>Beim Scrollen entsteht eine Trockenbauwand, vom Ständer bis zur glatten Fläche.</p>
+        </article>
+        <article class="platte">
+          <button type="button" class="platte-bild" data-platte aria-pressed="false">
+            <img src="assets/bild/wir-druck.webp" width="880" height="880" loading="lazy" decoding="async" alt="">
+            <span class="faden" aria-hidden="true"></span>
+            <span class="rund" aria-hidden="true"><i></i><span class="fenster"><img src="assets/bild/wir.webp" width="880" height="880" loading="lazy" decoding="async" alt=""><video src="assets/clip/wir.mp4" width="880" height="880" muted playsinline preload="none" tabindex="-1"></video></span></span>
+            <span class="nur-sr">WIR. Wochenplaner groß zeigen. Der Baustein „Date Night“ wird in den Freitagabend gezogen.</span>
+          </button>
+          <h3>Der Punkt plant den Freitag. <span>WIR. Wochenplaner</span></h3>
+          <p class="klein">Familienplaner fürs Tablet, eigenes Projekt</p>
+        </article>
+        <article class="platte">
+          <button type="button" class="platte-bild" data-platte aria-pressed="false">
+            <img src="assets/bild/gashini-druck.webp" width="880" height="880" loading="lazy" decoding="async" alt="">
+            <span class="faden" aria-hidden="true"></span>
+            <span class="rund" aria-hidden="true"><i></i><span class="fenster"><img src="assets/bild/gashini.webp" width="880" height="880" loading="lazy" decoding="async" alt=""><video src="assets/clip/gashini.mp4" width="880" height="880" muted playsinline preload="none" tabindex="-1"></video></span></span>
+            <span class="nur-sr">Gashini groß zeigen. Eine Trockenbauwand baut sich vom Ständer bis zur glatten Fläche auf.</span>
+          </button>
+          <h3>Der Punkt steckt dahinter. <span>Gashini</span></h3>
           <p class="klein">Firmenauftritt, in Arbeit</p>
-        </div>
-      </article>
-      <article class="stueck stueck-sonne">
-        <button type="button" class="lauf" data-film style="aspect-ratio:1280/800">
-          <img src="assets/bild/sonne.webp" width="1280" height="800" loading="lazy" decoding="async" alt="">
-          <video src="assets/clip/sonne.mp4" width="1280" height="800" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-          <img src="assets/bild/sonne-druck.webp" width="1280" height="800" loading="lazy" decoding="async" alt="">
-          <span class="nur-sr"><span>Film</span> 33ter Sonnenstrahl: Eine gelbe Sonne steigt hinter dem Schriftzug auf.</span>
-        </button>
-        <div class="stueck-txt">
-          <h3>33ter Sonnenstrahl</h3>
-          <p>Beim Scrollen geht die Sonne auf.</p>
-          <p class="klein">Private Einladung</p>
-        </div>
-      </article>
-      <article class="stueck stueck-tartot">
-        <button type="button" class="lauf" data-film style="aspect-ratio:540/960">
-          <img src="assets/bild/tartot.webp" width="540" height="960" loading="lazy" decoding="async" alt="">
-          <video src="assets/clip/tartot.mp4" width="540" height="960" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-          <img src="assets/bild/tartot-druck.webp" width="540" height="960" loading="lazy" decoding="async" alt="">
-          <span class="nur-sr"><span>Film</span> Tartot: Drei Karten werden gespielt, der Gegner schlägt zurück.</span>
-        </button>
-        <div class="stueck-txt">
-          <h3>Tartot</h3>
-          <p>Ein Kartenspiel fürs Handy. Der Turm schlägt zurück.</p>
-          <p class="klein">Eigenes Spiel, in Entwicklung</p>
-        </div>
-      </article>
-      <article class="stueck stueck-prisma">
-        <button type="button" class="lauf" data-film style="aspect-ratio:1010/630">
-          <img src="assets/bild/prisma.webp" width="1010" height="630" loading="lazy" decoding="async" alt="">
-          <video src="assets/clip/prisma.mp4" width="1010" height="630" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-          <img src="assets/bild/prisma-druck.webp" width="1010" height="630" loading="lazy" decoding="async" alt="">
-          <span class="nur-sr"><span>Film</span> Prisma: Dieselbe Seite wechselt mehrmals ihre Gestaltung.</span>
-        </button>
-        <div class="stueck-txt">
-          <h3>Prisma</h3>
-          <p>Ein Inhalt, zwölf Gestaltungen. Welche passt zu Ihnen?</p>
-          <p class="klein">Eigene Studie</p>
-        </div>
-      </article>
+        </article>
+        <article class="platte">
+          <button type="button" class="platte-bild" data-platte aria-pressed="false">
+            <img src="assets/bild/sonne-druck.webp" width="880" height="880" loading="lazy" decoding="async" alt="">
+            <span class="faden" aria-hidden="true"></span>
+            <span class="rund" aria-hidden="true"><i></i><span class="fenster"><img src="assets/bild/sonne.webp" width="880" height="880" loading="lazy" decoding="async" alt=""><video src="assets/clip/sonne.mp4" width="880" height="880" muted playsinline preload="none" tabindex="-1"></video></span></span>
+            <span class="nur-sr">33ter Sonnenstrahl groß zeigen. Eine gelbe Sonne steigt über einem dunklen Weinberg auf.</span>
+          </button>
+          <h3>Der Punkt geht auf. <span>33ter Sonnenstrahl</span></h3>
+          <p class="klein">Einladung zum Geburtstag, privat</p>
+        </article>
+        <article class="platte">
+          <button type="button" class="platte-bild" data-platte aria-pressed="false">
+            <img src="assets/bild/tartot-druck.webp" width="880" height="880" loading="lazy" decoding="async" alt="">
+            <span class="faden" aria-hidden="true"></span>
+            <span class="rund" aria-hidden="true"><i></i><span class="fenster"><img src="assets/bild/tartot.webp" width="880" height="880" loading="lazy" decoding="async" alt=""><video src="assets/clip/tartot.mp4" width="880" height="880" muted playsinline preload="none" tabindex="-1"></video></span></span>
+            <span class="nur-sr">Tartot groß zeigen. Drei Karten treffen den Turm, dann greift der Turm an.</span>
+          </button>
+          <h3>Der Punkt schlägt zurück. <span>Tartot</span></h3>
+          <p class="klein">Kartenspiel fürs Handy, in Entwicklung</p>
+        </article>
+        <article class="platte">
+          <button type="button" class="platte-bild" data-platte aria-pressed="false">
+            <img src="assets/bild/prisma-druck.webp" width="880" height="880" loading="lazy" decoding="async" alt="">
+            <span class="faden" aria-hidden="true"></span>
+            <span class="rund" aria-hidden="true"><i></i><span class="fenster"><img src="assets/bild/prisma.webp" width="880" height="880" loading="lazy" decoding="async" alt=""><video src="assets/clip/prisma.mp4" width="880" height="880" muted playsinline preload="none" tabindex="-1"></video></span></span>
+            <span class="nur-sr">Prisma groß zeigen. Ein Regler fährt über eine Seite und wechselt dabei die Gestaltung.</span>
+          </button>
+          <h3>Der Punkt wechselt den Stil. <span>Prisma</span></h3>
+          <p class="klein">Eine Seite in zwölf Stilen, eigene Studie</p>
+        </article>
       </div>
-
-      <p class="weiter"><a class="tlink" href="arbeiten.html">Was ich mir dabei gedacht habe</a></p>
+      <p class="weiter"><a class="tlink" href="arbeiten.html">Alle neun Arbeiten ansehen</a><button type="button" class="tlink" data-filme hidden>Filme anhalten</button></p>
+      <!--/PLATTEN-->
     </div>
   </section>
 

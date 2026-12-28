@@ -99,14 +99,20 @@ main li::marker{color:var(--rot)}
 .knopf:hover{background:var(--petrol);color:#fff}
 [data-thema="dunkel"] .knopf:hover{background:var(--gelb);color:#00201c}
 
-/* ── Druck: Wand und Abzug wie auf der Startseite ─────────────── */
+/* ── Druck: Wand und Lauf wie auf der Startseite ─────────────── */
 .wand{position:relative}
 .wand canvas{position:absolute;inset:0}
-.abzug{--auf:.12;position:relative;overflow:hidden;aspect-ratio:1400/962;background:#f7f7f4;margin-inline:calc(-1*var(--rand));touch-action:pan-y}
-.abzug img{position:absolute;inset:0;object-fit:cover}
-.abzug img+img{clip-path:inset(0 0 0 calc(var(--auf)*100%))}
-.abzug::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--auf)*(100% + 8px) - 6px);width:4px;background:var(--gelb)}
-.abzug.sanft img+img{transition:clip-path .5s cubic-bezier(.2,.8,.2,1)}.abzug.sanft::after{transition:left .5s cubic-bezier(.2,.8,.2,1)}
+/* Lauf: Zweifarbdruck vorn, dahinter der Film. Beim Scrollen gibt die Kante ihn frei. */
+.lauf{--auf:1;--lr:0px;position:relative;display:block;width:100%;padding:0;border:0;border-radius:0;overflow:hidden;background:#f7f7f4;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lauf video,.lauf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lauf video+img{clip-path:inset(0 0 0 calc(var(--auf)*100%))}
+.lauf.lupe video+img{clip-path:circle(var(--lr) at var(--lx) var(--ly))}
+.lauf::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--auf)*(100% + 8px) - 6px);width:4px;background:var(--gelb)}
+.lauf::before{content:"";position:absolute;z-index:1;right:12px;bottom:12px;width:40px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%2300201c'/%3E%3Cpath d='M15 14h5v16h-5zM24 14h5v16h-5z' fill='%23fff'/%3E%3C/svg%3E");transition:opacity .2s}
+.lauf.steht::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%2300201c'/%3E%3Cpath d='M17 13l14 9-14 9z' fill='%23fff'/%3E%3C/svg%3E")}
+.lauf{outline:1px solid color-mix(in srgb,var(--tinte) 16%,transparent)}
+.lauf:focus-visible{outline:4px solid var(--rot);outline-offset:4px}
+@media(hover:hover){.lauf:not(.steht,:hover,:focus-visible)::before{opacity:0}}
 
 /* ── Fuß ──────────────────────────────────────────────────────── */
 .fuss{padding:0 0 2.2rem;font-size:1rem}

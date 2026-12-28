@@ -11,7 +11,7 @@ mit PHP legen, fertig.
 
 ```
 index.html          Startseite (Stil und Skript inline)
-arbeiten.html       Drei Projekte, drei Gestaltungsentscheidungen
+arbeiten.html       Sechs Arbeiten mit kurzem Film und der Idee dahinter
 website-check.html  Selbst-Check für Besucher, acht Prüfungen
 404.html            Seite für falsche Adressen
 datenschutz.html    Datenschutzerklärung
@@ -21,7 +21,7 @@ robots.txt          sitemap.xml
 .nojekyll           schaltet Jekyll auf GitHub Pages ab
 .github/workflows/  Pages-Veröffentlichung
 assets/
-  druck.js          Setzkasten: Wände, Steine, Plakat, Kante zwischen Druck und Website
+  druck.js          Setzkasten: Wände, Steine, Plakat, Filme der Arbeiten
   hand/             strich.webp, punkt.webp, korn.webp: die handgemachten Zeichen
   bild/             je Projekt die fertige Seite und ihr Zweifarbdruck (-druck.webp)
   recht.css         Stil aller Unterseiten
@@ -103,7 +103,7 @@ alles, was man liest und bedient.
 |---|---|
 | Einstieg | Firmenname eintippen: Die Wand setzt sich neu und lässt sich als Plakat speichern. Der Name steht danach auch im Feld „Betrieb". |
 | Wände | Die Maus druckt Steine neu. Am Telefon übernimmt das Scrollen, der zweite Druckgang verschiebt sich dabei leicht. |
-| Projekte | Beim Scrollen wird der Zweifarbdruck zur fertigen Website. Am Rechner folgt die Kante der Maus. |
+| Arbeiten | Beim Scrollen gibt der Zweifarbdruck den laufenden Film frei. Am Rechner holt eine Lupe den Druck zurück. |
 | Ablauf | Drei Druckgänge: erste Farbe, zweite Farbe, fertiger Abzug. |
 | Fragen, Rechner, Selbst-Check | Jede Auswahl druckt einen Stein. |
 
@@ -124,8 +124,25 @@ Mehr ist nicht nötig. Wände, Balken im Titel, Schalter und Plakat ziehen mit.
 **Porträt.** In `index.html` steht im Abschnitt „Ich höre hin." die Wand „Vasco Rieker". Der
 Kommentar darüber enthält die Zeile, mit der dort ein Foto erscheint.
 
-**Projektbilder.** Die Bilder in `assets/bild/` sind nachgezeichnet. Echte Bildschirmfotos
-haben 1400 × 962 Pixel und brauchen eine zweite Fassung als Zweifarbdruck (`-druck.webp`).
+**Filme der Arbeiten.** Jede Arbeit besteht aus drei Dateien mit gleichem Seitenverhältnis:
+
+```
+assets/clip/<name>.mp4          H.264 ohne Ton, 4 bis 8 Sekunden, möglichst unter 500 KB
+assets/bild/<name>.webp         Standbild, solange der Film noch nicht geladen ist
+assets/bild/<name>-druck.webp   dasselbe Standbild als Zweifarbdruck
+```
+
+Die Filme sind Aufnahmen der echten Seiten und Programme. Geladen wird ein Film erst, wenn er
+ins Bild kommt. Ein Klick hält ihn an. Bei reduzierter Bewegung oder im Datensparmodus bleibt
+das Standbild stehen, bis jemand auf Abspielen tippt. 60 Bilder pro Sekunde, weil Chrome sonst
+das Scrollen an die Bildrate des Films anpasst. Ein Clip aus einer Bildschirmaufnahme:
+
+```bash
+ffmpeg -i aufnahme.mov -t 6 -vf "fps=60,scale=1120:-2" -an -c:v libx264 -crf 26 \
+  -preset slow -pix_fmt yuv420p -movflags +faststart assets/clip/name.mp4
+```
+
+Vor der Veröffentlichung jedes Bild auf Namen, Adressen und Kundendaten prüfen.
 
 **Nicht mehr verwendet:** `assets/film/` und `.github/workflows/filme.yml`. Die Materialfilme
 passen nicht zu einer Seite aus eigenen Zeichen.
@@ -142,7 +159,7 @@ individuell), `Person` und `WebSite`. Das schließt die Lücke zwischen Anspruch
 ## Bedienbarkeit
 
 - Sprungmarke zum Inhalt, sichtbarer Fokusrahmen auf allem Bedienbaren
-- Fallakten, Akkordeons, Fragen und Filter mit `aria-expanded` / `aria-pressed`,
+- Filme per Tastatur anhalten, Akkordeons, Fragen und Filter mit `aria-expanded` / `aria-pressed`,
   vollständig per Tastatur bedienbar
 - FAQ als echtes `<dialog>` — Escape schließt, Fokus wandert hinein
 - Dekoration durchgehend `aria-hidden`
@@ -539,7 +556,8 @@ auch sehen soll. Gegen die große Mehrheit, die nur den Quelltext durchsucht, wi
    offen sind noch Telefonnummer, Umsatzsteuer-Angabe beziehungsweise Kleinunternehmer-Hinweis,
    Hoster mit Anschrift und Serverstandort, die Löschfristen (Server-Protokolle, Anfragen),
    das Stand-Datum, `[Vorname]` und das Porträtfoto.
-6. **Projektbilder ersetzen.** Die Bilder in `assets/bild/` sind nachgezeichnet.
+6. **Einverständnis einholen.** Wer eine Arbeit beauftragt hat oder darin vorkommt, stimmt der
+   Darstellung zu, bevor sie öffentlich gezeigt wird.
 7. Die Ergebniszeilen der Projekte beschreiben, **was gebaut wurde** — keine erfundenen
    Kennzahlen. Sobald echte Zahlen vorliegen, gehören sie an diese Stelle.
 8. **Preise prüfen.** Baukasten, Pakete und die 9.500-€-Schwelle sind aufeinander

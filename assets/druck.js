@@ -4,24 +4,17 @@
 
    <canvas data-wand="Firmenname">            Wand aus Steinen, setzt sich aus dem Namen
    <canvas data-stein="A">                    ein einzelner Stein
-   data-palette="maria"                       Farben eines Projekts statt der Hausfarben
    data-feld="7"                              Spalten der Wand auf breiten Flächen
    data-gang="a"                              nur der erste (a) oder zweite (b) Druckgang
-   <div data-abzug><img fertig><img druck>    Kante zwischen Druck und fertiger Seite
+   <button data-film><video><img druck>       kurzer Clip hinter seinem Zweifarbdruck
    data-blind                                 blass vorgeprägt, bis stempeln() ihn druckt  */
 window.Druck = (function(){
   'use strict';
   var wurzel = document.documentElement, ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var basis = (document.currentScript && document.currentScript.src || '').replace(/druck\.js.*$/, '') + 'hand/';
   var strich, punkt, waende = [], steine = [], lager = {}, bereit = false;
-  var PROJEKT = { maria:['#e4503c','#f4a63a','#1c2440'], sharemics:['#d9825f','#8fb9d6','#f2b98a'], sonnenstrahl:['#bcc23a','#23241c','#8e9122'] };
-
-  /* Tiefe Projektfarben verschwinden auf dunklem Grund, dort hellere Partner */
-  var HELLER = { '#1c2440':'#5a6fc4', '#23241c':'#e6e7c4' };
-
   function dunkel(){ return wurzel.dataset.thema === 'dunkel'; }
-  function farben(p){
-    if(p && PROJEKT[p]) return dunkel() ? PROJEKT[p].map(function(f){ return HELLER[f] || f; }) : PROJEKT[p];
+  function farben(){
     var s = getComputedStyle(wurzel), f = function(n){ return s.getPropertyValue(n).trim(); };
     return [f('--petrol'), f('--rot'), f('--gelb')];
   }
@@ -94,7 +87,7 @@ window.Druck = (function(){
       w.feld.forEach(function(k){ k.t = anlegen && !ruhig ? jetzt + (k.x+k.y)*46 : -1e4; }); w.los();
     };
     w.bild = function(jetzt){
-      var F = farben(c.dataset.palette), M = mischung(), offen = false; g.clearRect(0,0,c.width,c.height);
+      var F = farben(), M = mischung(), offen = false; g.clearRect(0,0,c.width,c.height);
       w.feld.forEach(function(k){ var t = jetzt-k.t; if(t<420) offen = true; drucken(g,k,k.x*w.px,k.y*w.px,w.px*k.g,F,t,w.vx*w.d,w.vy*w.d,M); });
       return offen;
     };
@@ -114,7 +107,7 @@ window.Druck = (function(){
   function Stein(c){
     var w = {c:c, t:-1e4, blind:'blind' in c.dataset}, g = c.getContext('2d');
     w.male = function(){ if(!bereit) return; var r = c.getBoundingClientRect(); if(r.width<2) return; var d = Math.min(2,devicePixelRatio||1), px = Math.round(r.width*d); if(c.width!==px){ c.width = c.height = px; }
-      var s = stein(c.dataset.stein), k = {form:s.form, dreh:s.dreh, paar:+(c.dataset.paar||0), nur:c.dataset.gang}, F = farben(c.dataset.palette), t = performance.now()-w.t; g.clearRect(0,0,px,px); if(!w.blind) drucken(g,k,0,0,px,F,t,px*.012,-px*.008,mischung()); c.style.opacity = ''; if(w.blind){ drucken(g,k,0,0,px,[F[0],F[0],F[0]],1e4,0,0,mischung()); c.style.opacity = .16; } if(t<420) requestAnimationFrame(w.male); };
+      var s = stein(c.dataset.stein), k = {form:s.form, dreh:s.dreh, paar:+(c.dataset.paar||0), nur:c.dataset.gang}, F = farben(), t = performance.now()-w.t; g.clearRect(0,0,px,px); if(!w.blind) drucken(g,k,0,0,px,F,t,px*.012,-px*.008,mischung()); c.style.opacity = ''; if(w.blind){ drucken(g,k,0,0,px,[F[0],F[0],F[0]],1e4,0,0,mischung()); c.style.opacity = .16; } if(t<420) requestAnimationFrame(w.male); };
     w.stempeln = function(){ w.blind = false; w.t = ruhig ? -1e4 : performance.now(); w.male(); };
     w.loesen = function(){ w.blind = true; w.t = -1e4; w.male(); };
     if('ResizeObserver' in window) new ResizeObserver(w.male).observe(c);
@@ -130,19 +123,26 @@ window.Druck = (function(){
   if(!ruhig && !ohneMaus) addEventListener('pointermove', function(e){ var t = titel(); if(!t || scrollY > innerHeight) return; t.style.setProperty('--mx', (e.clientX/innerWidth-.5).toFixed(3)); t.style.setProperty('--my', (e.clientY/innerHeight-.5).toFixed(3)); }, {passive:true});
   if(!ruhig) addEventListener('scroll', function(){ var t = titel(); if(t && scrollY < innerHeight*1.2) t.style.setProperty('--sy', Math.min(1, scrollY/innerHeight).toFixed(4)); }, {passive:true});
 
-  /* ── Abzug: Zweifarbdruck über der fertigen Seite. Beim Scrollen wandert die
-     Kante mit, am Rechner folgt sie der Maus. ── */
-  function Abzug(a){
-    var uhr, weichStellen = function(ms){ a.classList.add('sanft'); clearTimeout(uhr); uhr = setTimeout(function(){ a.classList.remove('sanft'); }, ms); };
-    a.takt = function(){ if(a.maus) return; var r = a.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
-      var v = (innerHeight*.86-(r.top+r.height/2))/(innerHeight*.46); a.style.setProperty('--auf', ruhig ? .5 : Math.max(0,Math.min(1,v)).toFixed(4)); };
-    a.addEventListener('pointermove', function(e){ if(e.pointerType !== 'mouse') return; var r = a.getBoundingClientRect(); if(!a.maus){ a.maus = true; weichStellen(260); } a.style.setProperty('--auf', Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)).toFixed(4)); });
-    a.addEventListener('pointerleave', function(){ if(!a.maus) return; a.maus = false; weichStellen(520); a.takt(); });
-    a.takt();
+  /* ── Film: Zweifarbdruck vor einem kurzen Clip. Beim Scrollen gibt die Kante den
+     Film frei, am Rechner holt eine Lupe den Druck zurück. Geladen und abgespielt
+     wird nur, was im Bild ist. Ein Klick hält an. ── */
+  var filme = [], filmDran = false, sparen = ruhig || !!(navigator.connection && navigator.connection.saveData);
+  function Film(k){
+    var v = k.querySelector('video'), wort = k.querySelector('.nur-sr span'), halt = sparen, da = false;
+    v.muted = true;
+    function stellen(){ k.classList.toggle('steht', halt); wort.textContent = halt ? 'Film abspielen:' : 'Film anhalten:';
+      if(da && !halt){ var p = v.play(); if(p) p.catch(function(e){ if(e.name === 'NotAllowedError'){ halt = true; stellen(); } }); } else v.pause(); }
+    k.takt = function(){ var r = k.getBoundingClientRect(); if(r.bottom < 0 || r.top > innerHeight) return;
+      k.auf = ruhig ? 1 : Math.max(0, Math.min(1, (innerHeight*.96 - r.top - Math.min(r.height, innerHeight)/2)/(innerHeight*.4))); k.style.setProperty('--auf', k.auf.toFixed(4)); };
+    k.addEventListener('click', function(){ halt = !halt; stellen(); });
+    k.addEventListener('pointermove', function(e){ if(e.pointerType !== 'mouse' || k.auf < 1) return k.classList.remove('lupe'); var r = k.getBoundingClientRect(); k.classList.add('lupe');
+      k.style.setProperty('--lx', (e.clientX-r.left)+'px'); k.style.setProperty('--ly', (e.clientY-r.top)+'px'); k.style.setProperty('--lr', Math.max(60, Math.min(120, r.width*.13))+'px'); });
+    k.addEventListener('pointerleave', function(){ k.classList.remove('lupe'); });
+    new IntersectionObserver(function(e){ da = e[e.length-1].isIntersecting; stellen(); }, {threshold:.2}).observe(k);
+    stellen(); k.takt();
   }
-  var abzuege = [], abzugDran = false;
-  function abzugTakt(){ if(abzugDran) return; abzugDran = true; requestAnimationFrame(function(){ abzugDran = false; abzuege.forEach(function(a){ a.takt(); }); }); }
-  addEventListener('scroll', abzugTakt, {passive:true}); addEventListener('resize', abzugTakt);
+  function filmTakt(){ if(filmDran) return; filmDran = true; requestAnimationFrame(function(){ filmDran = false; filme.forEach(function(k){ k.takt(); }); }); }
+  addEventListener('scroll', filmTakt, {passive:true}); addEventListener('resize', filmTakt);
 
   function alles(){ lager = {}; waende.forEach(function(w){ w.neu(false); }); steine.forEach(function(s){ s.male(); }); }
   new MutationObserver(alles).observe(wurzel, {attributes:true, attributeFilter:['data-thema']});
@@ -162,7 +162,7 @@ window.Druck = (function(){
     g.fillStyle = s.getPropertyValue('--tinte'); g.textBaseline = 'alphabetic'; var gr = 190; do{ gr -= 4; g.font = gr+'px "Special Gothic Expanded One"'; }while(g.measureText(name).width > W-2*r && gr > 40);
     g.fillText(name, r-gr*.04, 1735); g.font = '600 38px "Familjen Grotesk"'; g.fillText('Gesetzt aus einem Strich und einem Punkt.', r, 1890); g.textAlign = 'right'; g.fillText('querstrich', W-r, 1890); return c;
   }
-  function start(){ suchen(); abzuege = [].slice.call(document.querySelectorAll('[data-abzug]')); abzuege.forEach(Abzug); zeichen().catch(function(){}); lade(basis+'korn.webp').then(masken, function(){}); }
+  function start(){ suchen(); filme = [].slice.call(document.querySelectorAll('[data-film]')); filme.forEach(Film); zeichen().catch(function(){}); lade(basis+'korn.webp').then(masken, function(){}); }
   /* Browser verweigern Masken aus fremder Herkunft, auch beim Öffnen per Doppelklick
      (file://). Der maskierte Text wäre dann unsichtbar. Deshalb erst prüfen. */
   function masken(bild){

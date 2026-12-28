@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vasco Rieker – Mediengestalter in Stuttgart | QUERSTRICH.</title>
-<meta name="description" content="Vasco Rieker, Mediengestalter in Stuttgart. Webdesign und Markenauftritte für Betriebe. Drei Projekte ansehen, Preise vergleichen und ein Erstgespräch anfragen.">
+<meta name="description" content="Vasco Rieker, Mediengestalter in Stuttgart. Webdesign und Markenauftritte für Betriebe. Arbeiten in Bewegung ansehen, Preise vergleichen und ein Erstgespräch anfragen.">
 <!-- ────────────────────────────────────────────────────────────
      ADRESSE DER SEITE
      Aktuell: Vorschau auf GitHub Pages, bewusst auf "noindex" —
@@ -78,7 +78,7 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="querstrich">
 <meta property="og:title" content="Vasco Rieker – Mediengestalter in Stuttgart | QUERSTRICH.">
-<meta property="og:description" content="Vasco Rieker, Mediengestalter in Stuttgart. Webdesign und Markenauftritte für Betriebe. Drei Projekte ansehen, Preise vergleichen und ein Erstgespräch anfragen.">
+<meta property="og:description" content="Vasco Rieker, Mediengestalter in Stuttgart. Webdesign und Markenauftritte für Betriebe. Arbeiten in Bewegung ansehen, Preise vergleichen und ein Erstgespräch anfragen.">
 <meta property="og:url" content="https://vroind-ausm-all.github.io/Querstrich./">
 <meta property="og:image" content="https://vroind-ausm-all.github.io/Querstrich./assets/vorschau.png">
 <meta property="og:image:width" content="1200">
@@ -86,7 +86,7 @@
 <meta property="og:image:alt" content="Ihre Arbeit. Auf den Punkt. Mediengestalter in Stuttgart, querstrich.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vasco Rieker – Mediengestalter in Stuttgart | QUERSTRICH.">
-<meta name="twitter:description" content="Vasco Rieker, Mediengestalter in Stuttgart. Webdesign und Markenauftritte für Betriebe. Drei Projekte ansehen, Preise vergleichen und ein Erstgespräch anfragen.">
+<meta name="twitter:description" content="Vasco Rieker, Mediengestalter in Stuttgart. Webdesign und Markenauftritte für Betriebe. Arbeiten in Bewegung ansehen, Preise vergleichen und ein Erstgespräch anfragen.">
 <meta name="twitter:image" content="https://vroind-ausm-all.github.io/Querstrich./assets/vorschau.png">
 
 <script type="application/ld+json">
@@ -283,31 +283,40 @@ h3{font-size:clamp(1.3rem,2vw,1.85rem);line-height:1.08;letter-spacing:-.025em}
 .bereich{position:relative;padding-block:var(--luft)}
 .kopfzeile{display:grid;gap:1rem;margin-bottom:clamp(2.5rem,7vh,4.5rem)}
 .kopfzeile p{max-width:44ch}
-.fall{display:grid;gap:1.6rem}
-.fall+.fall{margin-top:clamp(4.5rem,13vh,8.5rem)}
-.abzug{--auf:.12;position:relative;overflow:hidden;aspect-ratio:1400/962;background:#f7f7f4;margin-inline:calc(-1*var(--rand));touch-action:pan-y}
-.abzug img{position:absolute;inset:0;object-fit:cover}
-.abzug img+img{clip-path:inset(0 0 0 calc(var(--auf)*100%))}
-.abzug::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--auf)*(100% + 8px) - 6px);width:4px;background:var(--gelb)}
-.abzug.sanft img+img{transition:clip-path .5s cubic-bezier(.2,.8,.2,1)}.abzug.sanft::after{transition:left .5s cubic-bezier(.2,.8,.2,1)}
-.fall-txt{display:flex;flex-direction:column;gap:1rem}
-.fall-txt h3{font-size:clamp(1.65rem,2.9vw,2.7rem);line-height:1.02;letter-spacing:-.035em}
-.fall-txt>p{max-width:38ch}
-.fall-band{position:relative;aspect-ratio:6/1;margin-bottom:.5rem}
-.fall-band canvas{position:absolute;inset:0}
-.fall-links{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;align-items:center}
+/* Lauf: Zweifarbdruck vorn, dahinter der Film. Beim Scrollen gibt die Kante ihn frei. */
+.lauf{--auf:1;--lr:0px;position:relative;display:block;width:100%;padding:0;border:0;border-radius:0;overflow:hidden;background:#f7f7f4;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lauf video,.lauf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lauf video+img{clip-path:inset(0 0 0 calc(var(--auf)*100%))}
+.lauf.lupe video+img{clip-path:circle(var(--lr) at var(--lx) var(--ly))}
+.lauf::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--auf)*(100% + 8px) - 6px);width:4px;background:var(--gelb)}
+.lauf::before{content:"";position:absolute;z-index:1;right:12px;bottom:12px;width:40px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%2300201c'/%3E%3Cpath d='M15 14h5v16h-5zM24 14h5v16h-5z' fill='%23fff'/%3E%3C/svg%3E");transition:opacity .2s}
+.lauf.steht::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%2300201c'/%3E%3Cpath d='M17 13l14 9-14 9z' fill='%23fff'/%3E%3C/svg%3E")}
+.lauf{outline:1px solid color-mix(in srgb,var(--tinte) 16%,transparent)}
+.lauf:focus-visible{outline:4px solid var(--rot);outline-offset:4px}
+@media(hover:hover){.lauf:not(.steht,:hover,:focus-visible)::before{opacity:0}}
+.schau{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3.2rem,8vh,6rem) clamp(1.2rem,2.6vw,2.4rem);align-items:start}
+.stueck{grid-column:1/-1;display:grid;gap:1.1rem}
+.stueck:not(.stueck-planer,.stueck-tartot) .lauf{width:calc(100% + 2*var(--rand));margin-inline:calc(-1*var(--rand))}
+.stueck-tartot .lauf{width:78%}
+.stueck-txt{display:grid;gap:.4rem;justify-items:start}
+.stueck-txt h3{font-size:clamp(1.35rem,1.9vw,1.75rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:.2rem}
+.stueck-txt>p{max-width:40ch}
 .falten summary{display:flex;align-items:baseline;gap:.6em;cursor:pointer;list-style:none;font-weight:700}
 .falten summary::-webkit-details-marker{display:none}
 .falten summary::before{content:"";flex:none;width:.62em;height:.62em;background:var(--rot);-webkit-mask:url(assets/hand/punkt.webp) 50%/contain no-repeat;mask:url(assets/hand/punkt.webp) 50%/contain no-repeat;transition:scale .25s}
 .falten[open]>summary::before{scale:1.6}
 .falten summary:hover{color:var(--petrol-text)}
-.fall dl{display:grid;gap:.9rem;padding-top:1.1rem}
-.fall dt{font-weight:700}.fall dd{color:var(--tinte-2);max-width:40ch}
+.stueck-sonne .lauf{max-height:86vh}
+@media(min-width:44rem){
+  .stueck.stueck-gashini .lauf,.stueck.stueck-prisma .lauf{width:calc(100% + var(--rand));margin-inline:0 calc(-1*var(--rand))}
+  .stueck-planer{grid-column:1/6}
+  .stueck-gashini{grid-column:6/-1;margin-top:clamp(3rem,9vw,8rem)}
+  .stueck-tartot{grid-column:1/5}.stueck-tartot .lauf{width:100%}
+  .stueck-prisma{grid-column:5/-1;align-self:center}
+}
 @media(min-width:60rem){
-  .fall{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:clamp(2.5rem,4.5vw,5rem);align-items:center}
-  .abzug{margin-right:0}
-  .fall:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.85fr)}
-  .fall:nth-of-type(even) .abzug{order:2;margin-left:0;margin-right:calc(-1*var(--rand))}
+  .stueck-maria{grid-template-columns:minmax(0,1fr) minmax(0,2.9fr);column-gap:clamp(1.8rem,3.4vw,3.4rem);align-items:end}
+  .stueck.stueck-maria .lauf{order:2;width:calc(100% + var(--rand));margin-inline:0 calc(-1*var(--rand))}
 }
 .weiter{margin-top:clamp(3.5rem,9vh,6rem)}
 
@@ -532,60 +541,93 @@ h3{font-size:clamp(1.3rem,2vw,1.85rem);line-height:1.08;letter-spacing:-.025em}
   <section class="bereich" id="arbeiten" aria-labelledby="arbeitenTitel">
     <div class="w">
       <div class="kopfzeile">
-        <p class="vor">Webdesign-Referenzen</p>
-        <h2 id="arbeitenTitel">Drei Projekte,<br>drei Tonlagen.</h2>
+        <p class="vor">Arbeiten</p>
+        <h2 id="arbeitenTitel">Das habe ich gebaut.</h2>
       </div>
 
-      <article class="fall">
-        <div class="abzug" data-abzug>
-          <img src="assets/bild/maria.webp" width="1400" height="962" loading="lazy" decoding="async" alt="Startseite von Coaching with Maria, nachgezeichnet">
-          <img src="assets/bild/maria-druck.webp" width="1400" height="962" loading="lazy" decoding="async" alt="">
-        </div>
-        <div class="fall-txt">
-          <div class="fall-band" aria-hidden="true"><canvas data-wand="Maria" data-palette="maria" data-feld="6" data-feld-klein="6"></canvas></div>
+      <div class="schau">
+      <article class="stueck stueck-maria">
+        <button type="button" class="lauf" data-film style="aspect-ratio:1136/710">
+          <img src="assets/bild/maria.webp" width="1136" height="710" loading="lazy" decoding="async" alt="">
+          <video src="assets/clip/maria.mp4" width="1136" height="710" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+          <img src="assets/bild/maria-druck.webp" width="1136" height="710" loading="lazy" decoding="async" alt="">
+          <span class="nur-sr"><span>Film</span> Coaching with Maria: Aussagen werden angetippt, daneben erscheint jeweils die Antwort.</span>
+        </button>
+        <div class="stueck-txt">
           <h3>Coaching with Maria</h3>
-          <p>„Das kenne ich.“ Mit einer Frage findet der Besucher seinen Einstieg ins Coaching. Eine Karte führt zum Erstgespräch.</p>
+          <p>Antippen, was auf einen zutrifft. Daneben steht, woran Maria mit Ihnen arbeiten würde.</p>
+          <p class="klein">Coaching-Website</p>
           <a class="tlink" href="https://www.coaching-withmaria.com/" target="_blank" rel="noopener noreferrer">Seite öffnen <span aria-hidden="true">↗</span></a>
-          <details class="falten">
-            <summary>Fallakte</summary>
-            <dl><div><dt>Ausgangslage</dt><dd>Drei Angebote für zwei Standorte.</dd></div><div><dt>Eingriff</dt><dd>Situationskarten führen von der Frage zum passenden Angebot.</dd></div><div><dt>Technik</dt><dd>Strukturierte Daten für Amsterdam und Stuttgart.</dd></div></dl>
-          </details>
         </div>
       </article>
-      <article class="fall">
-        <div class="abzug" data-abzug>
-          <img src="assets/bild/sharemics.webp" width="1400" height="962" loading="lazy" decoding="async" alt="Startseite von Sharemics, nachgezeichnet">
-          <img src="assets/bild/sharemics-druck.webp" width="1400" height="962" loading="lazy" decoding="async" alt="">
-        </div>
-        <div class="fall-txt">
-          <div class="fall-band" aria-hidden="true"><canvas data-wand="Sharemics" data-palette="sharemics" data-feld="6" data-feld-klein="6"></canvas></div>
-          <h3>Sharemics</h3>
-          <p>Glasur, Licht, viel Weißraum. Wer die Schale selbst drehen möchte, findet neben dem Shop den nächsten Kurs.</p>
-          <p class="klein">Auf Anfrage vorführbar</p>
-          <details class="falten">
-            <summary>Fallakte</summary>
-            <dl><div><dt>Ausgangslage</dt><dd>Ein Label verkauft Keramik und gibt Kurse.</dd></div><div><dt>Eingriff</dt><dd>Shop und Kurskalender bekommen eigene Einstiege.</dd></div><div><dt>Spielraum</dt><dd>Termin wählen und einen Platz anfragen.</dd></div></dl>
-          </details>
+      <article class="stueck stueck-planer">
+        <button type="button" class="lauf" data-film style="aspect-ratio:960/960">
+          <img src="assets/bild/planer.webp" width="960" height="960" loading="lazy" decoding="async" alt="">
+          <video src="assets/clip/planer.mp4" width="960" height="960" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+          <img src="assets/bild/planer-druck.webp" width="960" height="960" loading="lazy" decoding="async" alt="">
+          <span class="nur-sr"><span>Film</span> WIR. Wochenplaner: Der Baustein „Date Night“ wird in die Wochenansicht gezogen.</span>
+        </button>
+        <div class="stueck-txt">
+          <h3>WIR. Wochenplaner</h3>
+          <p>Ein Familienplaner für das Tablet im Bilderrahmen. Termine zieht man mit dem Finger in die Woche.</p>
+          <p class="klein">Eigenes Projekt</p>
         </div>
       </article>
-      <article class="fall">
-        <div class="abzug" data-abzug>
-          <img src="assets/bild/sonnenstrahl.webp" width="1400" height="962" loading="lazy" decoding="async" alt="Einladungsseite 33ter Sonnenstrahl, nachgezeichnet">
-          <img src="assets/bild/sonnenstrahl-druck.webp" width="1400" height="962" loading="lazy" decoding="async" alt="">
+      <article class="stueck stueck-gashini">
+        <button type="button" class="lauf" data-film style="aspect-ratio:1120/700">
+          <img src="assets/bild/gashini.webp" width="1120" height="700" loading="lazy" decoding="async" alt="">
+          <video src="assets/clip/gashini.mp4" width="1120" height="700" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+          <img src="assets/bild/gashini-druck.webp" width="1120" height="700" loading="lazy" decoding="async" alt="">
+          <span class="nur-sr"><span>Film</span> Gashini: Eine Trockenbauwand baut sich in vier Schichten auf.</span>
+        </button>
+        <div class="stueck-txt">
+          <h3>Gashini</h3>
+          <p>Beim Scrollen entsteht eine Trockenbauwand, vom Ständer bis zur glatten Fläche.</p>
+          <p class="klein">Firmenauftritt, in Arbeit</p>
         </div>
-        <div class="fall-txt">
-          <div class="fall-band" aria-hidden="true"><canvas data-wand="Sonnenstrahl" data-palette="sonnenstrahl" data-feld="6" data-feld-klein="6"></canvas></div>
+      </article>
+      <article class="stueck stueck-sonne">
+        <button type="button" class="lauf" data-film style="aspect-ratio:1280/800">
+          <img src="assets/bild/sonne.webp" width="1280" height="800" loading="lazy" decoding="async" alt="">
+          <video src="assets/clip/sonne.mp4" width="1280" height="800" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+          <img src="assets/bild/sonne-druck.webp" width="1280" height="800" loading="lazy" decoding="async" alt="">
+          <span class="nur-sr"><span>Film</span> 33ter Sonnenstrahl: Eine gelbe Sonne steigt hinter dem Schriftzug auf.</span>
+        </button>
+        <div class="stueck-txt">
           <h3>33ter Sonnenstrahl</h3>
-          <p>Beim Scrollen geht die Sonne auf. Das Line-up liest sich wie ein Konzertplakat. Zugesagt wird in drei Schritten.</p>
-          <p class="klein">Private Veranstaltung</p>
-          <details class="falten">
-            <summary>Fallakte</summary>
-            <dl><div><dt>Ausgangslage</dt><dd>Eine private Einladung mit Anreise, Übernachtung und Line-up.</dd></div><div><dt>Eingriff</dt><dd>Der Sonnenaufgang folgt der Scrollbewegung.</dd></div><div><dt>Handschrift</dt><dd>Die Animation lässt sich mit reduzierter Bewegung ansehen.</dd></div></dl>
-          </details>
+          <p>Beim Scrollen geht die Sonne auf.</p>
+          <p class="klein">Private Einladung</p>
         </div>
       </article>
+      <article class="stueck stueck-tartot">
+        <button type="button" class="lauf" data-film style="aspect-ratio:540/960">
+          <img src="assets/bild/tartot.webp" width="540" height="960" loading="lazy" decoding="async" alt="">
+          <video src="assets/clip/tartot.mp4" width="540" height="960" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+          <img src="assets/bild/tartot-druck.webp" width="540" height="960" loading="lazy" decoding="async" alt="">
+          <span class="nur-sr"><span>Film</span> Tartot: Drei Karten werden gespielt, der Gegner schlägt zurück.</span>
+        </button>
+        <div class="stueck-txt">
+          <h3>Tartot</h3>
+          <p>Ein Kartenspiel fürs Handy. Der Turm schlägt zurück.</p>
+          <p class="klein">Eigenes Spiel, in Entwicklung</p>
+        </div>
+      </article>
+      <article class="stueck stueck-prisma">
+        <button type="button" class="lauf" data-film style="aspect-ratio:1010/630">
+          <img src="assets/bild/prisma.webp" width="1010" height="630" loading="lazy" decoding="async" alt="">
+          <video src="assets/clip/prisma.mp4" width="1010" height="630" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+          <img src="assets/bild/prisma-druck.webp" width="1010" height="630" loading="lazy" decoding="async" alt="">
+          <span class="nur-sr"><span>Film</span> Prisma: Dieselbe Seite wechselt mehrmals ihre Gestaltung.</span>
+        </button>
+        <div class="stueck-txt">
+          <h3>Prisma</h3>
+          <p>Ein Inhalt, zwölf Gestaltungen. Welche passt zu Ihnen?</p>
+          <p class="klein">Eigene Studie</p>
+        </div>
+      </article>
+      </div>
 
-      <p class="weiter"><a class="tlink" href="arbeiten.html">Die Entscheidungen hinter den Projekten</a></p>
+      <p class="weiter"><a class="tlink" href="arbeiten.html">Was ich mir dabei gedacht habe</a></p>
     </div>
   </section>
 

@@ -27,6 +27,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # Stilentwürfe bleiben im Repo, gehen aber nicht mit der Website live.
+      - run: rm -rf entwuerfe
       - uses: actions/configure-pages@v5
         with:
           enablement: true

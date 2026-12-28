@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de" data-technik="stift">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf Korrekturfahne</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Source Serif 4';font-weight:200 900;font-display:swap;src:url(schrift/source-serif-4.woff2) format('woff2')}
+:root{color-scheme:light;--papier:#fff;--tinte:#17171b;--grau:#8b8b93;--linie:#d9d9de;--rot:#d3202c;--blau:#1c4db8}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--papier);color:var(--tinte);font:1.125rem/1.55 'Source Serif 4',Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+img{display:block;width:100%}
+.w{width:min(82rem,100% - 2.5rem);margin-inline:auto}
+@media(min-width:60rem){.w{width:min(82rem,100% - 7rem)}}
+.nur-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h2{font-weight:600;font-size:clamp(2rem,4.6vw,3.9rem);line-height:1.06;letter-spacing:-.022em;text-wrap:balance}
+h3{font-weight:600;font-size:clamp(1.45rem,2.5vw,2.1rem);line-height:1.12;letter-spacing:-.015em}
+:focus-visible{outline:2px solid var(--blau);outline-offset:4px}
+
+/* Der Strich: überall dieselbe Datei, nur anders gelegt */
+.strich{position:absolute;pointer-events:none;background:var(--rot);-webkit-mask:var(--strich) 0 50%/100% 100% no-repeat;mask:var(--strich) 0 50%/100% 100% no-repeat}
+.punkt{display:inline-block;background:var(--rot);aspect-ratio:var(--punkt-r,1);-webkit-mask:var(--punkt) 50%/contain no-repeat;mask:var(--punkt) 50%/contain no-repeat}
+.stift{position:absolute;overflow:visible;fill:none;stroke:var(--rot);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;filter:url(#korn);pointer-events:none}
+.stift.b{stroke:var(--blau)}
+
+/* Kopf */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--papier) 94%,transparent)}
+header .w{display:flex;align-items:baseline;gap:1.75rem;padding-block:1.1rem}
+.marke{font-weight:700;font-size:1.45rem;letter-spacing:-.03em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.marke .punkt{height:.27em;margin-left:.08em}
+header nav{display:flex;gap:1.75rem}
+header nav a{text-decoration:none}
+header nav a:hover{color:var(--rot)}
+.anfrage{position:relative;text-decoration:none;font-weight:600;white-space:nowrap}
+.anfrage .strich{left:-.3rem;right:-.3rem;bottom:-.42rem;height:.5rem}
+@media(max-width:46rem){header nav{display:none}}
+
+/* Fahne */
+.held{padding:clamp(2.5rem,7vh,5.5rem) 0 clamp(4rem,11vh,8rem);position:relative}
+.bogen{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
+@media(min-width:60rem){.bogen{grid-template-columns:minmax(0,1fr) 13rem;gap:4.5rem}}
+.fahne{position:relative;font-weight:600;font-size:clamp(2.05rem,5.6vw,5.35rem);line-height:1.19;letter-spacing:-.026em;hyphens:none}
+.fahne del{text-decoration:none;color:var(--grau);transition:color .6s}
+.los .fahne del{color:#b9b9c0}
+.fahne b{font-weight:700}
+.fahne .punkt{height:.24em;margin-left:.05em;transform:translateY(.02em)}
+.rand{font-style:normal;color:var(--rot);font-size:1.05rem;line-height:1.35;display:flex;flex-direction:column;gap:1.4rem;justify-content:center}
+.rand p{position:relative;padding-left:2.9rem}
+.rand .stift{left:0;top:-.5rem;width:2.1rem;height:2.4rem;stroke-width:3.4;filter:url(#rau)}
+.rand .b{stroke:var(--blau)}.rand p:last-child{color:var(--blau)}
+@media(max-width:59.99rem){.rand{flex-direction:row;flex-wrap:wrap;gap:1rem 2rem;justify-content:flex-start}}
+.unter{margin-top:clamp(2rem,5vh,3.5rem);display:flex;flex-wrap:wrap;gap:1.5rem 4rem;align-items:center}
+.unter p{max-width:39ch;font-size:1.25rem;line-height:1.5}
+.knopf{position:relative;display:inline-block;font:inherit;font-weight:600;font-size:1.2rem;text-decoration:none;color:var(--papier);background:var(--tinte);border:0;padding:1rem 1.8rem;cursor:pointer;transition:background .25s}
+.knopf:hover{background:var(--rot)}
+
+/* Schnittmarken */
+.marken::before,.marken::after{content:"";position:absolute;pointer-events:none;inset:-1.4rem;--s:1px;--l:1rem;
+  background:linear-gradient(var(--tinte) 0 0) 1.4rem 0/var(--s) var(--l),linear-gradient(var(--tinte) 0 0) calc(100% - 1.4rem) 0/var(--s) var(--l),linear-gradient(var(--tinte) 0 0) 1.4rem 100%/var(--s) var(--l),linear-gradient(var(--tinte) 0 0) calc(100% - 1.4rem) 100%/var(--s) var(--l),
+  linear-gradient(var(--tinte) 0 0) 0 1.4rem/var(--l) var(--s),linear-gradient(var(--tinte) 0 0) 0 calc(100% - 1.4rem)/var(--l) var(--s),linear-gradient(var(--tinte) 0 0) 100% 1.4rem/var(--l) var(--s),linear-gradient(var(--tinte) 0 0) 100% calc(100% - 1.4rem)/var(--l) var(--s);background-repeat:no-repeat}
+.marken::after{display:none}
+
+/* Arbeiten */
+.arbeiten{padding-bottom:clamp(4rem,12vh,9rem)}
+.arbeiten>.w>h2{margin-bottom:clamp(3rem,8vh,5.5rem)}
+.werk{display:grid;gap:2rem;margin-bottom:clamp(5rem,14vh,9.5rem)}
+.werk:last-child{margin-bottom:0}
+.werk figure{position:relative;margin:0 1rem}
+.werk figure img{aspect-ratio:16/11;object-fit:cover}
+.werk p{max-width:36ch;margin-top:.8rem}
+.werk .notiz{color:var(--rot);font-size:1.1rem;margin-top:1.4rem}
+.werk .notiz.b{color:var(--blau)}
+@media(min-width:60rem){.werk{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:5rem;align-items:end}.werk:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}.werk:nth-child(even) figure{order:2}}
+
+/* Floskeltest */
+.test{background:var(--tinte);color:#fff;padding:clamp(4rem,11vh,8rem) 0;--rot:#ff4b50}
+.test .w{display:grid;gap:2.5rem 5rem}
+@media(min-width:60rem){.test .w{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
+.test p{max-width:38ch;margin-top:1.2rem;color:#d4d4da}
+.test textarea{width:100%;min-height:9.5rem;margin-top:1.8rem;padding:1rem 1.1rem;background:#24242a;color:#fff;border:1px solid #55555f;font:1.05rem/1.5 inherit;font-family:inherit;resize:vertical}
+.test label{display:block;margin-top:2rem;font-weight:600}
+.test textarea{margin-top:.6rem}
+.ausgabe{position:relative;background:#fff;color:var(--tinte);--rot:#d3202c;padding:clamp(1.5rem,4vw,3.2rem);font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.5;letter-spacing:-.012em;font-weight:500;min-height:20rem;overflow:hidden;overflow-wrap:anywhere}
+.ausgabe del{text-decoration:none;color:#77777f}
+.zaehler{font-size:1.1rem!important;color:#fff!important;max-width:none!important}
+
+/* Person */
+.person{padding:clamp(5rem,13vh,9rem) 0}
+.person .w{display:grid;gap:3rem 5rem;align-items:center}
+@media(min-width:60rem){.person .w{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.person p{font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.45;margin-top:1.6rem;max-width:33ch}
+.portrait{position:relative;aspect-ratio:4/5;margin:1rem;background:#ececf0;display:grid;place-items:center;text-align:center;color:#6b6b74;font-size:1rem;padding:2rem}
+.hat-foto .portrait{background:var(--foto) 50%/cover;color:transparent}
+
+/* Ablauf */
+.ablauf{border-top:1px solid var(--linie);padding:clamp(4rem,11vh,8rem) 0}
+.ablauf ol{list-style:none;padding:0;display:grid;gap:2.5rem;margin-top:clamp(2.5rem,7vh,4.5rem);position:relative}
+.ablauf li p{max-width:27ch;margin-top:.5rem}
+.ablauf li span{color:var(--rot)}
+@media(min-width:52rem){.ablauf ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:4rem;padding-top:3rem}.ablauf ol::before{content:"";position:absolute;left:0;right:4%;top:0;height:1.5rem;background:var(--rot);-webkit-mask:var(--strich) 0 50%/100% 100% no-repeat;mask:var(--strich) 0 50%/100% 100% no-repeat}}
+
+/* Preise */
+.preise{padding:clamp(4rem,11vh,8rem) 0 clamp(5rem,13vh,9rem);border-top:1px solid var(--linie)}
+.preis{display:grid;gap:.4rem 3rem;padding:2rem 0;border-top:1px solid var(--linie);align-items:baseline}
+.preis:first-of-type{margin-top:3.5rem}
+.preis b{position:relative;font-weight:600;font-size:clamp(2rem,4.4vw,3.6rem);letter-spacing:-.025em;line-height:1;font-feature-settings:'lnum';width:fit-content;white-space:nowrap}
+.preis .stift{left:-9%;top:-32%;width:118%;height:168%}
+.preis p{max-width:44ch}
+@media(min-width:60rem){.preis{grid-template-columns:minmax(0,1.1fr) minmax(0,1.7fr) 15rem}.preis b{justify-self:end}}
+
+/* Kontakt */
+.kontakt{position:relative;padding:clamp(4rem,12vh,8rem) 0 clamp(5rem,14vh,10rem);overflow:clip}
+.kontakt h2{font-size:clamp(2.4rem,7.4vw,7rem);letter-spacing:-.03em}
+.kontakt form{display:grid;gap:1.5rem;margin-top:3rem;max-width:44rem}
+.kontakt textarea,.kontakt input{width:100%;border:0;border-bottom:1px solid var(--tinte);background:none;font:inherit;font-size:1.25rem;padding:.7rem 0;color:inherit;border-radius:0}
+.kontakt textarea{border:0;line-height:2.6rem;height:8rem;padding:0;resize:none;background:repeating-linear-gradient(transparent 0 calc(2.6rem - 1px),var(--tinte) calc(2.6rem - 1px) 2.6rem);background-attachment:local}
+.kontakt label{font-weight:600}
+.kontakt .knopf{justify-self:start}
+footer{border-top:1px solid var(--linie);padding:2rem 0}
+footer .w{display:flex;flex-wrap:wrap;gap:.8rem 2rem}
+footer span{margin-right:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script src="hand.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rau"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter><filter id="korn" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="2" result="k"/><feColorMatrix in="k" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4.2 2.95" result="g"/><feComposite in="d" in2="g" operator="in"/></filter></svg>
+
+<header><div class="w"><a class="marke" href="#oben" aria-label="querstrich, Startseite">querstrich<i class="punkt"></i></a>
+<nav aria-label="Hauptnavigation"><a href="#arbeiten">Arbeiten</a><a href="#ich">Über mich</a><a href="#preise">Preise</a></nav>
+<a class="anfrage" href="#kontakt">Gespräch anfragen<i class="strich"></i></a></div></header>
+
+<main id="oben">
+<section class="held"><div class="w">
+  <h1 class="nur-sr">Ihre Arbeit. Auf den Punkt.</h1>
+  <div class="bogen">
+    <p class="fahne" id="fahne" aria-hidden="true"><del>Als kompetenter Partner entwickeln wir innovative und maßgeschneiderte Lösungen für</del> <b>Ihre Arbeit.</b> <del>Ganzheitlich. Nachhaltig. Auf Augenhöhe.</del> <b style="white-space:nowrap">Auf den Punkt<i class="punkt"></i></b></p>
+    <div class="rand" aria-hidden="true">
+      <p><svg class="stift" viewBox="0 0 42 48"><path d="M33 3C24 6 16 15 14 26c-1 9 5 15 12 12 7-3 7-13 0-14C16 23 8 32 3 45"/></svg>sagt jeder</p>
+      <p><svg class="stift" viewBox="0 0 42 48"><path d="M33 3C24 6 16 15 14 26c-1 9 5 15 12 12 7-3 7-13 0-14C16 23 8 32 3 45"/></svg>zeigen statt behaupten</p>
+      <p><svg class="stift b" viewBox="0 0 42 48"><path d="M5 27l11 13L38 7"/></svg>das bleibt stehen</p>
+    </div>
+  </div>
+  <div class="unter"><p>Wenn Sie von Ihrer Arbeit erzählen, höre ich, was Ihnen wichtig ist. Genau dort beginne ich mit der Gestaltung Ihrer Marke oder Website.</p><a class="knopf" href="#kontakt">Erstgespräch anfragen</a></div>
+</div></section>
+
+<section class="arbeiten" id="arbeiten"><div class="w">
+  <h2>Drei Projekte, drei Tonlagen.</h2>
+  <article class="werk"><figure class="marken"><img src="bild/maria.jpg" alt="Startseite Coaching with Maria"><svg class="stift" style="left:-1.5%;top:51%;width:21%;height:19%" viewBox="0 0 200 110" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M150 14C90-4 14 14 8 54s70 56 122 44 72-52 40-76S86 2 52 14"/></svg></figure>
+    <div><h3>Coaching with Maria</h3><p>„Das kenne ich.“ Mit einer Frage findet der Besucher seinen Einstieg ins Coaching.</p><p class="notiz">Ein Knopf. Er führt zum Erstgespräch.</p></div></article>
+  <article class="werk"><figure class="marken"><img src="bild/sharemics.jpg" alt="Startseite Sharemics"><svg class="stift b" style="left:85.5%;top:-2%;width:15%;height:12%" viewBox="0 0 200 110" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M150 14C90-4 14 14 8 54s70 56 122 44 72-52 40-76S86 2 52 14"/></svg></figure>
+    <div><h3>Sharemics</h3><p>Glasur, Licht, viel Weißraum. Wer die Schale selbst drehen möchte, findet neben dem Shop den nächsten Kurs.</p><p class="notiz b">Der Kurs steht oben, für jeden sichtbar.</p></div></article>
+  <article class="werk"><figure class="marken"><img src="bild/sonnenstrahl.jpg" alt="Startseite 33ter Sonnenstrahl"><svg class="stift" style="left:60%;top:22%;width:26%;height:26%" viewBox="0 0 200 160" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M20 150C60 120 100 70 130 14M96 34l36-24 6 42"/></svg></figure>
+    <div><h3>33ter Sonnenstrahl</h3><p>Das Line-up liest sich wie ein Konzertplakat. Zugesagt wird in drei Schritten.</p><p class="notiz">Beim Scrollen geht die Sonne auf.</p></div></article>
+</div></section>
+
+<section class="test"><div class="w">
+  <div><h2>Und was steht auf Ihrer Website?</h2><p>Fügen Sie einen Absatz ein. Mein Stift streicht, was auch bei jedem anderen stehen könnte.</p>
+  <label for="satz">Ihr Text</label><textarea id="satz" spellcheck="false">Herzlich willkommen auf unserer Website! Wir sind ein modernes und zukunftsorientiertes Unternehmen mit langjähriger Erfahrung. Seit 1987 decken wir Dächer in Esslingen, zu dritt und mit eigenem Gerüst. Qualität steht bei uns an erster Stelle. Wir freuen uns auf Sie!</textarea>
+  <p class="zaehler" id="zaehler" aria-live="polite"></p></div>
+  <div class="ausgabe" id="ausgabe"></div>
+</div></section>
+
+<section class="person" id="ich"><div class="w">
+  <div class="portrait marken">Platz für Ihr Porträt</div>
+  <div><h2>Ich höre hin.</h2><p>Im Betrieb höre ich, welche Frage am Telefon immer wieder kommt. Oft wird genau daraus die erste Zeile Ihrer Website. Ich schreibe, gestalte und entwickle sie selbst.</p><p>Vasco Rieker, Mediengestalter in Stuttgart</p></div>
+</div></section>
+
+<section class="ablauf"><div class="w"><h2>Vom Gespräch zur Website.</h2>
+  <ol><li><h3>Zuhören</h3><p>Wir klären Ziel, Umfang und Festpreis.</p><span>Woche 1</span></li><li><h3>Gestalten</h3><p>Sie sehen die Startseite zuerst. Ihr Feedback gibt die Richtung vor.</p><span>Woche 2 bis 3</span></li><li><h3>Veröffentlichen</h3><p>Ich baue und teste die Website. Bei der Übergabe zeige ich Ihnen die Pflege.</p><span>Woche 3 bis 6</span></li></ol>
+</div></section>
+
+<section class="preise" id="preise"><div class="w"><h2>Was kostet Ihre Website?</h2>
+  <div class="preis"><h3>Website-Check</h3><p>Ich prüfe Tempo, Bedienung und Auffindbarkeit. Sie bekommen die Auswertung schriftlich.</p><b>390 €</b></div>
+  <div class="preis"><h3>Business-Website</h3><p>8 bis 12 individuell gestaltete Seiten mit Texten aus Ihrem Betrieb, Schulung und drei Monaten Betreuung.</p><b>4.900 €<svg class="stift" viewBox="0 0 200 110" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M150 14C90-4 14 14 8 54s70 56 122 44 72-52 40-76S86 2 52 14"/></svg></b></div>
+  <div class="preis"><h3>Individuell</h3><p>Shop, Buchung oder Schnittstelle. Sie testen einen klickbaren Prototyp, bevor ich die Lösung entwickle.</p><b>ab 9.500 €</b></div>
+  <p style="margin-top:1.5rem;color:#5f5f68">Alle Preise netto. Den Festpreis erhalten Sie vor Projektbeginn im Angebot.</p>
+</div></section>
+
+<section class="kontakt" id="kontakt"><div class="w"><h2>Was macht Ihren Betrieb aus?</h2>
+  <form onsubmit="return false"><label for="n">Schreiben Sie, wie Sie es am Telefon sagen würden.</label><textarea id="n"></textarea><input aria-label="E-Mail oder Telefon" placeholder="E-Mail oder Telefon"><button class="knopf">Absenden</button></form>
+</div></section>
+</main>
+<footer><div class="w"><span>querstrich. Vasco Rieker, Stuttgart</span><a href="#oben">Impressum</a><a href="#oben">Datenschutz</a></div></footer>
+
+<script>
+/* Streicht jede Textzeile innerhalb von <del> mit dem Strich durch. */
+function streichen(kasten, sofort){
+  kasten.querySelectorAll('.strich').forEach(function(s){ s.remove(); });
+  var b = kasten.getBoundingClientRect(), n = 0, zeilen = [];
+  kasten.querySelectorAll('del').forEach(function(d){
+    var je = {}; [].forEach.call(d.getClientRects(), function(r){ var k = Math.round(r.top); if(r.width < 6) return; je[k] = je[k] ? {l:Math.min(je[k].l,r.left),r:Math.max(je[k].r,r.right),t:r.top,h:r.height} : {l:r.left,r:r.right,t:r.top,h:r.height}; });
+    Object.keys(je).map(Number).sort(function(a,c){return a-c}).forEach(function(k){ zeilen.push(je[k]); });
+  });
+  zeilen.forEach(function(z,i){
+    var s = document.createElement('i'), w = z.r - z.l, zufall = Math.sin(i*12.9898)*43758.5453%1;
+    var dick = Math.min(z.h*.5, Math.max(z.h*.2, w / (HAND.strich.width/HAND.strich.height) * 1.0));
+    s.className = 'strich';
+    s.style.cssText = 'left:'+(z.l-b.left-w*.012-4)+'px;width:'+(w*1.024+8)+'px;height:'+dick+'px;top:'+(z.t-b.top+z.h*.53-dick/2)+'px;rotate:'+(zufall*.9)+'deg;scale:1 '+(i%2?-1:1);
+    kasten.appendChild(s);
+    if(!sofort && !RUHIG) s.animate([{clipPath:'inset(-50% 100% -50% 0)'},{clipPath:'inset(-50% -2% -50% 0)'}], {duration:Math.max(180,Math.min(520,w*.75)), delay:500+n, easing:'cubic-bezier(.5,0,.3,1)', fill:'backwards'});
+    n += Math.max(180,Math.min(520,w*.75))*.82;
+  });
+}
+var fahne = document.getElementById('fahne'), aus = document.getElementById('ausgabe'), satz = document.getElementById('satz');
+
+/* Floskeln, die auf fast jeder Website stehen */
+var FLOSKELN = [/herzlich willkommen[^.!?]*[.!?]/gi,/(wir )?freuen uns( schon)? auf[^.!?]*[.!?]/gi,/[^.!?]*(steht|stehen) (bei uns |für uns )?(an erster stelle|im mittelpunkt|im fokus)[^.!?]*[.!?]/gi,/wir sind (ein|ihr|eine) [^.!?]*(unternehmen|partner|team|dienstleister|agentur|ansprechpartner)[^.!?]*[.!?]/gi,
+/\b(auf augenhöhe|aus einer hand|rund um|von a bis z|mit leidenschaft|mit herzblut|in der heutigen zeit|höchste(r|n|m)? qualität|langjährige[rnms]? erfahrung|state of the art|maßgeschneiderte?[rnms]?|ganzheitliche?[rnms]?|innovative?[rnms]?|nachhaltige?[rnms]?|kompetente?[rnms]?|zukunftsorientierte?[rnms]?|zukunftssichere?[rnms]?|moderne?[rnms]?|professionelle?[rnms]?|individuelle?[rnms]?|zuverlässige?[rnms]?|dynamische?[rnms]?|flexible?[rnms]?|vielfältige?[rnms]?|umfassende?[rnms]?|einzigartige?[rnms]?|synergien?|mehrwert|lösungsorientierte?[rnms]?|kundenorientierte?[rnms]?|optimale?[rnms]?|bestmögliche?[rnms]?|selbstverständlich|stets|gerne?)\b/gi];
+function pruefen(){
+  var t = satz.value.slice(0,1400), weg = new Uint8Array(t.length);
+  FLOSKELN.forEach(function(re){ re.lastIndex = 0; var m; while((m = re.exec(t))){ var a = m.index; while(/\s/.test(t[a])) a++; for(var i=a;i<m.index+m[0].length;i++) weg[i] = 1; if(!m[0].length) re.lastIndex++; } });
+  aus.textContent = '';
+  for(var i=0;i<t.length;){ var j=i; while(j<t.length && weg[j]===weg[i]) j++; var e = document.createElement(weg[i]?'del':'span'); e.textContent = t.slice(i,j); aus.appendChild(e); i=j; }
+  var wz = function(s){ return (s.match(/[\p{L}\d]+/gu)||[]).length; }, alle = wz(t), w = [].reduce.call(aus.querySelectorAll('del'), function(n,d){ return n + wz(d.textContent); }, 0);
+  document.getElementById('zaehler').textContent = !alle ? '' : w ? w + ' von ' + alle + ' Wörtern gestrichen. Der Rest gehört Ihnen.' : 'Nichts gestrichen. Diesen Text kann so nur Ihr Betrieb schreiben.';
+  streichen(aus, true);
+}
+HAND.bei(function(){
+  document.documentElement.classList.add('los');
+  document.fonts.ready.then(function(){ streichen(fahne, document.documentElement.classList.contains('da')); pruefen(); });
+});
+satz.addEventListener('input', pruefen);
+var breite = innerWidth; addEventListener('resize', function(){ if(innerWidth !== breite){ breite = innerWidth; streichen(fahne, true); streichen(aus, true); } });
+</script>
+</body>
+</html>

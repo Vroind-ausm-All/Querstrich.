@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de" data-technik="schnitt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf Baukasten</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Familjen Grotesk';font-weight:400 700;font-display:swap;src:url(schrift/familjen-grotesk.woff2) format('woff2')}
+:root{color-scheme:light;--gelb:#ffd21c;--schwarz:#121212;--weiss:#fff;--blau:#1652f0}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{background:var(--weiss);color:var(--schwarz);font:1.125rem/1.45 'Familjen Grotesk',Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+canvas{display:block;width:100%;height:100%}
+.nur-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1,h2{font-weight:600;letter-spacing:-.045em;line-height:.93;text-wrap:balance}
+h1{font-size:clamp(3.1rem,8.1vw,8.2rem)}
+h2{font-size:clamp(2.5rem,6.2vw,6rem)}
+h3{font-weight:600;font-size:clamp(1.7rem,2.9vw,2.7rem);letter-spacing:-.035em;line-height:1}
+:focus-visible{outline:3px solid var(--blau);outline-offset:3px}
+.knopf{display:inline-block;font:inherit;font-weight:600;font-size:1.15rem;text-decoration:none;color:var(--weiss);background:var(--schwarz);border:0;padding:1.15rem 1.7rem;cursor:pointer;transition:background .2s}
+.knopf:hover{background:var(--blau)}
+.p{padding:clamp(1.25rem,3.4vw,3.4rem)}
+
+header{position:sticky;top:0;z-index:9;background:var(--schwarz);color:var(--weiss);display:flex;align-items:center;gap:1.75rem;padding:0 clamp(1.25rem,3.4vw,3.4rem);height:3.75rem}
+.marke{font-weight:700;font-size:1.5rem;letter-spacing:-.05em;text-decoration:none;margin-right:auto}
+.marke i{display:inline-block;height:.24em;aspect-ratio:var(--punkt-r,1);background:var(--gelb);margin-left:.06em;-webkit-mask:var(--punkt) 50%/contain no-repeat;mask:var(--punkt) 50%/contain no-repeat}
+header a{text-decoration:none;font-weight:500}
+header nav{display:flex;gap:1.75rem}
+header a:hover{color:var(--gelb)}
+@media(max-width:46rem){header nav{display:none}}
+
+.held{background:var(--gelb);display:grid}
+.held .text{display:flex;flex-direction:column;justify-content:space-between;gap:3rem}
+.held .muster{aspect-ratio:1}
+.held p{font-size:1.3rem;line-height:1.35;max-width:31ch;margin-top:1.8rem;font-weight:500}
+.feld label{font-weight:600;display:block;margin-bottom:.4rem}
+.feld input{width:100%;font:inherit;font-weight:600;font-size:clamp(1.6rem,3vw,2.6rem);letter-spacing:-.035em;background:none;border:0;border-bottom:3px solid var(--schwarz);border-radius:0;padding:.2rem 0 .35rem;color:inherit}
+.feld input:focus{outline:0;border-color:var(--blau)}
+@media(min-width:56rem){.held{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - 3.75rem)}.held .muster{aspect-ratio:auto;height:100%}}
+
+.werke>h2{padding-block:clamp(4rem,11vh,8rem) clamp(2.5rem,6vh,4rem)}
+.werk{display:grid;border-top:3px solid var(--schwarz)}
+.werk .bild{aspect-ratio:16/11}
+.werk .band{height:clamp(6rem,11vw,10rem)}
+.werk .t{display:flex;flex-direction:column;gap:1rem;justify-content:space-between}
+.werk p{max-width:34ch}
+@media(min-width:56rem){.werk{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-rows:1fr auto}.werk .bild{grid-row:1/3}.werk .band{height:clamp(9rem,14vw,14rem)}.werk .t{border-left:3px solid var(--schwarz)}.werk .band{border-left:3px solid var(--schwarz)}
+.werk:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}.werk:nth-of-type(even) .bild{grid-column:2}.werk:nth-of-type(even) .t,.werk:nth-of-type(even) .band{grid-column:1;border-left:0;border-right:3px solid var(--schwarz)}.werk:nth-of-type(even) .t{grid-row:1}.werk:nth-of-type(even) .band{grid-row:2}}
+
+.ich{background:var(--schwarz);color:var(--weiss);display:grid}
+.ich .portrait{aspect-ratio:1;background:#2a2a2a;display:grid;place-items:center;color:#a8a8a8}
+.hat-foto .ich .portrait{background:var(--foto) 50%/cover;color:transparent}
+.ich .t{display:flex;flex-direction:column;justify-content:space-between;gap:3rem}
+.ich p{font-size:clamp(1.35rem,2.2vw,1.9rem);line-height:1.3;max-width:30ch;letter-spacing:-.015em}
+.ich p+p{margin-top:1.2rem;color:var(--gelb)}
+@media(min-width:56rem){.ich{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.ich .portrait{aspect-ratio:auto}}
+
+.ablauf{background:var(--blau);color:#fff}
+.ablauf ol{list-style:none;padding:0;display:grid;gap:3rem;margin-top:clamp(2.5rem,7vh,5rem)}
+.ablauf .k{width:min(100%,15rem);aspect-ratio:1;margin-bottom:1.4rem}
+.ablauf p{max-width:27ch;margin-top:.7rem}
+@media(min-width:52rem){.ablauf ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:3.4vw}.ablauf .k{width:100%}}
+
+.preise h2{margin-bottom:clamp(2.5rem,7vh,4.5rem);padding-top:clamp(2rem,6vh,4rem)}
+.preis{display:grid;gap:1.2rem 3.4vw;padding:1.8rem 0;border-top:3px solid var(--schwarz)}
+.preis b{font-weight:600;font-size:clamp(2.2rem,4.6vw,4.4rem);letter-spacing:-.05em;line-height:.9;display:block;margin-top:.5rem;white-space:nowrap}
+.preis p{max-width:38ch}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.6rem,1fr));gap:3px;align-content:start}
+.kacheln canvas{aspect-ratio:1;height:auto}
+@media(min-width:56rem){.preis{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr)}.kacheln{grid-template-columns:repeat(13,minmax(0,1fr))}}
+
+.kontakt{background:var(--gelb);display:grid}
+.kontakt .muster{aspect-ratio:2/1}
+.kontakt form{display:grid;gap:1.3rem;margin-top:2.5rem}
+.kontakt input:not([type=x]),.kontakt textarea{width:100%;font:inherit;font-size:1.2rem;padding:1rem;border:3px solid var(--schwarz);background:var(--weiss);border-radius:0;color:inherit}
+.kontakt textarea{min-height:9rem}
+.kontakt .knopf{justify-self:start}
+@media(min-width:56rem){.kontakt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kontakt .muster{aspect-ratio:auto;order:2}}
+footer{background:var(--schwarz);color:#fff;display:flex;flex-wrap:wrap;gap:.8rem 2rem}
+footer span{margin-right:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script src="hand.js"></script>
+</head>
+<body>
+<header><a class="marke" href="#oben" aria-label="querstrich, Startseite">querstrich<i></i></a><nav aria-label="Hauptnavigation"><a href="#arbeiten">Arbeiten</a><a href="#ich">Über mich</a><a href="#preise">Preise</a></nav><a href="#kontakt">Gespräch anfragen</a></header>
+<main id="oben">
+<section class="held"><div class="text p"><div><h1>Ihre Arbeit. Auf den Punkt.</h1><p>Aus einem Strich und einem Punkt baue ich jedem Betrieb sein eigenes Bild. Tippen Sie Ihren Namen ein.</p></div>
+  <div class="feld"><label for="name">Ihr Betrieb</label><input id="name" value="querstrich" maxlength="40" autocomplete="off" spellcheck="false"></div></div>
+  <div class="muster"><canvas data-name="querstrich" data-live="1" data-k="8" data-farbe="gelb" aria-label="Muster aus Ihrem Namen"></canvas></div></section>
+
+<section class="werke" id="arbeiten"><h2 class="p">Drei Projekte, drei Muster.</h2>
+  <article class="werk"><div class="bild"><img src="bild/maria.jpg" alt="Startseite Coaching with Maria"></div><div class="t p"><h3>Coaching with Maria</h3><p>„Das kenne ich.“ Mit einer Frage findet der Besucher seinen Einstieg ins Coaching. Eine Karte führt zum Erstgespräch.</p></div><div class="band"><canvas data-name="coaching with maria" data-z="2" data-farbe="rot"></canvas></div></article>
+  <article class="werk"><div class="bild"><img src="bild/sharemics.jpg" alt="Startseite Sharemics"></div><div class="t p"><h3>Sharemics</h3><p>Glasur, Licht, viel Weißraum. Wer die Schale selbst drehen möchte, findet neben dem Shop den nächsten Kurs.</p></div><div class="band"><canvas data-name="sharemics" data-z="2" data-farbe="ton"></canvas></div></article>
+  <article class="werk"><div class="bild"><img src="bild/sonnenstrahl.jpg" alt="Startseite 33ter Sonnenstrahl"></div><div class="t p"><h3>33ter Sonnenstrahl</h3><p>Beim Scrollen geht die Sonne auf. Das Line-up liest sich wie ein Konzertplakat. Zugesagt wird in drei Schritten.</p></div><div class="band"><canvas data-name="33ter sonnenstrahl" data-z="2" data-farbe="sonne"></canvas></div></article>
+</section>
+
+<section class="ich" id="ich"><div class="portrait">Platz für Ihr Porträt</div><div class="t p"><h2>Ich höre hin.</h2><div><p>Im Betrieb höre ich, welche Frage am Telefon immer wieder kommt. Oft wird genau daraus die erste Zeile Ihrer Website. Ich schreibe, gestalte und entwickle sie selbst.</p><p>Vasco Rieker, Mediengestalter in Stuttgart</p></div></div></section>
+
+<section class="ablauf p"><h2>Vom Gespräch zur Website.</h2><ol>
+  <li><div class="k"><canvas data-fest="0,0,0,0,1,0,0,0,0" data-k="3" data-farbe="weiss"></canvas></div><h3>Zuhören</h3><p>Wir klären Ziel, Umfang und Festpreis. Woche 1.</p></li>
+  <li><div class="k"><canvas data-fest="3,1,5,4,3,1,1,5,3" data-k="3" data-farbe="weiss"></canvas></div><h3>Gestalten</h3><p>Sie sehen die Startseite zuerst. Ihr Feedback gibt die Richtung vor. Woche 2 bis 3.</p></li>
+  <li><div class="k"><canvas data-fest="3,2,5,2,1,2,5,2,3" data-k="3" data-farbe="weiss"></canvas></div><h3>Veröffentlichen</h3><p>Ich baue und teste die Website. Bei der Übergabe zeige ich Ihnen die Pflege. Woche 3 bis 6.</p></li></ol></section>
+
+<section class="preise p" id="preise"><h2>Eine Kachel, 390 Euro.</h2>
+  <div class="preis"><div><h3>Website-Check</h3><b>390 €</b></div><p>Ich prüfe Tempo, Bedienung und Auffindbarkeit. Sie bekommen die Auswertung schriftlich.</p><div class="kacheln" data-n="1"></div></div>
+  <div class="preis"><div><h3>Business-Website</h3><b>4.900 €</b></div><p>8 bis 12 individuell gestaltete Seiten mit Texten aus Ihrem Betrieb, Schulung und drei Monaten Betreuung.</p><div class="kacheln" data-n="12.5"></div></div>
+  <div class="preis"><div><h3>Individuell</h3><b>ab 9.500 €</b></div><p>Shop, Buchung oder Schnittstelle. Sie testen einen klickbaren Prototyp, bevor ich die Lösung entwickle.</p><div class="kacheln" data-n="24.5"></div></div>
+  <p style="padding-top:1.5rem;border-top:3px solid">Alle Preise netto. Den Festpreis erhalten Sie vor Projektbeginn im Angebot.</p></section>
+
+<section class="kontakt" id="kontakt"><div class="p"><h2>Was macht Ihren Betrieb aus?</h2><form onsubmit="return false"><textarea aria-label="Nachricht" placeholder="Schreiben Sie, wie Sie es am Telefon sagen würden."></textarea><input aria-label="E-Mail oder Telefon" placeholder="E-Mail oder Telefon"><button class="knopf">Absenden</button></form></div><div class="muster"><canvas data-name="querstrich" data-live="1" data-k="6" data-farbe="gelb"></canvas></div></section>
+</main>
+<footer class="p"><span>querstrich. Vasco Rieker, Stuttgart</span><a href="#oben">Impressum</a><a href="#oben">Datenschutz</a></footer>
+
+<script>
+/* Jeder Buchstabe wird zu einer Kachel aus Strich und Punkt. Gleicher Name,
+   gleiches Muster. Farbreihen: Grund, Zeichen, Zweitgrund, Zweitzeichen, Punkt. */
+var FARBEN = {
+  gelb: ['#ffd21c','#121212','#121212','#ffd21c','#1652f0','#ffffff'],
+  weiss:['#1652f0','#ffffff','#ffffff','#1652f0','#ffd21c','#1652f0'],
+  rot:  ['#ffffff','#e4503c','#e4503c','#ffffff','#1c2440','#f4a63a'],
+  ton:  ['#f6dcc4','#b0604a','#b8d3e6','#5b3527','#d08a55','#ffffff'],
+  sonne:['#15150f','#bcc23a','#bcc23a','#15150f','#f2f1e6','#15150f']
+};
+function kachel(z){ var c = z.toLowerCase().charCodeAt(0), v = (c*7 + 3) % 12, f = (c*5) % 7;
+  return {art: v<5?1 : v<7?2 : v<9?3 : v<11?4 : 5, dreh: (c%4)*45, grund: f>4?1:0, akzent: f===2}; }
+/* art: 0 leer, 1 Strich, 2 Strich mit Punkt, 3 Punkt, 4 Kreuz, 5 halbe Kachel */
+var gefaerbt = {};
+function farbig(was, farbe){ var k = was+farbe; if(gefaerbt[k]) return gefaerbt[k]; var b = HAND[was], c = document.createElement('canvas'), s = Math.min(1, 420/b.width); c.width = b.width*s; c.height = b.height*s; var g = c.getContext('2d'); g.drawImage(b,0,0,c.width,c.height); g.globalCompositeOperation = 'source-in'; g.fillStyle = farbe; g.fillRect(0,0,c.width,c.height); return gefaerbt[k] = c; }
+function malen(g, x, y, s, k, F, extra){
+  g.save(); g.beginPath(); g.rect(x,y,s,s); g.clip();
+  g.fillStyle = k.grund ? F[2] : F[0]; g.fillRect(x,y,s,s);
+  var vorn = k.grund ? F[3] : F[1], st = farbig('strich', vorn), pk = farbig('punkt', k.akzent ? F[4] : vorn);
+  g.translate(x+s/2, y+s/2); g.rotate((k.dreh+(extra||0))*Math.PI/180);
+  var lang = s*1.62, dick = Math.max(s*.2, Math.min(s*.62, lang*st.height/st.width*1.35));
+  var strich = function(v){ g.drawImage(st, -lang/2, v-dick/2, lang, dick); }, punkt = function(px,py,d){ var q = pk.height/pk.width; g.drawImage(pk, px-d/2, py-d*q/2, d, d*q); };
+  if(k.art===1) strich(0);
+  if(k.art===2){ strich(-s*.2); punkt(0,s*.3,s*.36); }
+  if(k.art===3) punkt(0,0,s*.72);
+  if(k.art===4){ strich(0); g.rotate(Math.PI/2); strich(0); }
+  if(k.art===5){ g.fillStyle = k.grund?F[0]:F[2]; g.fillRect(-s,0,2*s,2*s); pk = farbig('punkt', F[4]); punkt(0,0,s*.5); }
+  g.restore();
+}
+var felder = [].map.call(document.querySelectorAll('canvas'), function(c){ return {c:c, d:c.dataset, maus:null, drall:{}, live:!!c.dataset.live, sicht:true}; });
+function zeichne(f){
+  if(!HAND.strich) return; var c = f.c, r = c.getBoundingClientRect(); if(r.width < 2) return;
+  var dpr = Math.min(2, devicePixelRatio||1), W = Math.round(r.width*dpr), H = Math.round(r.height*dpr); if(c.width!==W||c.height!==H){ c.width=W; c.height=H; }
+  var g = c.getContext('2d'), F = FARBEN[f.d.farbe], z = f.d.z ? +f.d.z : 0, sp = f.d.k ? +f.d.k : Math.max(3, Math.round(W/(H/z))), s = f.d.k && !z ? Math.max(W/sp, 1) : W/sp, zl = Math.ceil(H/s);
+  if(f.d.k && !f.d.fest){ sp = Math.max(4, Math.round(W/Math.max(W,H)*+f.d.k)); s = W/sp; zl = Math.ceil(H/s); }
+  f.s = s/dpr; f.sp = sp;
+  var fest = f.d.fest && f.d.fest.split(','), name = (f.d.name||'').replace(/[^\p{L}\d]/gu,'') || 'q', bewegt = false;
+  for(var j=0;j<zl;j++) for(var i=0;i<sp;i++){
+    var n = j*sp+i, k;
+    if(fest) k = {art:+fest[n]||0, dreh:[45,0,135,90,45,0,135,45,135][n], grund:0, akzent:+fest[n]===3};
+    else { var bu = name[(i + j*(sp%name.length===0?sp+1:sp)) % name.length]; k = kachel(bu); k.dreh += j%2*45; }
+    var e = f.drall[n]||0, ziel = 0; if(f.maus){ var dx = i+.5-f.maus[0], dy = j+.5-f.maus[1], a = Math.hypot(dx,dy); if(a<2.4) ziel = (2.4-a)*52; }
+    e += (ziel-e)*.14; if(Math.abs(ziel-e)>.3) bewegt = true; else e = ziel; f.drall[n] = e;
+    malen(g, Math.round(i*s), Math.round(j*s), Math.ceil(s), k, F, e + (f.roll||0)*(j%2?-1:1));
+  }
+  if(bewegt && !f.lauf){ f.lauf = true; requestAnimationFrame(function(){ f.lauf = false; zeichne(f); }); }
+}
+function alle(){ felder.forEach(zeichne); }
+document.querySelectorAll('.kacheln').forEach(function(b){ var n = +b.dataset.n; for(var i=0;i<Math.ceil(n);i++){ var c = document.createElement('canvas'); b.appendChild(c); if(n-i<1) c.style.clipPath = 'inset(0 50% 0 0)'; felder.push({c:c,d:{name:'querstrich'[i%10],k:1,farbe:'gelb',eine:1},drall:{}}); } });
+var alt = zeichne; zeichne = function(f){ if(!f.d.eine) return alt(f); if(!HAND.strich) return; var r = f.c.getBoundingClientRect(), W = Math.round(r.width*Math.min(2,devicePixelRatio||1)); f.c.width = f.c.height = W; var k = kachel(f.d.name); malen(f.c.getContext('2d'),0,0,W,k,FARBEN.gelb,0); };
+HAND.bei(function(){ gefaerbt = {}; alle(); });
+document.getElementById('name').addEventListener('input', function(){ var v = this.value.trim() || 'querstrich'; felder.forEach(function(f){ if(f.live){ f.d.name = v; zeichne(f); } }); });
+if(!RUHIG) felder.forEach(function(f){ if(f.d.eine) return;
+  f.c.addEventListener('pointermove', function(e){ if(e.pointerType==='touch') return; var r = f.c.getBoundingClientRect(); f.maus = [(e.clientX-r.left)/f.s,(e.clientY-r.top)/f.s]; if(!f.lauf) zeichne(f); });
+  f.c.addEventListener('pointerleave', function(){ f.maus = null; if(!f.lauf) zeichne(f); }); });
+/* Am Telefon dreht das Scrollen die Reihen gegeneinander */
+if(!RUHIG && matchMedia('(hover: none)').matches){ var dran = false; addEventListener('scroll', function(){ if(dran) return; dran = true; requestAnimationFrame(function(){ dran = false; felder.forEach(function(f){ if(f.d.eine) return; var r = f.c.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; f.roll = (r.top+r.height/2-innerHeight/2)*.09; zeichne(f); }); }); }, {passive:true}); }
+addEventListener('resize', alle);
+</script>
+</body>
+</html>

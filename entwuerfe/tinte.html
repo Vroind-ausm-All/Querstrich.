@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de" data-technik="tinte">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf Tinte</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Ysabeau;font-weight:1 1000;font-display:swap;src:url(schrift/ysabeau.woff2) format('woff2')}
+:root{color-scheme:light;--weiss:#fff;--blau:#16289a;--tief:#101d74;--gross:clamp(3rem,min(10.2vw,18vh),11rem)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:4rem}
+body{background:var(--weiss);color:var(--blau);font:400 1.3rem/1.5 Ysabeau,'Gill Sans',sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.25em}
+img{display:block;width:100%}
+.w{width:min(80rem,100% - 2.5rem);margin-inline:auto}
+@media(min-width:60rem){.w{width:min(80rem,100% - 9rem)}}
+h1,h2,.zahl{font-weight:250;letter-spacing:-.022em;line-height:.98}
+h1{font-size:var(--gross);line-height:.9}
+h2{font-size:clamp(2.7rem,6.6vw,6.2rem);text-wrap:balance}
+h3{font-weight:350;font-size:clamp(1.9rem,3.2vw,2.9rem);line-height:1.05;letter-spacing:-.01em}
+:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+.zug{position:absolute;pointer-events:none;background:var(--blau);aspect-ratio:var(--strich-r,4.7);-webkit-mask:var(--strich) 50%/100% 100% no-repeat;mask:var(--strich) 50%/100% 100% no-repeat}
+.klecks{display:inline-block;background:currentColor;aspect-ratio:var(--punkt-r,1);-webkit-mask:var(--punkt) 50%/contain no-repeat;mask:var(--punkt) 50%/contain no-repeat}
+
+header{position:sticky;top:0;z-index:20;mix-blend-mode:multiply}
+header .w{display:flex;align-items:baseline;gap:2.2rem;padding-block:1.3rem}
+.marke{font-weight:500;font-size:1.7rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.marke .klecks{height:.3em;margin-left:.05em}
+header a{text-decoration:none}
+header nav{display:flex;gap:2.2rem}
+header a:hover{text-decoration:underline}
+@media(max-width:46rem){header nav{display:none}}
+
+.held{position:relative;min-height:calc(100svh - 4.5rem);display:grid;grid-template-rows:auto minmax(clamp(9rem,17vw,17rem),1fr) auto;padding:clamp(1rem,3vh,2.5rem) 0 clamp(2.5rem,6vh,4.5rem)}
+.mitte{position:relative}
+.held .zug{width:122vw;left:-9vw;top:50%;translate:0 -50%;rotate:-7deg}
+.los .held .zug{animation:zug 1.7s cubic-bezier(.45,0,.2,1) .25s backwards}
+@keyframes zug{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -2% -20% 0)}}
+.held h1{position:relative;z-index:2}
+.held .unten{position:relative;z-index:2;display:grid;gap:2rem 5rem;align-items:end}
+.held .zwei{font-size:var(--gross);font-weight:250;letter-spacing:-.022em;line-height:.9;white-space:nowrap}
+.held .zwei .klecks{height:.36em;margin-left:.02em;translate:0 .1em}
+.los .held .klecks{animation:tropf .5s cubic-bezier(.2,1.5,.4,1) 1.9s backwards}
+@keyframes tropf{from{scale:0}}
+.held p{max-width:33ch}
+@media(min-width:64rem){.held .unten{grid-template-columns:auto minmax(0,1fr)}.held p{padding-bottom:.9rem;justify-self:end}}
+.knopf{display:inline-block;white-space:nowrap;font:inherit;font-weight:500;text-decoration:none;color:var(--weiss);background:var(--blau);border:0;border-radius:99px;padding:.85rem 1.9rem;margin-top:1.3rem;cursor:pointer;transition:background .3s}
+.knopf:hover{background:var(--tief)}
+
+.werke{position:relative;padding:clamp(5rem,16vh,12rem) 0}
+.werk{position:relative;display:grid;gap:1.6rem;margin-top:clamp(6rem,19vh,14rem)}
+.werk .t{position:relative;z-index:2}
+.werk p{max-width:31ch;margin-top:.9rem}
+.bild{position:relative;isolation:isolate;overflow:hidden;background:var(--blau)}
+.bild img{aspect-ratio:16/11;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:screen;transition:filter .7s}
+.bild:hover img,.bild:focus-within img,.bild.farbe img{filter:none;mix-blend-mode:normal}
+.werk .zug{z-index:3;mix-blend-mode:multiply}
+@media(min-width:60rem){.werk{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 1.5rem;align-items:end}
+.werk:nth-of-type(1) .bild{grid-column:5/13}.werk:nth-of-type(1) .t{grid-column:1/5;grid-row:1}
+.werk:nth-of-type(2) .bild{grid-column:1/8}.werk:nth-of-type(2) .t{grid-column:9/13;align-self:start}
+.werk:nth-of-type(3) .bild{grid-column:4/13}.werk:nth-of-type(3) .t{grid-column:1/4;grid-row:1}}
+.werk:nth-of-type(1) .zug{width:52%;left:-16%;top:6%;rotate:-19deg}
+.werk:nth-of-type(2) .zug{width:58%;right:-20%;bottom:-9%;rotate:171deg}
+.werk:nth-of-type(3) .zug{width:46%;right:-15%;top:-9%;rotate:188deg}
+@media(max-width:59.99rem){.werk .zug{width:78%!important;top:auto!important;bottom:-6.4rem!important}.werk{margin-top:9.5rem}.werk .bild{order:-1}.held .zug{width:190vw;left:-22vw}}
+
+.ich{position:relative;background:var(--blau);color:#fff;margin-top:clamp(6rem,14vh,10rem);padding:clamp(2rem,6vh,5rem) 0 clamp(5rem,14vh,10rem)}
+.ich::before{content:"";position:absolute;left:-4vw;right:-4vw;height:clamp(6rem,16vw,15rem);bottom:calc(100% - clamp(2.4rem,7.4vw,7rem));background:var(--blau);-webkit-mask:var(--strich) 0 50%/150% 100% no-repeat;mask:var(--strich) 0 50%/150% 100% no-repeat}
+.ich .w{position:relative;display:grid;gap:3rem 6rem;align-items:center}
+.ich p{font-size:clamp(1.5rem,2.5vw,2.2rem);line-height:1.32;font-weight:300;max-width:27ch;margin-top:1.8rem}
+.portrait{aspect-ratio:4/5;background:#2b3cae;display:grid;place-items:center;color:#c4ccf5}
+.hat-foto .portrait{background:var(--foto) 50%/cover;color:transparent}
+@media(min-width:60rem){.ich .w{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}}
+
+.ablauf{padding:clamp(6rem,17vh,12rem) 0}
+.ablauf ol{list-style:none;padding:0;display:grid;gap:3.5rem;margin-top:clamp(3rem,9vh,6rem)}
+.ablauf li{display:grid;grid-template-rows:auto auto;gap:1.6rem}
+.ablauf .klecks{height:var(--g)}
+.ablauf p{max-width:27ch;margin-top:.5rem}
+@media(min-width:52rem){.ablauf ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem;align-items:end}.ablauf li{grid-template-rows:auto 9.5rem}}
+
+.preise{padding-bottom:clamp(6rem,17vh,12rem)}
+.preis{display:grid;gap:.6rem 3rem;margin-top:clamp(3rem,9vh,6rem);align-items:baseline}
+.zahl{font-size:clamp(3.4rem,9vw,9rem);white-space:nowrap}
+.preis p{max-width:34ch;margin-top:.6rem}
+@media(min-width:60rem){.preis{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+
+.kontakt{position:relative;overflow:clip;min-height:min(62vw,74rem);display:grid;align-content:center;padding:clamp(6rem,14vh,9rem) 0}
+.kontakt>.klecks{position:absolute;color:var(--blau);width:clamp(56rem,68vw,80rem);aspect-ratio:var(--punkt-r,1);left:50%;top:50%;translate:-50% -50%}
+.kontakt .w{position:relative;color:#fff;display:grid;justify-items:center;text-align:center}
+.kontakt h2{font-size:clamp(2.4rem,5vw,5rem)}
+/* Eigener Punkt mit Lücken: ruhiger Grund hinter der Schrift */
+.eigener-punkt .kontakt .w::before{content:"";position:absolute;z-index:-1;width:min(39rem,100%);aspect-ratio:1;background:radial-gradient(closest-side,var(--blau) 66%,transparent);left:50%;top:50%;translate:-50% -50%}
+.kontakt .w{z-index:1}
+.kontakt form{display:grid;gap:1.2rem;width:min(34rem,100%);margin-top:2.5rem}
+.kontakt textarea,.kontakt input{width:100%;background:none;border:0;border-bottom:1px solid #aeb9f3;color:#fff;font:inherit;padding:.7rem 0;text-align:center;border-radius:0;resize:none}
+.kontakt ::placeholder{color:#c9d1fa}
+.kontakt .knopf{background:#fff;color:var(--blau);justify-self:center}
+footer{padding:2rem 0}
+footer .w{display:flex;flex-wrap:wrap;gap:.6rem 2rem}
+footer span{margin-right:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+<script src="hand.js"></script>
+</head>
+<body>
+<header><div class="w"><a class="marke" href="#oben" aria-label="querstrich, Startseite">querstrich<i class="klecks"></i></a><nav aria-label="Hauptnavigation"><a href="#arbeiten">Arbeiten</a><a href="#ich">Über mich</a><a href="#preise">Preise</a></nav><a href="#kontakt">Gespräch</a></div></header>
+<main id="oben">
+<section class="held">
+  <div class="w"><h1 aria-label="Ihre Arbeit. Auf den Punkt.">Ihre Arbeit.</h1></div>
+  <div class="mitte"><div class="zug" data-tief=".06"></div></div>
+  <div class="w unten"><div class="zwei" aria-hidden="true">Auf den Punkt<i class="klecks"></i></div><div><p>Wenn Sie von Ihrer Arbeit erzählen, höre ich, was Ihnen wichtig ist. Genau dort beginne ich mit der Gestaltung.</p><a class="knopf" href="#kontakt">Erstgespräch anfragen</a></div></div></section>
+
+<section class="werke" id="arbeiten"><div class="w"><h2>Drei Projekte,<br>drei Tonlagen.</h2><p style="max-width:34ch;margin-top:1.4rem">Meine Seite kommt mit einer einzigen Farbe aus. Ihre bekommt die eigene.</p>
+  <article class="werk"><div class="t"><h3>Coaching with Maria</h3><p>„Das kenne ich.“ Mit einer Frage findet der Besucher seinen Einstieg ins Coaching.</p></div><div class="bild" tabindex="0"><img src="bild/maria.jpg" alt="Startseite Coaching with Maria"></div><div class="zug" data-tief="-.05"></div></article>
+  <article class="werk"><div class="bild" tabindex="0"><img src="bild/sharemics.jpg" alt="Startseite Sharemics"></div><div class="t"><h3>Sharemics</h3><p>Glasur, Licht, viel Weißraum. Wer die Schale selbst drehen möchte, findet neben dem Shop den nächsten Kurs.</p></div><div class="zug" data-tief=".05"></div></article>
+  <article class="werk"><div class="t"><h3>33ter Sonnenstrahl</h3><p>Beim Scrollen geht die Sonne auf. Zugesagt wird in drei Schritten.</p></div><div class="bild" tabindex="0"><img src="bild/sonnenstrahl.jpg" alt="Startseite 33ter Sonnenstrahl"></div><div class="zug" data-tief="-.05"></div></article>
+</div></section>
+
+<section class="ich" id="ich"><div class="w"><div><h2>Ich höre hin.</h2><p>Im Betrieb höre ich, welche Frage am Telefon immer wieder kommt. Oft wird genau daraus die erste Zeile Ihrer Website. Ich schreibe, gestalte und entwickle sie selbst.</p><p>Vasco Rieker, Mediengestalter in Stuttgart</p></div><div class="portrait">Platz für Ihr Porträt</div></div></section>
+
+<section class="ablauf"><div class="w"><h2>Vom Gespräch zur Website.</h2><ol>
+  <li><i class="klecks" style="--g:1.4rem"></i><div><h3>Zuhören</h3><p>Wir klären Ziel, Umfang und Festpreis. Woche 1.</p></div></li>
+  <li><i class="klecks" style="--g:5rem"></i><div><h3>Gestalten</h3><p>Sie sehen die Startseite zuerst. Ihr Feedback gibt die Richtung vor. Woche 2 bis 3.</p></div></li>
+  <li><i class="klecks" style="--g:11rem"></i><div><h3>Veröffentlichen</h3><p>Ich baue und teste die Website. Bei der Übergabe zeige ich Ihnen die Pflege. Woche 3 bis 6.</p></div></li></ol></div></section>
+
+<section class="preise" id="preise"><div class="w"><h2>Was kostet Ihre Website?</h2>
+  <div class="preis"><div class="zahl">390 €</div><div><h3>Website-Check</h3><p>Ich prüfe Tempo, Bedienung und Auffindbarkeit. Sie bekommen die Auswertung schriftlich.</p></div></div>
+  <div class="preis"><div class="zahl">4.900 €</div><div><h3>Business-Website</h3><p>8 bis 12 individuell gestaltete Seiten mit Texten aus Ihrem Betrieb, Schulung und drei Monaten Betreuung.</p></div></div>
+  <div class="preis"><div class="zahl">ab 9.500 €</div><div><h3>Individuell</h3><p>Shop, Buchung oder Schnittstelle. Sie testen einen klickbaren Prototyp, bevor ich die Lösung entwickle.</p></div></div>
+  <p style="margin-top:3.5rem">Alle Preise netto. Den Festpreis erhalten Sie vor Projektbeginn im Angebot.</p></div></section>
+
+<section class="kontakt" id="kontakt"><i class="klecks"></i><i class="klecks"></i><div class="w"><h2>Was macht Ihren<br>Betrieb aus?</h2><form onsubmit="return false"><textarea aria-label="Nachricht" rows="2" placeholder="Schreiben Sie, wie Sie es am Telefon sagen würden."></textarea><input aria-label="E-Mail oder Telefon" placeholder="E-Mail oder Telefon"><button class="knopf">Absenden</button></form></div></section>
+</main>
+<footer><div class="w"><span>querstrich. Vasco Rieker, Stuttgart</span><a href="#oben">Impressum</a><a href="#oben">Datenschutz</a></div></footer>
+<script>
+HAND.bei(function(){ document.documentElement.classList.add('los'); });
+/* Die Züge schwimmen beim Scrollen leicht gegen den Inhalt */
+if(!RUHIG){ var zuege = [].slice.call(document.querySelectorAll('.zug')), dran = false;
+  var los = function(){ dran = false; zuege.forEach(function(z){ var r = z.parentElement.getBoundingClientRect(); if(r.bottom < -300 || r.top > innerHeight+300) return; z.style.transform = 'translate3d(0,'+((r.top+r.height/2-innerHeight/2)*z.dataset.tief).toFixed(1)+'px,0)'; }); };
+  addEventListener('scroll', function(){ if(!dran){ dran = true; requestAnimationFrame(los); } }, {passive:true}); los(); }
+/* Am Telefon kommt die Farbe, wenn das Bild in der Mitte steht */
+if(matchMedia('(hover: none)').matches && 'IntersectionObserver' in window){ var io = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('farbe', e.isIntersecting); }); }, {rootMargin:'-42% 0px -42% 0px'}); document.querySelectorAll('.bild').forEach(function(b){ io.observe(b); }); }
+</script>
+</body>
+</html>

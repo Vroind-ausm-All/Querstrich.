@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de" data-stil="korrektur">
+<head>
+<meta charset="utf-8">
+<title>Vier Richtungen</title>
+<meta name="claude:search" content="Werkbank zum Stilvergleich für die Website von querstrich. Vier ausgearbeitete Startseiten (Korrekturfahne, Baukasten, Tinte, Handdruck) in einer Vorschau, umschaltbar zwischen Rechner und Telefon. Eigener Strich und Punkt lassen sich zeichnen oder als Foto vom Papier laden und erscheinen sofort in allen vier Entwürfen.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Familjen Grotesk';font-weight:400 700;font-display:swap;src:url(schrift/familjen-grotesk.woff2) format('woff2')}
+:root{color-scheme:light;--grund:#fff;--text:#17171b;--leise:#5c5c64;--zeichen:#d3202c;--feld:#f0f0f2;--auf:#fff}
+:root[data-stil=baukasten]{--grund:#ffd21c;--text:#121212;--leise:#4d3f00;--zeichen:#121212;--feld:#ffe46b;--auf:#ffd21c}
+:root[data-stil=tinte]{--grund:#16289a;--text:#fff;--leise:#ccd4ff;--zeichen:#16289a;--feld:#2a3cb0;--auf:#16289a}
+:root[data-stil=druck]{--grund:#f03a26;--text:#061413;--leise:#2a0a06;--zeichen:#00717a;--feld:#ff7361;--auf:#f03a26}
+*{box-sizing:border-box;margin:0;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--grund);color:var(--text);font:1rem/1.5 'Familjen Grotesk',Arial,sans-serif;transition:background .35s,color .35s;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+h1{font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1;letter-spacing:-.04em;font-weight:600}
+h2{font-size:1.5rem;line-height:1.1;letter-spacing:-.03em;font-weight:600}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.werk{display:grid;gap:1.6rem;padding:1.25rem;max-width:110rem;margin:auto}
+.kopf{display:grid;gap:1.1rem}
+.wahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;border:0;padding:0}
+.wahl button{min-height:48px;padding:.6rem .9rem;border:2px solid var(--text);background:none;font-weight:600;font-size:1.05rem;letter-spacing:-.01em;cursor:pointer;text-align:left}
+.wahl button[aria-pressed=true]{background:var(--text);color:var(--auf)}
+.knopf{min-height:44px;padding:.5rem .95rem;border:2px solid var(--text);background:none;font-weight:600;cursor:pointer;display:inline-flex;align-items:center}
+.knopf:hover,.wahl button:hover{background:var(--feld)}
+.wahl button[aria-pressed=true]:hover,.knopf[aria-pressed=true]{background:var(--text);color:var(--auf)}
+.knopf input{position:absolute;width:1px;height:1px;opacity:0}
+.knopf:focus-within{outline:3px solid var(--text);outline-offset:3px}
+.reihe{display:flex;flex-wrap:wrap;gap:.4rem}
+
+.schau{position:relative;display:grid;gap:.6rem;align-content:start}
+.rahmen{position:relative;overflow:hidden;background:var(--feld);height:min(78vh,52rem)}
+.rahmen iframe{position:absolute;top:0;left:0;border:0;background:#fff;transform-origin:0 0}
+.schau.gross{position:fixed;inset:0;z-index:50;background:var(--grund);padding:.6rem;grid-template-rows:auto minmax(0,1fr)}
+.schau.gross .rahmen{height:auto}
+
+.blatt{display:grid;gap:.9rem}
+.felder{display:grid;grid-template-columns:minmax(0,1fr) 6.2rem;gap:.7rem;align-items:start}
+.pad{position:relative;background:#fff;outline:2px solid var(--text);outline-offset:-2px;color:#55555c}
+.pad canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+.pad span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;font-size:.95rem;padding:.4rem;line-height:1.2}
+.pad.zeichnet span{display:none}
+.unter{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem}
+#meldung{min-height:1.5em;font-weight:500}
+.leise{color:var(--leise)}
+
+.steck{display:grid;gap:1rem}
+.steck>p{font-size:1.2rem;line-height:1.35;letter-spacing:-.012em;max-width:36ch}
+dl{display:grid;grid-template-columns:6.2rem minmax(0,1fr);gap:.55rem 1rem}
+dt{font-weight:600}
+dd{margin:0}
+.farben{display:flex;height:2.2rem}
+.farben i{flex:1;box-shadow:inset 0 0 0 1px #0002}
+.tipps{display:grid;gap:.5rem;padding-left:1.2rem;max-width:46ch}
+@media(min-width:62rem){.werk{grid-template-columns:24rem minmax(0,1fr);gap:1.6rem 2rem;padding:1.6rem 2rem}.kopf,.blatt,.steck,.anleitung{grid-column:1}.schau{grid-column:2;grid-row:1/6;position:sticky;top:1.6rem;align-self:start}.rahmen{height:calc(100vh - 7rem)}.wahl button{padding-inline:.8rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="werk">
+  <div class="kopf"><h1>Vier Richtungen für querstrich</h1>
+    <div class="wahl" id="wahl" role="group" aria-label="Richtung wählen"></div></div>
+
+  <section class="schau" id="schau" aria-label="Vorschau">
+    <div class="reihe"><button class="knopf" id="rechner" type="button">Rechner</button><button class="knopf" id="telefon" type="button">Telefon</button><button class="knopf" id="gross" type="button" style="margin-left:auto">Groß ansehen</button></div>
+    <div class="rahmen" id="rahmen"></div></section>
+
+  <section class="blatt"><h2>Ihr Strich, Ihr Punkt</h2>
+    <p class="leise">Zeichnen Sie mit Finger, Stift oder Maus. Oder laden Sie ein Foto Ihrer Zeichnung auf Papier. Alle vier Entwürfe übernehmen Ihre Zeichen sofort.</p>
+    <div class="reihe" id="werkzeug" role="group" aria-label="Werkzeug"></div>
+    <div class="felder">
+      <div><div class="pad" id="p-strich"><canvas width="1500" height="420" aria-label="Zeichenfeld für den Strich"></canvas><span>Strich, von links nach rechts</span></div>
+        <div class="unter"><label class="knopf">Foto laden<input type="file" id="f-strich" accept="image/*"></label><button class="knopf" type="button" data-weg="strich" hidden>Verwerfen</button></div></div>
+      <div><div class="pad" id="p-punkt"><canvas width="560" height="560" aria-label="Zeichenfeld für den Punkt"></canvas><span>Punkt</span></div>
+        <div class="unter"><label class="knopf">Foto<input type="file" id="f-punkt" accept="image/*"></label><button class="knopf" type="button" data-weg="punkt" hidden>Weg</button></div></div>
+    </div>
+    <div class="unter"><label class="knopf">Porträt einsetzen<input type="file" id="f-foto" accept="image/*"></label><button class="knopf" type="button" data-weg="foto" hidden>Porträt entfernen</button></div>
+    <p id="meldung" role="status"></p></section>
+
+  <section class="steck" id="steck" aria-live="polite"></section>
+
+  <section class="blatt anleitung"><h2>So wird das Foto gut</h2>
+    <ul class="tipps"><li>Weißes Papier ohne Linien, dunkle oder kräftige Farbe.</li><li>Tageslicht von der Seite, kein Blitz, kein Schatten der Hand.</li><li>Gerade von oben, nur Papier im Bild, ein Zeichen pro Foto.</li><li>Machen Sie zwanzig Striche und nehmen Sie den besten.</li></ul>
+    <p class="leise">Ihre Zeichen bleiben in diesem Browser. Ohne eigene Zeichen sehen Sie Platzhalter, die ich am Rechner erzeugt habe.</p></section>
+</main>
+<script>
+{
+const STILE = {
+  korrektur:{name:'Korrekturfahne', idee:'Ihr Stift streicht alles, was auch bei jedem anderen stehen könnte. Übrig bleibt, was zählt.', farben:['#ffffff','#17171b','#d3202c','#1c4db8'],
+    d:[['Schrift','Source Serif 4, wie im gesetzten Buch'],['Von Hand','Durchstreichungen, Kringel, Haken und Randnotizen in Ihrer Handschrift'],['Aufwand','Ein Nachmittag mit Rotstift und Papier'],['Mitmachen','Besucher fügen ihren eigenen Websitetext ein und sehen, was davon stehen bleibt'],['Risiko','Mit gesetzten Randnotizen wirkt es nach Verlag. Erst Ihre Handschrift macht es persönlich.']]},
+  baukasten:{name:'Baukasten', idee:'Aus einem Strich und einem Punkt entsteht für jeden Betrieb ein eigenes Muster, gebaut aus den Buchstaben seines Namens.', farben:['#ffd21c','#121212','#1652f0','#ffffff'],
+    d:[['Schrift','Familjen Grotesk, eng und groß gesetzt'],['Von Hand','Sechs bis zwölf Formen, mit dem Messer aus Papier geschnitten'],['Aufwand','Ein bis zwei Tage für einen stimmigen Formensatz'],['Mitmachen','Besucher tippen ihren Firmennamen ein und bekommen ihr Muster'],['Risiko','Sehr laut. Die Formen müssen genau sitzen, sonst wirkt es wie ein Spielplatz.']]},
+  tinte:{name:'Tinte', idee:'Ein einziger großer Pinselstrich trägt die ganze Seite. Eine Farbe, viel Ruhe.', farben:['#16289a','#5a68bd','#aeb6e2','#ffffff'],
+    d:[['Schrift','Ysabeau, sehr leicht und sehr groß'],['Von Hand','Ein breiter Pinselstrich und einige Kleckse, auf gutem Papier und hoch aufgelöst gescannt'],['Aufwand','Wenige Stunden, dafür viele Versuche'],['Mitmachen','Projektbilder wechseln beim Berühren vom Tintenblau in ihre eigene Farbe'],['Risiko','Pinselstriche haben viele. Der Entwurf trägt nur, wenn Ihrer außergewöhnlich gut ist.']]},
+  druck:{name:'Handdruck', idee:'Strich und Punkt werden Druckstöcke. Zwei Farben überlagern sich, und jeder Abzug sitzt ein wenig anders.', farben:['#e6e5e0','#f03a26','#00717a','#061413'],
+    d:[['Schrift','Bowlby One wie Plakatlettern, dazu Radio Canada Big'],['Von Hand','Druckstöcke aus Linol oder Kartoffel, später eigene Buchstaben'],['Aufwand','Ein Wochenende mit Linol, Walze und Farbe'],['Mitmachen','Besucher ziehen per Knopf einen neuen Abzug'],['Risiko','Die auffälligste Richtung. Zu stillen Branchen passt sie weniger.']]}
+};
+const $ = i => document.getElementById(i), wurzel = document.documentElement, namen = Object.keys(STILE);
+let hand = {}, stil = 'korrektur', frame = null, geraet = null;
+try{ hand = JSON.parse(localStorage.getItem('qs-hand')) || {}; }catch(e){}
+
+/* ── Vorschau ── */
+const schicken = () => { if(frame && frame.contentWindow) frame.contentWindow.postMessage({hand}, '*'); };
+function passen(){
+  if(!frame) return; const r = $('rahmen'), W = r.clientWidth, H = r.clientHeight, tel = geraet === 'telefon';
+  const b = tel ? Math.min(W, 390) : Math.max(1280, W), s = tel ? 1 : W/b;
+  frame.style.width = b+'px'; frame.style.height = H/s+'px'; frame.style.transform = `scale(${s})`; frame.style.left = tel ? (W-b)/2+'px' : 0;
+}
+function geraetSetzen(g){ geraet = g; $('rechner').setAttribute('aria-pressed', g === 'rechner'); $('telefon').setAttribute('aria-pressed', g === 'telefon'); passen(); }
+function zeigen(n){
+  if(!STILE[n]) n = 'korrektur'; stil = n; wurzel.dataset.stil = n; const S = STILE[n];
+  document.querySelectorAll('#wahl button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === n));
+  const neu = document.createElement('iframe'); neu.title = 'Entwurf ' + S.name; neu.src = n + '.html'; $('rahmen').replaceChildren(neu); frame = neu; passen();
+  $('steck').innerHTML = `<h2>${S.name}</h2><p>${S.idee}</p><div class="farben" aria-hidden="true">${S.farben.map(f => `<i style="background:${f}"></i>`).join('')}</div><dl>${S.d.map(([a,b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+  Object.values(pads).forEach(p => p.malen());
+}
+addEventListener('message', e => { if(frame && e.source === frame.contentWindow && e.data && e.data.bereit) schicken(); });
+$('wahl').innerHTML = namen.map(n => `<button type="button" data-s="${n}">${STILE[n].name}</button>`).join('');
+$('wahl').addEventListener('click', e => { const n = e.target.dataset.s; if(n){ history.replaceState(null, '', '#'+n); zeigen(n); } });
+$('rechner').addEventListener('click', () => geraetSetzen('rechner')); $('telefon').addEventListener('click', () => geraetSetzen('telefon'));
+const grossSetzen = an => { $('schau').classList.toggle('gross', an); $('gross').textContent = an ? 'Zurück' : 'Groß ansehen'; document.body.style.overflow = an ? 'hidden' : ''; passen(); };
+$('gross').addEventListener('click', () => grossSetzen(!$('schau').classList.contains('gross')));
+addEventListener('keydown', e => { if(e.key === 'Escape') grossSetzen(false); });
+addEventListener('resize', passen); addEventListener('hashchange', () => zeigen(location.hash.slice(1)));
+
+/* ── Merken und verteilen ── */
+function setzen(was, url){
+  if(url) hand[was] = url; else delete hand[was];
+  try{ localStorage.setItem('qs-hand', JSON.stringify(hand)); }catch(e){}
+  document.querySelector(`[data-weg=${was}]`).hidden = !hand[was]; schicken();
+}
+const melden = t => { $('meldung').textContent = t; };
+
+/* ── Werkzeuge ── */
+const WERKZEUG = {stift:'Stift', pinsel:'Pinsel', messer:'Messer'}; let werkzeug = 'stift';
+const HINWEIS = {stift:'Mehrmals übereinander zeichnen macht den Strich satter.', pinsel:'Schnell gezogen läuft der Pinsel trocken.', messer:'Umfahren Sie die Form. Die Fläche füllt sich.'};
+const korn = new Float32Array(512*512); { const a = Float32Array.from(korn, () => Math.random()); for(let y=0;y<512;y++) for(let x=0;x<512;x++){ let s=0; for(let j=-1;j<2;j++) for(let i=-1;i<2;i++) s += a[((y+j)&511)*512+((x+i)&511)]; korn[y*512+x] = s/9; } }
+$('werkzeug').innerHTML = Object.entries(WERKZEUG).map(([k,v]) => `<button class="knopf" type="button" data-w="${k}" aria-pressed="${k===werkzeug}">${v}</button>`).join('') + '<button class="knopf" type="button" id="zurueck" disabled>Rückgängig</button>';
+$('werkzeug').addEventListener('click', e => { const w = e.target.dataset.w; if(!w) return; werkzeug = w; document.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === w)); melden(HINWEIS[w]); });
+
+/* Schneidet auf die Zeichnung zu und gibt ein PNG nur mit Deckung zurück */
+function zuschneiden(c, max){
+  const g = c.getContext('2d'), d = g.getImageData(0,0,c.width,c.height).data; let x0=1e9,y0=1e9,x1=-1,y1=-1;
+  for(let y=0;y<c.height;y++) for(let x=0;x<c.width;x++) if(d[(y*c.width+x)*4+3] > 40){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+  if(x1-x0 < 8 || y1-y0 < 3) return null;
+  const b = x1-x0+1, h = y1-y0+1, s = Math.min(1, max/b), o = document.createElement('canvas'); o.width = Math.round(b*s); o.height = Math.max(1, Math.round(h*s));
+  o.getContext('2d').drawImage(c, x0,y0,b,h, 0,0,o.width,o.height); return o.toDataURL('image/png');
+}
+const verlauf = [];
+function pad(was){
+  const kasten = $('p-'+was), c = kasten.querySelector('canvas'), g = c.getContext('2d'), blatt = document.createElement('canvas'); blatt.width = c.width; blatt.height = c.height;
+  const b = blatt.getContext('2d', {willReadFrequently:true}); let weg = null, tinte = 1, borsten = null, vorher = null;
+  const P = {blatt, malen(){ g.clearRect(0,0,c.width,c.height); g.drawImage(blatt,0,0); g.globalCompositeOperation = 'source-in'; g.fillStyle = getComputedStyle(wurzel).getPropertyValue('--zeichen'); g.fillRect(0,0,c.width,c.height); g.globalCompositeOperation = 'source-over'; },
+    leeren(){ b.clearRect(0,0,c.width,c.height); kasten.classList.remove('zeichnet'); P.malen(); },
+    bild(i){ P.leeren(); const s = Math.min(c.width*.94/i.width, c.height*.9/i.height); b.drawImage(i, (c.width-i.width*s)/2, (c.height-i.height*s)/2, i.width*s, i.height*s); kasten.classList.add('zeichnet'); P.malen(); },
+    fertig(){ const u = zuschneiden(blatt, was === 'strich' ? 1500 : 560); setzen(was, u); }};
+  const ort = e => { const r = c.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*c.width, y:(e.clientY-r.top)/r.height*c.height, p:e.pointerType === 'pen' ? e.pressure : .5, t:e.timeStamp}; };
+  const G = c.width/c.getBoundingClientRect().width || 3;
+  function zug(a, z){
+    const l = Math.hypot(z.x-a.x, z.y-a.y); if(l < .5) return; b.fillStyle = '#000';
+    if(werkzeug === 'stift'){ const R = Math.max(6, 2.7*G)*(.6+z.p*.8); for(let s=0;s<l;s+=1.6){ const x = a.x+(z.x-a.x)*s/l, y = a.y+(z.y-a.y)*s/l; for(let k=0;k<36;k++){ const w = Math.random()*6.283, r = Math.sqrt(Math.random())*R, px = x+Math.cos(w)*r, py = y+Math.sin(w)*r; if(korn[((py|0)&511)*512+((px|0)&511)] > .41+.13*(r/R)) b.fillRect(px-.9, py-.9, 1.9, 1.9); } } }
+    if(werkzeug === 'pinsel'){ const v = l/Math.max(1, z.t-a.t), R = Math.max(16, 9.5*G)*(was === 'punkt' ? .8 : 1)*(.7+z.p*.6); tinte = Math.max(0, tinte - l/(c.width*1.15)*(.7+v*.12)); const w = Math.atan2(z.y-a.y, z.x-a.x), nx = -Math.sin(w), ny = Math.cos(w); b.lineCap = 'round';
+      borsten.forEach(q => { if(q.trocken > tinte*1.25+.02) { q.x = null; return; } const x = z.x+nx*q.o*R, y = z.y+ny*q.o*R, ax = q.x === null ? a.x+nx*q.o*R : q.x, ay = q.x === null ? a.y+ny*q.o*R : q.y; b.globalAlpha = Math.min(1,.55+tinte*.45); b.lineWidth = q.d*R*(.55+.45*tinte); b.beginPath(); b.moveTo(ax,ay); b.lineTo(x,y); b.stroke(); q.x = x; q.y = y; }); b.globalAlpha = 1; }
+  }
+  c.addEventListener('pointerdown', e => { e.preventDefault(); try{ c.setPointerCapture(e.pointerId); }catch(x){} const o = ort(e); weg = [o]; verlauf.push({was, d:b.getImageData(0,0,c.width,c.height), alt:hand[was]}); if(verlauf.length > 12) verlauf.shift(); $('zurueck').disabled = false; kasten.classList.add('zeichnet');
+    tinte = 1; borsten = Array.from({length:64}, () => { const o = Math.random()*2-1; return {o, d:.05+Math.random()*.09, trocken:Math.random()*.95+Math.abs(o)*.12, x:null, y:null}; }); vorher = werkzeug === 'messer' ? b.getImageData(0,0,c.width,c.height) : null; });
+  c.addEventListener('pointermove', e => { if(!weg) return; const l = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (l.length ? l : [e]).forEach(x => { const o = ort(x); zug(weg[weg.length-1], o); weg.push(o); });
+    if(vorher){ b.putImageData(vorher,0,0); b.fillStyle = '#000'; b.beginPath(); weg.forEach((q,i) => i ? b.lineTo(q.x,q.y) : b.moveTo(q.x,q.y)); b.fill('nonzero'); } P.malen(); });
+  const ende = () => { if(!weg) return; weg = null; P.fertig(); }; c.addEventListener('pointerup', ende); c.addEventListener('pointercancel', ende);
+  P.zurueckholen = v => { b.putImageData(v.d,0,0); P.malen(); };
+  return P;
+}
+const pads = {strich:pad('strich'), punkt:pad('punkt')};
+$('zurueck').addEventListener('click', () => { const v = verlauf.pop(); if(!v) return; pads[v.was].zurueckholen(v); setzen(v.was, v.alt); if(!v.alt) $('p-'+v.was).classList.remove('zeichnet'); $('zurueck').disabled = !verlauf.length; });
+document.querySelectorAll('[data-weg]').forEach(k => k.addEventListener('click', () => { const w = k.dataset.weg; if(pads[w]) pads[w].leeren(); setzen(w, null); melden(w === 'foto' ? 'Porträt entfernt.' : 'Der Platzhalter ist zurück.'); }));
+
+/* ── Foto vom Papier: Licht ausgleichen, Farbe vom Papier trennen, gerade richten ── */
+const laden = f => new Promise((ok, weh) => { const u = URL.createObjectURL(f), i = new Image(); i.onload = () => { ok(i); setTimeout(() => URL.revokeObjectURL(u), 4000); }; i.onerror = weh; i.src = u; });
+function freistellen(i, was){
+  const s = Math.min(1, 1500/Math.max(i.width, i.height)), W = Math.round(i.width*s), H = Math.round(i.height*s), c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d', {willReadFrequently:true}); g.fillStyle = '#fff'; g.fillRect(0,0,W,H); g.drawImage(i,0,0,W,H); const im = g.getImageData(0,0,W,H), d = im.data;
+  /* Papierhelligkeit je Feld: helles Quantil, danach geglättet und Löcher aus der Umgebung gefüllt */
+  const n = 14, gw = Math.ceil(W/n), gh = Math.ceil(H/n), pap = [0,1,2].map(() => new Float32Array(gw*gh));
+  for(let k=0;k<3;k++) for(let y=0;y<gh;y++) for(let x=0;x<gw;x++){ const v = []; for(let j=y*n;j<Math.min(H,y*n+n);j+=2) for(let q=x*n;q<Math.min(W,x*n+n);q+=2) v.push(d[(j*W+q)*4+k]); v.sort((a,b)=>a-b); pap[k][y*gw+x] = v[(v.length*.85)|0]; }
+  const fern = Math.max(4, Math.round(Math.min(gw,gh)*.28));
+  for(let k=0;k<3;k++){ const zeile = (a, r, f) => { const o = new Float32Array(a.length); for(let y=0;y<gh;y++) for(let x=0;x<gw;x++){ let m = f?0:-1e9, z = 0; for(let q=-r;q<=r;q++){ const X = Math.min(gw-1,Math.max(0,x+q)), v = a[y*gw+X]; if(f){ m += v; z++; } else if(v>m) m = v; } o[y*gw+x] = f ? m/z : m; } return o; }, spalte = (a, r, f) => { const o = new Float32Array(a.length); for(let y=0;y<gh;y++) for(let x=0;x<gw;x++){ let m = f?0:-1e9, z = 0; for(let q=-r;q<=r;q++){ const Y = Math.min(gh-1,Math.max(0,y+q)), v = a[Y*gw+x]; if(f){ m += v; z++; } else if(v>m) m = v; } o[y*gw+x] = f ? m/z : m; } return o; };
+    let a = spalte(zeile(pap[k],fern,0),fern,0); a = a.map(v => -v); a = spalte(zeile(a,fern,0),fern,0).map(v => -v); pap[k] = spalte(zeile(a,3,1),3,1); }
+  const dunkel = new Float32Array(W*H), hist = new Float32Array(256);
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const p = (y*W+x)*4, fx = Math.min(gw-1.001,Math.max(0,x/n-.5)), fy = Math.min(gh-1.001,Math.max(0,y/n-.5)), a = fx|0, b = fy|0, u = fx-a, v = fy-b, a2 = Math.min(gw-1,a+1), b2 = Math.min(gh-1,b+1); let m = 1;
+    for(let k=0;k<3;k++){ const P = pap[k], h = (P[b*gw+a]*(1-u)+P[b*gw+a2]*u)*(1-v)+(P[b2*gw+a]*(1-u)+P[b2*gw+a2]*u)*v; m = Math.min(m, d[p+k]/Math.max(20,h)); } const w = Math.max(0,Math.min(1,1-m)); dunkel[y*W+x] = w; hist[(w*255)|0]++; }
+  let sum = 0; hist.forEach((h,k) => sum += h*k); let wb = 0, sb = 0, best = 0, T = 60; const N = W*H; for(let k=0;k<256;k++){ wb += hist[k]; if(!wb || wb===N) continue; sb += k*hist[k]; const mb = sb/wb, mf = (sum-sb)/(N-wb), q = wb*(N-wb)*(mb-mf)**2; if(q > best){ best = q; T = k; } }
+  T /= 255; if(T < .07) return null; const u0 = Math.max(.06, T*.55), stark = []; for(let p=0;p<dunkel.length;p+=7) if(dunkel[p] > T) stark.push(dunkel[p]); stark.sort((a,b)=>a-b); const u1 = Math.max(T*1.1, stark[(stark.length*.8)|0] || 1);
+  /* Zusammenhängende Flecken, grob gerastert: Randschatten und Krümel fallen weg */
+  const r = 6, kw = Math.ceil(W/r), kh = Math.ceil(H/r), an = new Uint8Array(kw*kh), nr = new Int32Array(kw*kh); for(let y=0;y<H;y+=2) for(let x=0;x<W;x+=2) if(dunkel[y*W+x] > T) an[((y/r)|0)*kw+((x/r)|0)] = 1;
+  const fl = [null]; for(let p=0;p<an.length;p++) if(an[p] && !nr[p]){ const id = fl.length, st = [p]; nr[p] = id; let a = 0, rand = 0; while(st.length){ const q = st.pop(), x = q%kw, y = (q/kw)|0; a++; if(x<1||y<1||x>kw-2||y>kh-2) rand++; for(let j=-2;j<3;j++) for(let k=-2;k<3;k++){ const X=x+k, Y=y+j, o=Y*kw+X; if(X>=0&&Y>=0&&X<kw&&Y<kh&&an[o]&&!nr[o]){ nr[o]=id; st.push(o); } } } fl.push({a, rand}); }
+  const innen = fl.slice(1).filter(f => f.rand < 3), gross = Math.max(0, ...(innen.length ? innen : fl.slice(1)).map(f => f.a)); if(gross < 4) return null; const nurInnen = innen.some(f => f.a === gross);
+  let sx=0, sy=0, z=0, xx=0, yy=0, xy=0;
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const p = (y*W+x)*4; let ok = false; const X=(x/r)|0, Y=(y/r)|0; for(let j=-1;j<2&&!ok;j++) for(let k=-1;k<2;k++){ const o = (Y+j)*kw+X+k; if(Y+j>=0&&Y+j<kh&&X+k>=0&&X+k<kw&&nr[o]){ const f = fl[nr[o]]; if(f.a > Math.max(1, gross*.012) && (!nurInnen || f.rand < 3)){ ok = true; break; } } }
+    const a = ok ? Math.max(0,Math.min(1,(dunkel[y*W+x]-u0)/(u1-u0))) : 0; d[p]=d[p+1]=d[p+2]=0; d[p+3]=a*255; if(a>.5){ sx+=x; sy+=y; z++; xx+=x*x; yy+=y*y; xy+=x*y; } }
+  g.putImageData(im,0,0); if(!z) return null;
+  let w = 0; if(was === 'strich'){ const mx=sx/z, my=sy/z; w = .5*Math.atan2(2*(xy/z-mx*my), (xx/z-mx*mx)-(yy/z-my*my)); }
+  const D = Math.ceil(Math.hypot(W,H)), o = document.createElement('canvas'); o.width = o.height = D; const q = o.getContext('2d', {willReadFrequently:true}); q.translate(D/2,D/2); q.rotate(-w); q.drawImage(c,-W/2,-H/2); return o;
+}
+for(const was of ['strich','punkt']) $('f-'+was).addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if(!f) return; melden('Ich löse die Zeichnung vom Papier …'); await new Promise(r => setTimeout(r, 30));
+  try{ const c = freistellen(await laden(f), was), u = c && zuschneiden(c, was === 'strich' ? 1500 : 560); if(!u){ melden('Auf dem Foto hebt sich nichts deutlich vom Papier ab. Mit mehr Licht und dunklerer Farbe klappt es.'); return; }
+    const i = new Image(); i.onload = () => pads[was].bild(i); i.src = u; setzen(was, u); melden(was === 'strich' ? 'Ihr Strich ist in allen vier Entwürfen.' : 'Ihr Punkt ist in allen vier Entwürfen.'); }
+  catch(x){ melden('Dieses Bild kann der Browser nicht öffnen. JPG oder PNG funktioniert.'); }
+});
+$('f-foto').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+  try{ const i = await laden(f), s = Math.min(1, 1100/Math.max(i.width,i.height)), c = document.createElement('canvas'); c.width = i.width*s; c.height = i.height*s; c.getContext('2d').drawImage(i,0,0,c.width,c.height); setzen('foto', c.toDataURL('image/jpeg',.84)); melden('Ihr Porträt sitzt im Abschnitt „Ich höre hin“.'); }
+  catch(x){ melden('Dieses Bild kann der Browser nicht öffnen. JPG oder PNG funktioniert.'); } });
+
+for(const w of ['strich','punkt','foto']){ document.querySelector(`[data-weg=${w}]`).hidden = !hand[w]; if(hand[w] && pads[w]){ const i = new Image(); i.onload = () => pads[w].bild(i); i.src = hand[w]; } }
+geraetSetzen(innerWidth < 640 ? 'telefon' : 'rechner'); zeigen(location.hash.slice(1) || 'korrektur');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de" data-technik="druck" data-maske="hand/fehlstellen.png">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf Handdruck</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Bowlby One';font-display:swap;src:url(schrift/bowlby-one.woff2) format('woff2')}
+@font-face{font-family:'Radio Canada Big';font-weight:400 700;font-display:swap;src:url(schrift/radio-canada-big.woff2) format('woff2')}
+:root{color-scheme:light;--pappe:#e6e5e0;--rot:#f03a26;--petrol:#00717a;--beide:#061413;--x:0px;--y:0px;--d:0deg}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:1rem}
+body{background:var(--pappe);color:var(--beide);font:500 1.125rem/1.5 'Radio Canada Big',Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{width:min(84rem,100% - 2.5rem);margin-inline:auto}
+@media(min-width:60rem){.w{width:min(84rem,100% - 7rem)}}
+h1,h2,h3,.zahl{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;letter-spacing:-.035em;line-height:.9}
+h2{line-height:.98;font-size:clamp(2.2rem,6.4vw,6.2rem);text-wrap:balance}
+h3{font-size:clamp(1.5rem,2.6vw,2.4rem);line-height:1;letter-spacing:-.025em}
+:focus-visible{outline:3px solid var(--beide);outline-offset:4px}
+.r,.p{mix-blend-mode:multiply}
+.r{color:var(--rot)}.p{color:var(--petrol)}
+.versatz{translate:var(--x) var(--y);rotate:var(--d);transition:translate .5s cubic-bezier(.2,.9,.3,1.2),rotate .5s}
+.satt{-webkit-mask:var(--b) var(--k,0) 0/46rem;mask:var(--b) var(--k,0) 0/46rem}
+.stock{position:absolute;background:currentColor;aspect-ratio:var(--strich-r,5);-webkit-mask:var(--strich) 50%/100% 100% no-repeat;mask:var(--strich) 50%/100% 100% no-repeat}
+.rund{position:absolute;background:currentColor;aspect-ratio:var(--punkt-r,1);-webkit-mask:var(--punkt) 50%/100% 100% no-repeat;mask:var(--punkt) 50%/100% 100% no-repeat}
+
+header{position:relative;z-index:9}
+header .w{display:flex;align-items:center;gap:1.8rem;padding-block:1.3rem}
+.marke{font-family:'Bowlby One',Impact,sans-serif;font-size:1.45rem;letter-spacing:-.04em;text-decoration:none;margin-right:auto}
+header a{text-decoration:none}
+header nav{display:flex;gap:1.8rem}
+header a:not(.marke):hover{color:var(--petrol)}
+@media(max-width:46rem){header nav{display:none}}
+
+/* Plakat */
+.plakat{position:relative;isolation:isolate;padding:clamp(1rem,3vh,2.5rem) 0 clamp(3.5rem,9vh,6rem)}
+.plakat .satz{position:relative;font-size:clamp(3rem,min(13.4vw,24vh),14rem);height:3.05em;line-height:.8}
+.zeile{position:absolute;white-space:nowrap}
+.zeile.r{left:-.03em;top:.1em}
+.zeile.p{left:1.55em;top:1em}
+.zeile.p+.zeile.p{left:-.03em;top:1.9em}
+.plakat .stock{width:5.6em;left:-.6em;top:.86em;color:var(--rot)}
+.plakat .rund{width:1.3em;left:3.28em;top:1.62em;color:var(--rot)}
+.passer{position:absolute;width:1.9rem;height:1.9rem;border:1.5px solid;border-radius:50%}
+.passer::before,.passer::after{content:"";position:absolute;background:currentColor}
+.passer::before{left:50%;top:-.6rem;bottom:-.6rem;width:1.5px;margin-left:-.75px}.passer::after{top:50%;left:-.6rem;right:-.6rem;height:1.5px;margin-top:-.75px}
+.fuss{display:flex;flex-wrap:wrap;gap:1.8rem 4rem;align-items:center;justify-content:space-between}
+.fuss p{max-width:39ch;font-size:1.25rem;line-height:1.42}
+.tasten{display:flex;flex-wrap:wrap;gap:.8rem}
+.knopf{font:inherit;font-weight:700;font-size:1.1rem;text-decoration:none;border:0;background:var(--beide);color:var(--pappe);padding:1.05rem 1.6rem;cursor:pointer;transition:background .2s}
+.knopf:hover{background:var(--petrol)}
+.knopf.z{background:none;color:inherit;box-shadow:inset 0 0 0 2.5px}
+.knopf.z:hover{color:var(--petrol)}
+.keil{display:flex;height:1.5rem;margin-top:3rem}
+.keil i{flex:1;max-width:3.6rem}
+
+/* Arbeiten */
+.werke{padding:clamp(4rem,11vh,8rem) 0}
+.werk{display:grid;gap:1.6rem 4rem;align-items:center;margin-top:clamp(3.5rem,10vh,7rem)}
+.werk p{max-width:35ch;margin-top:1rem}
+.abzug{position:relative;isolation:isolate;aspect-ratio:16/11;background:#f4f3ef}
+.abzug i{position:absolute;inset:0;background:currentColor;-webkit-mask:var(--b) 0 0/100% 100%;mask:var(--b) 0 0/100% 100%}
+@media(min-width:60rem){.werk{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}.werk:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.85fr)}.werk:nth-of-type(even) .abzug{order:2}}
+
+/* Person: voller roter Grund */
+.ich{position:relative;isolation:isolate;background:var(--rot);overflow:clip}
+.ich .rund{width:clamp(26rem,64vw,62rem);right:-16vw;top:50%;translate:0 -50%;color:var(--petrol);mix-blend-mode:multiply;z-index:-1}
+.ich .w{display:grid;gap:3rem;padding-block:clamp(4rem,12vh,8rem);align-items:center}
+.ich p{font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.4;max-width:31ch;margin-top:1.6rem}
+.portrait{justify-self:center;width:min(100%,24rem);aspect-ratio:4/5;background:var(--pappe);display:grid;place-items:center;text-align:center}
+.hat-foto .portrait{background:var(--foto) 50%/cover;color:transparent;filter:grayscale(1) contrast(1.2)}
+@media(max-width:59.99rem){.ich .rund{width:27rem;top:auto;bottom:-7rem;right:-7rem;translate:0}}
+@media(min-width:60rem){.ich .w{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+
+/* Ablauf: drei Druckgänge */
+.ablauf{padding:clamp(4rem,12vh,8rem) 0}
+.ablauf ol{list-style:none;padding:0;display:grid;gap:3rem;margin-top:clamp(2.5rem,7vh,4.5rem)}
+.gang{position:relative;isolation:isolate;aspect-ratio:4/3;background:#f4f3ef;margin-bottom:1.4rem;overflow:hidden}
+.gang .stock{width:128%;left:-14%;top:50%;translate:0 -50%;rotate:-31deg}
+.gang .rund{width:46%;left:27%;top:50%;translate:0 -50%}
+.ablauf p{max-width:29ch;margin-top:.6rem}
+@media(min-width:52rem){.ablauf ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem}}
+
+/* Preise: drei Zettel */
+.preise{background:var(--petrol);color:var(--pappe);padding:clamp(4rem,12vh,8rem) 0}
+.zettel{display:grid;gap:1.6rem;margin-top:clamp(2.5rem,7vh,4.5rem)}
+.zettel article{background:var(--pappe);color:var(--beide);padding:clamp(1.5rem,2.6vw,2.4rem);display:flex;flex-direction:column;gap:.9rem}
+.zettel article:nth-child(1){rotate:-.9deg}.zettel article:nth-child(2){rotate:.7deg;background:var(--rot)}.zettel article:nth-child(3){rotate:-.4deg}
+.zahl{font-size:clamp(2.4rem,3.75vw,3.7rem);white-space:nowrap}
+.zettel p{margin-bottom:1.4rem}
+.zettel .knopf{margin-top:auto;align-self:start}
+@media(min-width:60rem){.zettel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.kontakt{position:relative;isolation:isolate;padding:clamp(4rem,12vh,8rem) 0;overflow:clip}
+.kontakt .stock{color:var(--rot);width:118vw;left:-9vw;top:7%;z-index:-1;rotate:-2.5deg}
+.kontakt h2{font-size:clamp(2.7rem,8.6vw,8.8rem)}
+.kontakt form{display:grid;gap:1.1rem;max-width:44rem;margin-top:clamp(3rem,9vh,6rem)}
+.kontakt textarea,.kontakt input{width:100%;font:inherit;font-size:1.15rem;background:#f4f3ef;border:2.5px solid var(--beide);padding:1rem;color:inherit;border-radius:0}
+.kontakt textarea{min-height:9rem}.kontakt .knopf{justify-self:start}
+footer{border-top:2.5px solid}
+footer .w{display:flex;flex-wrap:wrap;gap:.6rem 2rem;padding-block:1.8rem}
+footer span{margin-right:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<script src="hand.js"></script>
+</head>
+<body>
+<header><div class="w"><a class="marke" href="#oben" aria-label="querstrich, Startseite">querstrich.</a><nav aria-label="Hauptnavigation"><a href="#arbeiten">Arbeiten</a><a href="#ich">Über mich</a><a href="#preise">Preise</a></nav><a href="#kontakt">Gespräch anfragen</a></div></header>
+<main id="oben">
+<section class="plakat"><div class="w"><h1 class="satz" aria-label="Ihre Arbeit. Auf den Punkt.">
+  <i class="stock r versatz"></i>
+  <span class="zeile r satt versatz" aria-hidden="true">Ihre Arbeit.</span><span class="zeile p satt versatz" aria-hidden="true" style="--k:9rem">Auf den</span><span class="zeile p satt versatz" aria-hidden="true" style="--k:21rem">Punkt</span><i class="rund r versatz"></i>
+  </h1>
+  <div class="fuss"><p>Zwei Farben, zwei Druckgänge. Kein Abzug gleicht dem anderen und keine Website der nächsten.</p><div class="tasten"><a class="knopf" href="#kontakt">Erstgespräch anfragen</a><button class="knopf z" id="neu" type="button">Neuer Abzug</button></div></div>
+  <div class="keil" aria-hidden="true"><i style="background:var(--rot)"></i><i style="background:color-mix(in srgb,var(--rot) 60%,var(--pappe))"></i><i style="background:color-mix(in srgb,var(--rot) 25%,var(--pappe))"></i><i style="background:var(--petrol)"></i><i style="background:color-mix(in srgb,var(--petrol) 60%,var(--pappe))"></i><i style="background:color-mix(in srgb,var(--petrol) 25%,var(--pappe))"></i><i style="background:var(--beide)"></i></div>
+</div></section>
+
+<section class="werke" id="arbeiten"><div class="w"><h2>Drei Projekte, drei Tonlagen.</h2>
+  <article class="werk"><div class="abzug" role="img" aria-label="Startseite Coaching with Maria"><i class="r versatz" data-maske="bild/maria-rot.png"></i><i class="p versatz" data-maske="bild/maria-petrol.png"></i></div><div><h3>Coaching with Maria</h3><p>„Das kenne ich.“ Mit einer Frage findet der Besucher seinen Einstieg ins Coaching. Eine Karte führt zum Erstgespräch.</p></div></article>
+  <article class="werk"><div class="abzug" role="img" aria-label="Startseite Sharemics"><i class="r versatz" data-maske="bild/sharemics-rot.png"></i><i class="p versatz" data-maske="bild/sharemics-petrol.png"></i></div><div><h3>Sharemics</h3><p>Glasur, Licht, viel Weißraum. Wer die Schale selbst drehen möchte, findet neben dem Shop den nächsten Kurs.</p></div></article>
+  <article class="werk"><div class="abzug" role="img" aria-label="Startseite 33ter Sonnenstrahl"><i class="r versatz" data-maske="bild/sonnenstrahl-rot.png"></i><i class="p versatz" data-maske="bild/sonnenstrahl-petrol.png"></i></div><div><h3>33ter Sonnenstrahl</h3><p>Beim Scrollen geht die Sonne auf. Das Line-up liest sich wie ein Konzertplakat. Zugesagt wird in drei Schritten.</p></div></article>
+</div></section>
+
+<section class="ich" id="ich"><i class="rund"></i><div class="w"><div><h2>Ich höre hin.</h2><p>Im Betrieb höre ich, welche Frage am Telefon immer wieder kommt. Oft wird genau daraus die erste Zeile Ihrer Website. Ich schreibe, gestalte und entwickle sie selbst.</p><p>Vasco Rieker, Mediengestalter in Stuttgart</p></div><div class="portrait">Platz für Ihr Porträt</div></div></section>
+
+<section class="ablauf"><div class="w"><h2>Vom Gespräch zur Website.</h2><ol>
+  <li><div class="gang" aria-hidden="true"><i class="stock r"></i></div><h3>Zuhören</h3><p>Wir klären Ziel, Umfang und Festpreis. Woche 1.</p></li>
+  <li><div class="gang" aria-hidden="true"><i class="rund p"></i></div><h3>Gestalten</h3><p>Sie sehen die Startseite zuerst. Ihr Feedback gibt die Richtung vor. Woche 2 bis 3.</p></li>
+  <li><div class="gang" aria-hidden="true"><i class="stock r"></i><i class="rund p"></i></div><h3>Veröffentlichen</h3><p>Ich baue und teste die Website. Bei der Übergabe zeige ich Ihnen die Pflege. Woche 3 bis 6.</p></li></ol></div></section>
+
+<section class="preise" id="preise"><div class="w"><h2>Was kostet Ihre Website?</h2><div class="zettel">
+  <article><h3>Website-Check</h3><div class="zahl">390 €</div><p>Ich prüfe Tempo, Bedienung und Auffindbarkeit. Sie bekommen die Auswertung schriftlich.</p><a class="knopf" href="#kontakt">Check anfragen</a></article>
+  <article><h3>Business-Website</h3><div class="zahl">4.900 €</div><p>8 bis 12 individuell gestaltete Seiten mit Texten aus Ihrem Betrieb, Schulung und drei Monaten Betreuung.</p><a class="knopf" href="#kontakt">Website anfragen</a></article>
+  <article><h3>Individuell</h3><div class="zahl">ab 9.500 €</div><p>Shop, Buchung oder Schnittstelle. Sie testen einen klickbaren Prototyp, bevor ich die Lösung entwickle.</p><a class="knopf" href="#kontakt">Projekt besprechen</a></article></div>
+  <p style="margin-top:2.5rem">Alle Preise netto. Den Festpreis erhalten Sie vor Projektbeginn im Angebot.</p></div></section>
+
+<section class="kontakt" id="kontakt"><i class="stock"></i><div class="w"><h2>Was macht Ihren Betrieb aus?</h2><form onsubmit="return false"><textarea aria-label="Nachricht" placeholder="Schreiben Sie, wie Sie es am Telefon sagen würden."></textarea><input aria-label="E-Mail oder Telefon" placeholder="E-Mail oder Telefon"><button class="knopf">Absenden</button></form></div></section>
+</main>
+<footer><div class="w"><span>querstrich. Vasco Rieker, Stuttgart</span><a href="#oben">Impressum</a><a href="#oben">Datenschutz</a></div></footer>
+<script>
+/* Jeder Abzug sitzt ein wenig anders im Passer */
+var platten = [].slice.call(document.querySelectorAll('.versatz'));
+function abziehen(){ platten.forEach(function(e){ var z = function(n){ return (Math.random()*2-1)*n; }, bild = e.parentElement.classList.contains('abzug'); e.style.setProperty('--x', z(bild?3:7).toFixed(1)+'px'); e.style.setProperty('--y', z(bild?3:6).toFixed(1)+'px'); e.style.setProperty('--d', z(bild?.25:e.classList.contains('stock')?2.2:.7).toFixed(2)+'deg'); if(e.classList.contains('satt')) e.style.setProperty('--k', (Math.random()*46).toFixed(1)+'rem'); }); }
+abziehen(); document.getElementById('neu').addEventListener('click', abziehen);
+/* Die rote Platte wandert mit Zeiger oder Scrollen gegen die grüne */
+if(!RUHIG){ var rot = [].slice.call(document.querySelectorAll('.versatz.r')), maus = matchMedia('(hover: hover)').matches;
+  var schieben = function(x,y){ rot.forEach(function(e){ e.style.transform = 'translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)'; }); };
+  if(maus) addEventListener('pointermove', function(e){ schieben((e.clientX/innerWidth-.5)*16,(e.clientY/innerHeight-.5)*12); }, {passive:true});
+  else addEventListener('scroll', function(){ schieben(Math.sin(scrollY/260)*6, Math.cos(scrollY/340)*4); }, {passive:true}); }
+</script>
+</body>
+</html>

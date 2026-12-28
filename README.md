@@ -889,3 +889,7 @@ Sie laden erst kurz bevor ein Bereich ins Bild kommt und pausieren außerhalb. B
 Einen Film austauschen: Link in `assets/film/quellen.txt` ersetzen und pushen.
 `.github/workflows/filme.yml` lädt ihn, macht ihn schwarzweiß und tonlos, schneidet den
 Loop, erzeugt das Standbild und checkt beides ein.
+
+## Stilentwürfe
+
+`entwuerfe/index.html` ist die Werkbank mit vier Richtungen (Korrekturfahne, Baukasten, Tinte, Handdruck). Strich und Punkt liegen als PNG mit Transparenz in `entwuerfe/hand/`; die Farbe gibt die jeweilige Seite. Eigene Zeichnungen ersetzen diese Dateien unter gleichem Namen. Der Ordner braucht einen lokalen Webserver und wird nicht mit der Website veröffentlicht. `entwuerfe/zeichenbogen.pdf` ist die Druckvorlage zum Zeichnen.

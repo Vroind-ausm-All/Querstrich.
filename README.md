@@ -449,7 +449,7 @@ einkaufen, bevor überhaupt etwas zu messen ist.
 
 ## Anbieterkennzeichnung und Schutz vor Absammlern
 
-Eingetragen sind Vasco Rieker, Mönchstraße 5, 70191 Stuttgart — im Impressum (§ 5 DDG) und
+Name und Anschrift stehen nur auf der Website, nicht hier — im Impressum (§ 5 DDG) und
 als Verantwortlicher in der Datenschutzerklärung. Daraus ergibt sich die zuständige
 Aufsichtsbehörde: der Landesbeauftragte für den Datenschutz und die Informationsfreiheit
 Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart.

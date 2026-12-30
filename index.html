@@ -378,6 +378,31 @@ h3{font-size:clamp(1.3rem,2vw,1.85rem);line-height:1.08;letter-spacing:-.025em}
 .paket--top .knopf:hover{background:#006d77!important;color:#fff!important}
 .paket a:not(.knopf){font-weight:600}
 @media(min-width:60rem){.pakete{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}}
+/* ── Selbst gestalten: kleine Webseite, die sofort mitgeht ── */
+.selbst{display:grid;gap:clamp(1.6rem,3vw,2.8rem);margin-top:1.4rem;background:var(--papier);color:var(--tinte);padding:clamp(1.5rem,2.4vw,2.3rem);scroll-margin-top:6.5rem}
+.selbst h3{font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.02}
+.selbst .namensfeld{margin-top:1.6rem}
+.selbst fieldset{border:0;padding:0;margin-top:1.4rem}.selbst legend{font-weight:600;padding:0}
+.selbst .branchen{margin:.6rem 0 0}
+.selbst .branchen button{padding:.6rem .85rem;font-size:1rem}
+.selbst .knopf{margin-top:1.8rem}
+.selbst .klein{margin-top:.8rem;max-width:44ch}
+.mini{container-type:inline-size;align-self:stretch;min-height:20rem;--h:#fff;--v:#00201c;--a:#006d77;--k:var(--text);--g:7.4cqi;--r:0;transition:background .35s,color .35s;background:var(--h);color:var(--v);box-shadow:0 0 0 2px var(--linie);overflow:hidden;display:flex;flex-direction:column}
+.mini-kopf{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:3cqi 4cqi;font:700 clamp(.9rem,2.3cqi,1.15rem)/1.2 var(--k)}
+.mini-kopf span:last-child{display:flex;gap:2cqi;flex:none}.mini-kopf i{width:5cqi;height:3px;background:currentColor;opacity:.55}
+.mini-buehne{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4cqi;align-items:center;padding:3cqi 4cqi 5cqi}
+.mini-titel{font:700 var(--g)/1.04 var(--k);letter-spacing:-.02em;overflow-wrap:break-word}
+.mini-knopf{display:inline-block;margin-top:3.5cqi;padding:1.7cqi 3cqi;background:var(--a);color:var(--auf,#fff);border-radius:var(--r);font:600 clamp(.85rem,2.1cqi,1.05rem)/1.2 var(--text)}
+.mini-bild{overflow:hidden;aspect-ratio:1/1;border-radius:var(--r)}.mini-bild img{object-fit:cover;transition:scale .5s}.mini:hover .mini-bild img{scale:1.04}
+.mini[data-w="edel"]{--h:#f3eee6;--v:#2b2420;--a:#2b2420;--k:Georgia,'Times New Roman',serif;--g:6.8cqi}
+.mini[data-w="edel"] .mini-titel{font-weight:400}.mini[data-w="edel"] .mini-bild{aspect-ratio:3/4}
+.mini[data-w="nah"]{--h:#ffe9d2;--v:#4a2316;--a:#b5432a;--r:10cqi;--g:7cqi}.mini[data-w="nah"] .mini-bild{border-radius:50%}
+.mini[data-w="mutig"]{--h:#ffc21a;--v:#00201c;--a:#00201c;--k:var(--breit);--g:8.6cqi}
+.mini[data-w="mutig"] .mini-buehne{grid-template:auto minmax(34cqi,1fr)/1fr;gap:3cqi;padding-inline:0;padding-bottom:0}.mini[data-w="mutig"] .mini-text{padding-inline:4cqi}.mini[data-w="mutig"] .mini-titel{font-weight:400}.mini[data-w="mutig"] .mini-bild{aspect-ratio:auto;height:100%;position:relative}.mini[data-w="mutig"] .mini-bild img{position:absolute;inset:0}
+.mini[data-w="modern"]{--h:#0a1420;--v:#eef4fb;--a:#7fe0d0;--auf:#0a1420;--r:2.4cqi;--g:6.6cqi}
+@media(max-width:59.99rem){.selbst{gap:0}.selbst-wahl{display:contents}.selbst-wahl>*{order:2}.selbst-wahl>h3,.selbst-wahl>.namensfeld{order:0}.mini{order:1;margin-top:1.6rem;min-height:62vw}.selbst .knopf{justify-self:start}}
+@media(min-width:60rem){.selbst{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+@media(prefers-reduced-motion:reduce){.mini,.mini-bild img{transition:none}}
 .baukasten{display:grid;margin-top:1.8rem;background:var(--papier);color:var(--tinte)}
 .baukasten-felder{padding:clamp(1.25rem,2.8vw,2.6rem);display:grid;gap:2.3rem}
 .bk-titel{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:baseline;margin-bottom:.9rem}
@@ -683,6 +708,44 @@ h3{font-size:clamp(1.3rem,2vw,1.85rem);line-height:1.08;letter-spacing:-.025em}
           <h3>Individuell</h3><p class="paket-preis">ab 9.500 €</p>
           <p>Shop, Buchung oder Schnittstelle. Sie testen einen klickbaren Prototyp, bevor ich die Lösung entwickle.</p>
           <a class="knopf" href="#kontakt" data-themawahl="Shop oder Buchung">Projekt besprechen</a>
+        </div>
+      </div>
+      <div class="selbst" id="selbst-gestalten">
+        <div class="selbst-wahl">
+          <h3>Oder gestalten Sie selbst.</h3>
+          <div class="namensfeld">
+            <label for="selbst-name">Wie heißt Ihr Betrieb?</label>
+            <input type="text" id="selbst-name" maxlength="28" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Name eintippen">
+          </div>
+          <fieldset><legend>Was machen Sie?</legend>
+            <div class="branchen">
+              <button type="button" data-b="gastro" aria-pressed="true">Gastronomie</button>
+              <button type="button" data-b="handwerk" aria-pressed="false">Handwerk</button>
+              <button type="button" data-b="praxis" aria-pressed="false">Praxis</button>
+              <button type="button" data-b="laden" aria-pressed="false">Laden</button>
+              <button type="button" data-b="beratung" aria-pressed="false">Beratung</button>
+              <button type="button" data-b="kreativ" aria-pressed="false">Kunst</button>
+              <button type="button" data-b="technik" aria-pressed="false">Technik</button>
+            </div>
+          </fieldset>
+          <fieldset><legend>Wie soll es wirken?</legend>
+            <div class="branchen">
+              <button type="button" data-w="klar" aria-pressed="true">klar</button>
+              <button type="button" data-w="edel" aria-pressed="false">edel</button>
+              <button type="button" data-w="nah" aria-pressed="false">warm</button>
+              <button type="button" data-w="mutig" aria-pressed="false">laut</button>
+              <button type="button" data-w="modern" aria-pressed="false">modern</button>
+            </div>
+          </fieldset>
+          <a class="knopf" id="selbst-weiter" href="https://baukasten.querstrich.de/">Weiter gestalten</a>
+          <p class="klein">Ausprobieren kostet nichts. Ihre Auswahl kommt mit.</p>
+        </div>
+        <div class="mini" id="mini" data-w="klar" role="img" aria-label="Kleine Vorschau Ihrer Website">
+          <div class="mini-kopf"><span id="mini-name">Ihr Betrieb</span><span><i></i><i></i><i></i></span></div>
+          <div class="mini-buehne">
+            <div class="mini-text"><p class="mini-titel" id="mini-titel" lang="de">Gutes Essen, guter Abend</p><span class="mini-knopf" id="mini-knopf">Tisch reservieren</span></div>
+            <div class="mini-bild"><img id="mini-foto" src="assets/bild/selbst/gastro.webp" width="800" height="533" loading="lazy" alt=""></div>
+          </div>
         </div>
       </div>
       <details class="vertiefung">
@@ -996,6 +1059,30 @@ nameFeld.addEventListener('input', function(){
   }, 140);
 });
 nameFeld.addEventListener('keydown', function(e){ if(e.key === 'Enter') nameFeld.blur(); });
+
+/* ═════════ SELBST GESTALTEN ═════════
+   Name, Branche und Wirkung reisen hinter dem # mit. Diesen Teil der Adresse
+   schickt der Browser an keinen Server. */
+(function(){
+  var TEXT = {gastro:['Gutes Essen, guter Abend','Tisch reservieren'], handwerk:['Saubere Arbeit, fester Termin','Termin anfragen'], praxis:['Zeit für Ihre Gesundheit','Termin vereinbaren'], laden:['Dinge, die lange bleiben','Sortiment ansehen'], beratung:['Klare Antworten auf schwierige Fragen','Gespräch vereinbaren'], kreativ:['Arbeiten, die man wiedererkennt','Arbeiten ansehen'], technik:['Weniger klicken, mehr schaffen','Kostenlos testen']};
+  var q = function(id){ return document.getElementById(id); }, kasten = q('selbst-gestalten'), feld = q('selbst-name'), weiter = q('selbst-weiter'), ziel = weiter.href, wahl = {b:'gastro', w:'klar'}, eigen = false;
+  function zeige(){
+    var n = feld.value.trim(), t = TEXT[wahl.b], bytes = new TextEncoder().encode(JSON.stringify([n, wahl.b, wahl.w])), roh = '';
+    bytes.forEach(function(x){ roh += String.fromCharCode(x); });
+    q('mini-name').textContent = n || 'Ihr Betrieb'; q('mini-titel').textContent = t[0]; q('mini-knopf').textContent = t[1]; q('mini').dataset.w = wahl.w;
+    var bild = 'assets/bild/selbst/' + wahl.b + '.webp'; if(q('mini-foto').getAttribute('src') !== bild) q('mini-foto').setAttribute('src', bild);
+    q('mini').setAttribute('aria-label', 'Kleine Vorschau: ' + (n || 'Ihr Betrieb') + ', ' + t[0] + ', Wirkung ' + kasten.querySelector('[data-w="' + wahl.w + '"][aria-pressed]').textContent);
+    weiter.href = ziel + '#los-' + btoa(roh).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  kasten.addEventListener('click', function(e){
+    var k = e.target.closest('button[aria-pressed]'); if(!k) return; var art = k.dataset.b ? 'b' : 'w'; wahl[art] = k.dataset[art];
+    k.parentNode.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === k)); }); zeige();
+  });
+  feld.addEventListener('input', function(){ eigen = !!feld.value; zeige(); });
+  feld.addEventListener('keydown', function(e){ if(e.key === 'Enter') feld.blur(); });
+  nameFeld.addEventListener('input', function(){ if(!eigen){ feld.value = nameFeld.value; zeige(); } });
+  zeige();
+})();
 plakatKnopf.addEventListener('click', function(){
   var n = nameFeld.value.trim(), datei = 'plakat-' + (n.toLowerCase().replace(/[äöüß]/g, function(z){ return {'ä':'ae','ö':'oe','ü':'ue','ß':'ss'}[z]; }).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z\d]+/g,'-').replace(/^-|-$/g,'') || 'querstrich') + '.png';
   var fehler = function(){ plakatKnopf.textContent = 'Speichern hat nicht geklappt'; };

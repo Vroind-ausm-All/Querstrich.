@@ -381,6 +381,7 @@ h3{font-size:clamp(1.3rem,2vw,1.85rem);line-height:1.08;letter-spacing:-.025em}
 /* ── Selbst gestalten: kleine Webseite, die sofort mitgeht ── */
 .selbst{display:grid;gap:clamp(1.6rem,3vw,2.8rem);margin-top:1.4rem;background:var(--papier);color:var(--tinte);padding:clamp(1.5rem,2.4vw,2.3rem);scroll-margin-top:6.5rem}
 .selbst h3{font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.02}
+.selbst .paket-preis{margin-top:1rem}.selbst-text{margin-top:.7rem;max-width:40ch}
 .selbst .namensfeld{margin-top:1.6rem}
 .selbst fieldset{border:0;padding:0;margin-top:1.4rem}.selbst legend{font-weight:600;padding:0}
 .selbst .branchen{margin:.6rem 0 0}
@@ -400,7 +401,7 @@ h3{font-size:clamp(1.3rem,2vw,1.85rem);line-height:1.08;letter-spacing:-.025em}
 .mini[data-w="mutig"]{--h:#ffc21a;--v:#00201c;--a:#00201c;--k:var(--breit);--g:8.6cqi}
 .mini[data-w="mutig"] .mini-buehne{grid-template:auto minmax(34cqi,1fr)/1fr;gap:3cqi;padding-inline:0;padding-bottom:0}.mini[data-w="mutig"] .mini-text{padding-inline:4cqi}.mini[data-w="mutig"] .mini-titel{font-weight:400}.mini[data-w="mutig"] .mini-bild{aspect-ratio:auto;height:100%;position:relative}.mini[data-w="mutig"] .mini-bild img{position:absolute;inset:0}
 .mini[data-w="modern"]{--h:#0a1420;--v:#eef4fb;--a:#7fe0d0;--auf:#0a1420;--r:2.4cqi;--g:6.6cqi}
-@media(max-width:59.99rem){.selbst{gap:0}.selbst-wahl{display:contents}.selbst-wahl>*{order:2}.selbst-wahl>h3,.selbst-wahl>.namensfeld{order:0}.mini{order:1;margin-top:1.6rem;min-height:62vw}.selbst .knopf{justify-self:start}}
+@media(max-width:59.99rem){.selbst{gap:0}.selbst-wahl{display:contents}.selbst-wahl>*{order:2}.selbst-wahl>:is(h3,.paket-preis,.selbst-text,.namensfeld){order:0}.mini{order:1;margin-top:1.6rem;min-height:62vw}.selbst .knopf{justify-self:start}}
 @media(min-width:60rem){.selbst{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 @media(prefers-reduced-motion:reduce){.mini,.mini-bild img{transition:none}}
 .baukasten{display:grid;margin-top:1.8rem;background:var(--papier);color:var(--tinte)}
@@ -691,7 +692,7 @@ h3{font-size:clamp(1.3rem,2vw,1.85rem);line-height:1.08;letter-spacing:-.025em}
     <div class="w">
       <div class="kopfzeile">
         <h2 id="preiseTitel">Was kostet<br>Ihre Website?</h2>
-        <p>Alle Preise netto. Den Festpreis erhalten Sie vor Projektbeginn im Angebot.</p>
+        <p>Paketpreise netto. Den Festpreis erhalten Sie vor Projektbeginn im Angebot.</p>
       </div>
       <div class="pakete">
         <div class="paket" id="website-check">
@@ -713,6 +714,8 @@ h3{font-size:clamp(1.3rem,2vw,1.85rem);line-height:1.08;letter-spacing:-.025em}
       <div class="selbst" id="selbst-gestalten">
         <div class="selbst-wahl">
           <h3>Oder gestalten Sie selbst.</h3>
+          <p class="paket-preis">19,99 €</p>
+          <p class="selbst-text">Einmaliger Endpreis für die fertige Website, ohne Abo. Sie stellen sie mit einer kurzen Anleitung selbst online.</p>
           <div class="namensfeld">
             <label for="selbst-name">Wie heißt Ihr Betrieb?</label>
             <input type="text" id="selbst-name" maxlength="28" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Name eintippen">
@@ -738,7 +741,7 @@ h3{font-size:clamp(1.3rem,2vw,1.85rem);line-height:1.08;letter-spacing:-.025em}
             </div>
           </fieldset>
           <a class="knopf" id="selbst-weiter" href="https://baukasten.querstrich.de/">Weiter gestalten</a>
-          <p class="klein">Ausprobieren kostet nichts. Ihre Auswahl kommt mit.</p>
+          <p class="klein">Ausprobieren kostet nichts. Sie zahlen erst, wenn Ihnen das Ergebnis gefällt.</p>
         </div>
         <div class="mini" id="mini" data-w="klar" role="img" aria-label="Kleine Vorschau Ihrer Website">
           <div class="mini-kopf"><span id="mini-name">Ihr Betrieb</span><span><i></i><i></i><i></i></span></div>

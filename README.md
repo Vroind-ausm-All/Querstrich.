@@ -24,6 +24,7 @@ assets/
   druck.js          Setzkasten: Wände, Steine, Plakat, Filme der Arbeiten
   hand/             strich.webp, punkt.webp, korn.webp: die handgemachten Zeichen
   bild/             je Arbeit ein Standbild und sein Druck in Petrol (-druck.webp)
+  bild/selbst/      je Branche ein Beispielfoto (CC0) für „Oder gestalten Sie selbst“ bei den Preisen
   recht.css         Stil aller Unterseiten
   fonts/            zwei Schriften mit Lizenztexten, 44 KB
   consent.js        Einwilligung, Consent Mode, Werkzeug-Lader
